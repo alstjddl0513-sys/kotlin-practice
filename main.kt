@@ -1,1 +1,4 @@
-fun main() {println("hello, world")}
+fun main() {
+    println("hello, world!")
+    println("hello, world 2!")
+}

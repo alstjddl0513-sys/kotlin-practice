@@ -1,0 +1,8 @@
+# .editorconfig
+[*.{kt,kts}]
+# 들여쓰기 크기
+indent_size = 4
+# 한 줄 최대 글자 수 (자동 줄바꿈 기준)
+max_line_length = 120
+# 파일 끝에 빈 줄 추가 여부
+insert_final_newline = true
