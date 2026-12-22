@@ -1,0 +1,86 @@
+# 코틀린 왕초보 따라쓰기 교재
+
+프로그래밍을 한 번도 안 해 본 사람을 위한 교재예요.
+챕터마다 파일이 **두 개씩 짝**으로 들어 있어요.
+
+| 파일 | 하는 일 |
+| --- | --- |
+| `explanation.md` | **설명서.** 코드를 한 줄씩 풀어서 설명하고, 연습 문제 정답도 들어 있어요. |
+| `practice.kt` | **연습장.** 예제를 직접 따라 쓰고, 연습 문제를 풀어 보는 파일이에요. |
+
+## 공부하는 순서 (챕터마다 반복)
+
+1. `explanation.md`를 처음부터 끝까지 읽어요. (VS Code에서 `Ctrl + Shift + V`를 누르면 보기 좋게 열려요)
+2. `practice.kt`를 열고 `[따라 쓰기]` 부분의 예제를 **직접 타자로** 입력해요.
+   복사·붙여넣기는 하지 마세요. 손으로 쳐야 익숙해져요.
+3. 실행해서 결과를 확인해요. (아래 "실행 방법" 참고)
+4. `[연습]` 문제를 스스로 풀어요.
+5. 막히면 `explanation.md` 맨 아래의 **정답**을 확인해요.
+
+## 실행 방법
+
+VS Code에서 `` Ctrl + ` `` (숫자 1 왼쪽 키)를 눌러 터미널을 열고, 아래 두 줄을 차례로 입력해요.
+`ch01_first_program` 부분만 공부하는 챕터 폴더 이름으로 바꾸면 돼요.
+
+```bash
+kotlinc chapters/ch01_first_program/practice.kt -include-runtime -d out.jar
+java -jar out.jar
+```
+
+- 첫 줄은 **컴파일**: 우리가 쓴 코드를 컴퓨터가 실행할 수 있는 파일(`out.jar`)로 바꿔요. 10초쯤 걸려요.
+- 둘째 줄은 **실행**: 만들어진 파일을 실행해서 결과를 보여 줘요.
+- 빨간 `error:` 글자가 나오면 코드에 틀린 곳이 있다는 뜻이에요. 몇 번째 줄인지 알려 주니 그 줄을 확인하세요.
+
+## 전체 목차
+
+✅ 표시는 지금 만들어져 있는 챕터예요.
+
+### 1부. 첫걸음
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 01 | [첫 프로그램 (`println`, `main`)](ch01_first_program/explanation.md) | ✅ |
+| 02 | [출력과 주석 (`print`, `//`, `\n`)](ch02_print_and_comments/explanation.md) | ✅ |
+| 03 | [변수 (`val`, `var`)](ch03_variables/explanation.md) | ✅ |
+| 04 | [자료형 (`Int`, `Double`, `String`, `Boolean`, `Char`)](ch04_data_types/explanation.md) | ✅ |
+| 05 | [산술 연산자 (`+ - * / %`)](ch05_operators/explanation.md) | ✅ |
+| 06 | [문자열 다루기 (문자열 템플릿, `length`)](ch06_strings/explanation.md) | ✅ |
+| 07 | [키보드로 입력받기 (`readln`)](ch07_input/explanation.md) | ✅ |
+| 08 | [형 변환 (`toInt`, `toDouble`)](ch08_type_conversion/explanation.md) | ✅ |
+| 09 | [비교 연산자와 논리 연산자](ch09_comparison_logic/explanation.md) | ✅ |
+| 10 | [조건문 `if`](ch10_if/explanation.md) | ✅ |
+
+### 2부. 흐름 제어
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 11 | [`else if`와 `if` 식](ch11_else_if/explanation.md) | ✅ |
+| 12 | [`when`](ch12_when/explanation.md) | ✅ |
+| 13 | [`for` 반복문과 범위 (`..`, `until`, `step`)](ch13_for/explanation.md) | ✅ |
+| 14 | [`while`, `do-while`](ch14_while/explanation.md) | ✅ |
+| 15 | [`break`, `continue`](ch15_break_continue/explanation.md) | ✅ |
+
+### 3부. 함수
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 16 | [함수 만들기](ch16_functions/explanation.md) | ✅ |
+| 17 | [매개변수와 반환값](ch17_parameters_return/explanation.md) | ✅ |
+| 18 | [기본 인자, 이름 붙인 인자](ch18_default_named_args/explanation.md) | ✅ |
+| 19 | [한 줄 함수, 스코프, 함수 나눠 쓰기](ch19_function_practice/explanation.md) | ✅ |
+| 20 | [미니 프로젝트: 계산기](ch20_project_calculator/explanation.md) | ✅ |
+
+### 4부. 여러 값 다루기
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 21 | 배열 (`Array`) | |
+| 22 | 리스트 (`List`) | |
+| 23 | 바꿀 수 있는 리스트 (`MutableList`) | |
+| 24 | `Set`과 `Map` | |
+| 25 | null 안전성 (`?`, `?.`, `?:`) | |
+
+### 5부. 한 단계 더
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 26 | 람다 | |
+| 27 | 컬렉션 함수 (`filter`, `map`, `forEach`) | |
+| 28 | 클래스와 객체 | |
+| 29 | `data class`, 상속, 인터페이스 | |
+| 30 | 최종 프로젝트: 숫자 맞추기 게임 | |
