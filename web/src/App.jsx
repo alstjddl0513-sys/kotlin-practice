@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { loadIndex } from "./data.js";
 import { useProgress } from "./progress.js";
 import { useRoute } from "./router.js";
+import { setOs } from "./os.js";
 import Sidebar from "./components/Sidebar.jsx";
 import Home from "./components/Home.jsx";
 import ChapterPage from "./components/ChapterPage.jsx";
@@ -29,6 +30,16 @@ export default function App() {
       if (!target) return;
       e.preventDefault();
       target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // 설명서의 "🪟 Windows · 🍎 Mac" 탭 버튼(data-os-pick)을 누르면 모든 장에서 그 컴퓨터 기준으로 보여 줘요
+  useEffect(() => {
+    const onClick = (e) => {
+      const button = e.target.closest?.("[data-os-pick]");
+      if (button) setOs(button.dataset.osPick);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

@@ -125,9 +125,49 @@ function makeMarkdown() {
 const md = makeMarkdown();
 
 // env: { n, dir } 어느 장의 글인지 (링크 바꿀 때 써요)
+// ---------- Windows · Mac 탭 ----------
+// 설명서에서 이렇게 쓰면 사이트에서는 탭으로 바뀌어요.
+// (주석이라 VS Code·GitHub 에서는 안 보이고, 두 내용이 차례로 보여요)
+//
+//   <!-- os:windows -->
+//   **🪟 Windows**            ← 탭 이름과 같아서 사이트에서는 빼요 (🪟/🍎 가 들어간 굵은 글씨 한 줄)
+//   ...Windows 내용...
+//   <!-- os:mac -->
+//   **🍎 Mac**
+//   ...Mac 내용...
+//   <!-- /os -->
+const OS_NAMES = { windows: "🪟 Windows", mac: "🍎 Mac" };
+
+function markOsBlocks(src) {
+  return src
+    .replace(/^<!-- os:(windows|mac) -->[ \t]*\n(?:[ \t]*\n)*(?:\*\*[^\n]*(?:🪟|🍎)[^\n]*\*\*[ \t]*\n)?/gm, (_, os) => `\n@@OS-START-${os}@@\n\n`)
+    .replace(/^<!-- \/os -->[ \t]*$/gm, "\n@@OS-END@@\n");
+}
+
+function renderOsBlocks(html, where) {
+  let open = false;
+  const out = html.replace(/<p>@@OS-(START-(windows|mac)|END)@@<\/p>\n?/g, (_, kind, os) => {
+    if (kind === "END") {
+      if (!open) throw new Error(`${where}: <!-- /os --> 앞에 <!-- os:... --> 가 없어요`);
+      open = false;
+      return "</div></div>\n";
+    }
+    const block = `<div class="os-block" data-os="${os}">`;
+    if (open) return `</div>${block}`;
+    open = true;
+    const buttons = Object.entries(OS_NAMES)
+      .map(([id, name]) => `<button type="button" class="os-pick" data-os-pick="${id}">${name}</button>`)
+      .join("");
+    return `<div class="os-tabs"><div class="os-switch" role="group" aria-label="내 컴퓨터 종류">${buttons}</div>${block}`;
+  });
+  if (open) throw new Error(`${where}: <!-- /os --> 로 닫지 않은 Windows · Mac 탭이 있어요`);
+  if (out.includes("@@OS-")) throw new Error(`${where}: <!-- os:... --> 표시는 목록·표 밖, 줄 맨 앞에 써야 해요`);
+  return out;
+}
+
 function renderMarkdown(src, ctx) {
   const env = { ...ctx };
-  let html = md.render(src, env);
+  let html = renderOsBlocks(md.render(markOsBlocks(src), env), `${ctx.dir ?? "?"}`);
   // 💡, ⚠️, 📱 로 시작하는 인용문은 알림 상자로 꾸며요
   html = html.replace(/<blockquote>\s*<p>(💡|⚠️|📱)/g, (_, icon) => {
     const kind = icon === "💡" ? "tip" : icon === "⚠️" ? "warn" : "android";

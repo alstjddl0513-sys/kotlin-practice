@@ -159,7 +159,7 @@ npm run tests      # 정답 코드로 기대 출력 다시 만들기 (교재 정
 | 터미널에서 직접 컴파일·실행 | Kotlin + Java → [3번](#3-터미널에서-직접-실행) |
 | 사이트를 내 PC에서 띄우기 (교재 수정 확인용) | Node.js → [4번](#4-사이트를-내-pc에서-띄우기) |
 
-Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/explanation.md)에 처음부터 정리되어 있어요. Node.js는 [nodejs.org](https://nodejs.org)에서 LTS 버전을 설치하세요.
+Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/explanation.md)에 **Windows·Mac** 둘 다 처음부터 정리되어 있어요. Node.js는 [nodejs.org](https://nodejs.org)에서 LTS 버전을 설치하세요.
 
 ### 1. 교재 읽기
 
@@ -181,7 +181,7 @@ Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/exp
 **실행기 켜기**
 
 1. VS Code에서 `kotlin-practice` 폴더를 열어요.
-2. 터미널을 열어요 (``Ctrl + ` ``).
+2. 터미널을 열어요 (``Ctrl + ` ``, Mac도 `Ctrl`이에요).
 3. 아래 명령어를 입력해요.
 
    ```bash
@@ -201,7 +201,7 @@ Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/exp
 | "내 PC 실행기를 켜 주세요" | 터미널에서 `npm run runner` 가 켜져 있는지 확인해요. 창을 닫으면 꺼져요. |
 | 브라우저가 "로컬 네트워크(기기) 접근"을 물어봐요 | **허용**을 눌러요. Chrome·Edge를 권장해요. |
 | "Kotlin(kotlinc) 이나 Java 를 찾지 못했어요" | 0장대로 설치한 뒤, 실행기를 껐다가(`Ctrl + C`) 다시 켜요. |
-| "이 사이트 주소를 허용하지 않았어요" | 화면에 나온 명령어로 실행기를 다시 켜요. 예: `$env:RUNNER_ORIGINS="http://localhost:3000"; npm run runner` (PowerShell) |
+| "이 사이트 주소를 허용하지 않았어요" | 화면에 나온 명령어로 실행기를 다시 켜요. 예: `$env:RUNNER_ORIGINS="http://localhost:3000"; npm run runner` (Windows PowerShell), `RUNNER_ORIGINS="http://localhost:3000" npm run runner` (Mac) |
 
 ### 3. 터미널에서 직접 실행
 

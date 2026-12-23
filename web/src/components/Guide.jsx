@@ -1,5 +1,6 @@
 // 사이트 이용법: 탭이 각각 뭔지, 어떤 순서로 공부하면 되는지, 실행기는 어떻게 켜는지 한곳에 모아 둔 페이지예요.
 import { chapterHref } from "../router.js";
+import { modKey, useOs } from "../os.js";
 
 const SECTIONS = [
   ["what", "이 사이트로 할 수 있는 것"],
@@ -17,6 +18,8 @@ const SECTIONS = [
 ];
 
 export default function Guide() {
+  const os = useOs();
+  const mac = os === "mac";
   return (
     <article className="site-guide">
       <header className="chapter-head">
@@ -45,7 +48,7 @@ export default function Guide() {
           </tbody>
         </table>
         <p>
-          Kotlin·Java 설치 방법은 <a href={chapterHref(0)}>0장</a>에 처음부터 정리되어 있어요. 아직 아무것도 설치하지 않았다면 0장부터 시작하세요.
+          Kotlin·Java 설치 방법은 <a href={chapterHref(0)}>0장</a>에 Windows·Mac 모두 처음부터 정리되어 있어요. 아직 아무것도 설치하지 않았다면 0장부터 시작하세요.
         </p>
 
         <h2 id="tabs">2. 한 장의 탭 5개</h2>
@@ -93,7 +96,7 @@ export default function Guide() {
           </thead>
           <tbody>
             <tr><td>코드 쓰는 곳</td><td>코드 실행 탭, 풀기 · 채점 화면</td><td>연습장 파일 <code>practice.kt</code></td></tr>
-            <tr><td>실행하는 법</td><td>▶ 실행 버튼 (Ctrl + Enter)</td><td>터미널에 <code>kotlinc ...</code>, <code>java -jar out.jar</code> (0장 7번)</td></tr>
+            <tr><td>실행하는 법</td><td>▶ 실행 버튼 ({modKey(os)} + Enter)</td><td>터미널에 <code>kotlinc ...</code>, <code>java -jar out.jar</code> (0장 7번)</td></tr>
             <tr><td>채점</td><td>돼요</td><td>안 돼요 (정답과 직접 비교)</td></tr>
             <tr><td>좋은 점</td><td>설치·명령어 걱정이 적고, 진도가 자동으로 저장돼요</td><td>실제 개발하는 방식에 더 가까워요</td></tr>
           </tbody>
@@ -115,13 +118,13 @@ export default function Guide() {
         </p>
         <ol>
           <li>VS Code에서 받은 <code>kotlin-practice</code> 폴더를 열어요.</li>
-          <li>터미널을 열어요 (<kbd>Ctrl</kbd> + <kbd>`</kbd>, 숫자 1 왼쪽 키).</li>
+          <li>터미널을 열어요 (<kbd>Ctrl</kbd> + <kbd>`</kbd>, {mac ? "숫자 1 왼쪽 키. Mac에서도 ⌘가 아니라 Ctrl이에요" : "숫자 1 왼쪽 키"}).</li>
           <li>
             아래를 입력해요.
             <pre className="code lang-shell"><code>{"cd web\nnpm install      # 처음 한 번만\nnpm run runner   # 실행기 켜기"}</code></pre>
           </li>
           <li>터미널에 <b>"실행기가 켜졌어요"</b>가 보이면 사이트로 돌아와요. 저절로 <b>"내 PC 실행기 연결됨"</b>으로 바뀌어요.</li>
-          <li>다 썼으면 터미널에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 눌러 꺼요.</li>
+          <li>다 썼으면 터미널에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 눌러 꺼요.{mac && " (Mac에서도 Ctrl + C예요)"}</li>
         </ol>
         <table>
           <thead>
@@ -171,6 +174,10 @@ export default function Guide() {
           <li><b>정답 잠금</b> (오른쪽 위 ⚙ 설정): 켜면 채점이 있는 문제는 한 번 이상 제출해야 정답이 열려요. 정답을 너무 빨리 보는 습관을 막아 줘요.</li>
           <li><b>다시 풀어 볼 문제</b> (첫 화면): 제출했지만 아직 맞히지 못한 문제가 모여요. 복습할 때 쓰세요.</li>
           <li><b>다크 모드</b> (오른쪽 위 ☾ / ☀ 버튼): 밤에 눈이 편해요.</li>
+          <li>
+            <b>🪟 Windows · 🍎 Mac</b> (설명서의 탭, ⚙ 설정 → 내 컴퓨터): 설치 방법처럼 컴퓨터마다 다른 설명은 탭으로 나뉘어 있어요.
+            처음엔 지금 쓰는 컴퓨터에 맞춰 열리고, 한 번 고르면 모든 장에서 그 기준으로 보여요.
+          </li>
         </ul>
 
         <h2 id="progress">9. 진도는 어디에 저장될까</h2>
@@ -206,7 +213,19 @@ export default function Guide() {
 
         <h2 id="faq">12. 자주 묻는 질문</h2>
         <h3>사이트가 예전 모습 그대로예요.</h3>
-        <p>교재가 고쳐졌는데 이전 화면이 보이면 <kbd>Ctrl</kbd> + <kbd>F5</kbd>로 새로고침하세요.</p>
+        <p>
+          교재가 고쳐졌는데 이전 화면이 보이면{" "}
+          {mac ? (
+            <>
+              <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>
+            </>
+          ) : (
+            <>
+              <kbd>Ctrl</kbd> + <kbd>F5</kbd>
+            </>
+          )}
+          로 새로고침하세요.
+        </p>
         <h3>정답과 똑같이 쳤는데 결과가 달라요.</h3>
         <p>큰따옴표(<code>"</code>)와 작은따옴표(<code>'</code>), 괄호 짝, 대소문자(<code>println</code>과 <code>Println</code>)를 확인하세요. 코틀린은 대소문자를 구별해요.</p>
         <h3>실행 버튼이 눌리지 않아요.</h3>

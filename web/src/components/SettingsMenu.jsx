@@ -1,6 +1,7 @@
 // 위쪽 ⚙ 버튼: 공부 설정과 진도 백업(내보내기/가져오기)
 import { useEffect, useRef, useState } from "react";
 import { setSetting, replaceSettings, useSettings } from "../settings.js";
+import { setOs, useOs } from "../os.js";
 
 const PREFIX = "kotlin-practice:";
 const PROGRESS_KEY = "kotlin-practice:progress:v1";
@@ -37,6 +38,7 @@ export default function SettingsMenu({ onImportProgress }) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState(null);
   const settings = useSettings();
+  const os = useOs();
   const box = useRef(null);
   const fileInput = useRef(null);
 
@@ -95,6 +97,25 @@ export default function SettingsMenu({ onImportProgress }) {
       </button>
       {open && (
         <div className="settings-panel" role="dialog" aria-label="설정">
+          <h2>내 컴퓨터</h2>
+          <div className="settings-actions" role="radiogroup" aria-label="내 컴퓨터 종류">
+            {[
+              ["windows", "🪟 Windows"],
+              ["mac", "🍎 Mac"],
+            ].map(([id, name]) => (
+              <button
+                key={id}
+                className={`button small ${os === id ? "primary" : ""}`}
+                role="radio"
+                aria-checked={os === id}
+                onClick={() => setOs(id)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p className="muted">설치 방법이나 단축키처럼 컴퓨터마다 다른 설명을 이 기준으로 보여 줘요.</p>
+
           <h2>공부 설정</h2>
           <label className="setting-row">
             <input

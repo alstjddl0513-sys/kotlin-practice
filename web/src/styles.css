@@ -2052,3 +2052,64 @@ pre.code.lang-output {
 .site-footer a:hover {
   color: var(--accent);
 }
+
+/* ================= 설명서의 Windows · Mac 탭 ================= */
+/* 고른 컴퓨터는 <html data-os="windows|mac"> 에 적혀 있어요 (src/os.js) */
+.os-tabs {
+  margin: 20px 0 24px;
+  padding: 0 0 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.os-switch {
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.os-pick {
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.os-pick:hover {
+  color: var(--text);
+}
+
+:root[data-os="windows"] .os-pick[data-os-pick="windows"],
+:root[data-os="mac"] .os-pick[data-os-pick="mac"] {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--accent-text);
+}
+
+.os-block {
+  padding: 0 20px;
+}
+
+.os-block > :first-child {
+  margin-top: 16px;
+}
+
+:root[data-os="windows"] .os-block[data-os="mac"],
+:root[data-os="mac"] .os-block[data-os="windows"] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .os-block {
+    padding: 0 14px;
+  }
+}

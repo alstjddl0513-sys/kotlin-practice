@@ -16,15 +16,34 @@
 
 실행 명령도 조금 길어져요. 라이브러리 위치(`-cp`, classpath)를 알려 줘야 하거든요.
 
-```bash
+<!-- os:windows -->
+
+**🪟 Windows**
+
+```powershell
 kotlinc -cp libs/kotlinx-coroutines-core-jvm-1.9.0.jar chapters/ch35_coroutine_basics/practice.kt -include-runtime -d out.jar
 java -cp "out.jar;libs/kotlinx-coroutines-core-jvm-1.9.0.jar" PracticeKt
 ```
 
+- 둘째 줄의 `out.jar`와 라이브러리 사이는 **`;`(세미콜론)** 으로 구분해요.
+- VS Code 기본 터미널(PowerShell) 기준이에요. Git Bash에서는 구분 기호 때문에 동작하지 않을 수 있어요.
+
+<!-- os:mac -->
+
+**🍎 Mac**
+
+```bash
+kotlinc -cp libs/kotlinx-coroutines-core-jvm-1.9.0.jar chapters/ch35_coroutine_basics/practice.kt -include-runtime -d out.jar
+java -cp "out.jar:libs/kotlinx-coroutines-core-jvm-1.9.0.jar" PracticeKt
+```
+
+- 둘째 줄의 `out.jar`와 라이브러리 사이는 **`:`(콜론)** 으로 구분해요. Windows의 `;`를 쓰면 실행이 안 돼요.
+
+<!-- /os -->
+
 - 첫 줄: 컴파일할 때 라이브러리를 함께 참고해요.
-- 둘째 줄: 실행할 때 `out.jar`와 라이브러리를 **둘 다** 써요. 윈도우에서는 `;`로 구분해요.
+- 둘째 줄: 실행할 때 `out.jar`와 라이브러리를 **둘 다** 써요.
 - `PracticeKt`는 `practice.kt` 파일의 `main`을 가리키는 이름이에요. (파일 이름 첫 글자를 대문자로 + `Kt`)
-- VS Code 기본 터미널(PowerShell) 기준이에요. Git Bash에서는 경로 구분자 때문에 동작하지 않을 수 있어요.
 
 > 🌐 웹사이트의 **코드 실행** 탭과 채점에서는 실행기가 `libs/`의 라이브러리를 알아서 함께 써요. 이 준비 없이 바로 실행하면 돼요.
 
@@ -303,7 +322,7 @@ fun main() = runBlocking {
 | 일반 `fun` 안에서 `delay` | `suspend fun`이어야 해요. |
 | `runBlocking` 없이 `main`에서 `launch` | 코루틴을 시작할 곳이 없어요. `fun main() = runBlocking { }` |
 | `kotlinc` 할 때 `-cp` 빼먹음 | `unresolved reference 'kotlinx'.` 에러가 나요. |
-| 실행할 때 `java -jar out.jar` | 라이브러리를 못 찾아요. `java -cp "out.jar;libs/..." PracticeKt` |
+| 실행할 때 `java -jar out.jar` | 라이브러리를 못 찾아요. `java -cp "out.jar;libs/..." PracticeKt` (Mac은 `;` 대신 `:`) |
 | `launch` 다음 줄이 코루틴이 끝난 뒤에 실행될 거라 기대 | `launch`는 출발만 시키고 바로 다음 줄로 가요. 기다리려면 `join()` |
 | `delay((3 - i) * 500)` | `Int`끼리 곱하면 `Int`라서 `none of the following candidates is applicable` 컴파일 에러가 나요. `delay`에는 `Long`을 넘겨야 해요. → `500L` |
 | `jobs.joinAll()` 없이 바로 `finished` 출력 | 코루틴이 아직 안 끝나서 `0`이 나와요. |
