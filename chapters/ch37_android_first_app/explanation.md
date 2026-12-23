@@ -15,8 +15,58 @@
 
 ## 1. 준비물: Android Studio
 
-**Android Studio**는 구글이 만든 안드로이드 앱 개발 프로그램이에요.
-아직 없다면 [developer.android.com/studio](https://developer.android.com/studio)에서 내려받아 설치하세요. (설치할 때 나오는 옵션은 모두 기본값으로 두면 돼요)
+**Android Studio**는 구글이 만든 안드로이드 앱 개발 프로그램이에요. 이미 설치했다면 2번으로 넘어가세요.
+
+> ⚠️ 꽤 큰 프로그램이에요. **저장 공간 15GB 이상**이 비어 있어야 하고, 메모리(RAM)는 **8GB 이상**(16GB면 더 쾌적해요)을 권장해요. 처음 설치는 인터넷 속도에 따라 **20~40분** 걸려요.
+
+<!-- os:windows -->
+
+**🪟 Windows**
+
+### ① 내려받아 설치하기
+
+1. 브라우저에서 [developer.android.com/studio](https://developer.android.com/studio)에 들어가 **Download Android Studio** 를 눌러요.
+2. 약관 맨 아래 **동의합니다** 에 체크하고 내려받아요. `android-studio-...-windows.exe` 파일이 받아져요.
+3. 내려받은 파일을 실행해요. "이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?" 라고 물으면 **예** 를 눌러요.
+4. 설치 프로그램은 **Next** 만 눌러 기본값으로 설치해요. (**Android Virtual Device** 항목은 체크된 그대로 두세요. 에뮬레이터에 필요해요)
+5. 마지막 화면에서 **Start Android Studio** 에 체크된 채로 **Finish** 를 눌러요.
+
+### ② 처음 켤 때 설정하기 (Setup Wizard)
+
+1. "Import Android Studio Settings" 를 물으면 **Do not import settings** 를 고르고 **OK**
+2. 통계 정보를 보낼지 물으면 아무거나 골라도 돼요.
+3. **Next** 를 누르다가 **Install Type** 은 **Standard** 를 골라요.
+4. **License Agreement** 화면에서는 **왼쪽 목록의 항목을 하나씩 눌러** 각각 **Accept** 를 골라요. 하나라도 빠지면 Finish 가 눌리지 않아요.
+5. **Finish** 를 누르면 필요한 파일(SDK, 에뮬레이터)을 내려받아요. 끝날 때까지 기다린 뒤 **Finish** 를 눌러요.
+
+**Welcome to Android Studio** 창이 보이면 설치 끝이에요. ✅
+
+<!-- os:mac -->
+
+**🍎 Mac**
+
+### ① 내려받아 설치하기
+
+1. 브라우저에서 [developer.android.com/studio](https://developer.android.com/studio)에 들어가 **Download Android Studio** 를 눌러요.
+2. 약관 맨 아래 **동의합니다** 에 체크하고, 내 Mac에 맞는 파일을 골라 내려받아요.
+   - 화면 왼쪽 위 **사과 모양 메뉴 → 이 Mac에 관하여** 에서 **"칩"** 에 `Apple M1`, `M2` 같은 글자가 있으면 **Mac with Apple chip**
+   - **"프로세서"** 에 `Intel` 이 있으면 **Mac with Intel chip**
+3. 내려받은 `.dmg` 파일을 열면 창이 하나 떠요. **Android Studio** 아이콘을 옆의 **Applications(응용 프로그램)** 폴더로 끌어다 놓아요.
+4. 복사가 끝나면 **응용 프로그램** 폴더(또는 Launchpad)에서 **Android Studio** 를 열어요. "인터넷에서 다운로드한 앱입니다" 라고 물으면 **열기** 를 눌러요.
+
+### ② 처음 켤 때 설정하기 (Setup Wizard)
+
+1. "Import Android Studio Settings" 를 물으면 **Do not import settings** 를 고르고 **OK**
+2. 통계 정보를 보낼지 물으면 아무거나 골라도 돼요.
+3. **Next** 를 누르다가 **Install Type** 은 **Standard** 를 골라요.
+4. **License Agreement** 화면에서는 **왼쪽 목록의 항목을 하나씩 눌러** 각각 **Accept** 를 골라요. 하나라도 빠지면 Finish 가 눌리지 않아요.
+5. **Finish** 를 누르면 필요한 파일(SDK, 에뮬레이터)을 내려받아요. 중간에 **Mac 암호** 를 물으면 입력해요. 끝날 때까지 기다린 뒤 **Finish** 를 눌러요.
+
+**Welcome to Android Studio** 창이 보이면 설치 끝이에요. ✅
+
+> 💡 Dock에 고정해 두면 다음부터 열기 편해요. Android Studio가 켜져 있을 때 Dock의 아이콘을 **Control 키를 누른 채 클릭 → 옵션 → Dock에 유지** 를 고르세요.
+
+<!-- /os -->
 
 ## 2. 새 프로젝트 만들기 ⭐ 이 설정 그대로 해 주세요
 
@@ -57,6 +107,27 @@ Hello Android!
 이 글자가 보이면 성공이에요! 🎉
 
 > 💡 진짜 폰으로 실행하려면 폰의 **개발자 옵션 → USB 디버깅**을 켜고 USB로 연결하면 돼요.
+
+### 에뮬레이터가 안 켜질 때
+
+<!-- os:windows -->
+
+**🪟 Windows**
+
+- **가상화가 꺼져 있는지** 확인해요. `Ctrl + Shift + Esc` 로 **작업 관리자 → 성능 → CPU** 를 열고, 오른쪽 아래 **가상화** 가 **사용** 인지 봐요.
+  - **사용 안 함** 이면 컴퓨터의 BIOS 설정에서 켜야 해요. 방법은 컴퓨터마다 달라서 "내 노트북 모델 이름 + 가상화 켜기"로 검색해 보세요.
+- 에뮬레이터를 켤 때 **Windows Hypervisor Platform** 을 켜라는 안내가 나오면, 시작 메뉴에서 **"Windows 기능 켜기/끄기"** 를 검색해 그 항목에 체크하고 컴퓨터를 다시 시작해요.
+- 진짜 폰을 연결했는데 목록에 안 보이면, 폰 회사의 **USB 드라이버**가 필요할 수 있어요. (예: 삼성은 "삼성 USB 드라이버"를 검색해 설치해요)
+
+<!-- os:mac -->
+
+**🍎 Mac**
+
+- Mac은 따로 설정할 것이 거의 없어요. 에뮬레이터를 처음 켤 때 1~2분 걸리니 조금 기다려 보세요.
+- **Intel Mac** 에서 너무 느리거나 켜지지 않으면, 에뮬레이터를 만들 때 시스템 이미지를 **x86_64** 로 골랐는지 확인하세요. (Apple 칩 Mac은 **arm64** 가 맞아요. 추천 버전을 고르면 알아서 맞춰져요)
+- 진짜 폰은 드라이버 없이 USB로 연결하면 돼요. 폰 화면에 "USB 디버깅을 허용할까요?" 가 뜨면 **허용** 을 눌러요.
+
+<!-- /os -->
 
 ## 4. 프로젝트 구조
 
