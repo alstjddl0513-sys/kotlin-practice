@@ -8,6 +8,7 @@ Kotlin 문법을 공부하고 연습하는 저장소입니다.
 kotlin-practice/
 ├── chapters/        ← 📘 왕초보 따라쓰기 교재 (챕터별 설명서 + 연습장)
 ├── libs/            ← 코루틴 라이브러리 (35~36장에서 사용)
+├── web/             ← 🌐 교재를 웹사이트로 보는 화면 (React + Vite)
 ├── main.kt          ← 기초 문법 한눈에 보기 (요약본)
 ├── .editorconfig    ← 코드 스타일 설정 (들여쓰기 4칸 등)
 └── .gitignore       ← 깃에 올리지 않을 파일 목록 (*.jar)
@@ -98,6 +99,21 @@ fun main() {
 - 다른 사람의 코틀린 코드를 읽고 이해할 수 있어요.
 - Jetpack Compose로 입력, 목록, 화면 이동이 있는 안드로이드 앱을 만들 수 있어요.
 - 그다음 공부(Room, Retrofit 등)로 넘어갈 준비가 돼요. 다음 공부 목록은 [44장 끝부분](chapters/ch44_project_todo_app/explanation.md#-수료를-축하해요)에 있어요.
+
+## 🌐 웹사이트로 보기
+
+교재를 백준·프로그래머스처럼 웹 화면에서 볼 수 있어요. 장마다 **설명 / 따라 쓰기 / 연습 문제 / 연습장 파일** 탭이 있고, 체크한 진도는 브라우저에 저장돼요.
+
+- 온라인: https://alstjddl0513-sys.github.io/kotlin-practice/ (GitHub Pages)
+- 내 PC에서 띄우기 ([Node.js](https://nodejs.org) 필요):
+
+```bash
+cd web
+npm install
+npm run dev      # 화면에 나오는 주소(http://localhost:5173/kotlin-practice/)를 브라우저로 열기
+```
+
+사이트 내용은 `chapters/` 의 `explanation.md`, `practice.kt` 에서 자동으로 만들어져요. 교재를 고치면 사이트도 따라 바뀌어요.
 
 ## 실행 방법
 
