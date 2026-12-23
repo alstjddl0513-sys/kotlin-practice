@@ -231,6 +231,8 @@ npm run dev        # 화면에 나오는 주소(http://localhost:5173/kotlin-pra
 
 코드 실행·채점까지 쓰려면 **다른 터미널**에서 `npm run runner` 도 함께 켜 두세요. `main` 브랜치에 푸시하면 온라인 사이트에도 자동으로 반영돼요.
 
+사이트 코드 구조, 교재 형식 규칙, 채점 데이터 만들기, 포크해서 배포하기는 [web/README.md](web/README.md)에 정리해 두었어요.
+
 ## 📄 라이선스
 
 이 교재(설명서, 연습장, 웹사이트 코드)는 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ko) 라이선스를 따라요. 전문은 [LICENSE](LICENSE) 파일에 있어요.
@@ -251,7 +253,7 @@ npm run dev        # 화면에 나오는 주소(http://localhost:5173/kotlin-pra
 kotlin-practice/
 ├── chapters/        ← 📘 왕초보 따라쓰기 교재 (챕터별 설명서 + 연습장)
 ├── libs/            ← 코루틴 라이브러리 (35~36장에서 사용)
-├── web/             ← 🌐 교재 웹사이트 (React + Vite) + 내 PC 실행기(web/runner)
+├── web/             ← 🌐 교재 웹사이트 (React + Vite) + 내 PC 실행기(web/runner). 자세한 건 web/README.md
 ├── main.kt          ← 기초 문법 한눈에 보기 (요약본)
 ├── .editorconfig    ← 코드 스타일 설정 (들여쓰기 4칸 등)
 ├── .gitignore       ← 깃에 올리지 않을 파일 목록 (컴파일한 *.jar)
