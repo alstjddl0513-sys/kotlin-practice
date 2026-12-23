@@ -44,6 +44,24 @@ fun main() {
     // println(myScore >= 80 && myScore < 90)
 
 
+    // ----- [따라 쓰기 5] && 가 || 보다 먼저 -----
+    // val isStudent = true
+    // val isChild = false
+    // val hasCoupon = false
+    // println(isStudent || isChild && hasCoupon)
+    // println((isStudent || isChild) && hasCoupon)
+
+
+    // ----- [따라 쓰기 6] 대소문자 무시 비교 -----
+    // println("Kotlin" == "kotlin")
+    // println("Kotlin".equals("kotlin", ignoreCase = true))
+
+
+    // ----- [따라 쓰기 7] 짧은 계산 -----
+    // val n = 0
+    // println(n != 0 && 10 / n > 1)
+
+
     // ==================== 연습 문제 ====================
 
     // [연습 1] a = 10, b = 20 을 만들고 아래 네 가지를 출력해 보세요.
@@ -64,6 +82,19 @@ fun main() {
 
     // [연습 5] 정답 비밀번호는 "1234" 예요. input = "0000" 일 때
     //          비밀번호가 틀렸는지(!=) 출력하고, ! 를 써서 맞았는지도 출력해 보세요.
+
+
+    // [연습 6] 윤년은 "4의 배수이면서 100의 배수가 아닌 해" 또는 "400의 배수인 해"예요.
+    //          year = 2024 가 윤년인지 출력해 보세요. 1900, 2000, 2026 으로도 바꿔 보세요.
+
+
+    // [연습 7] "계속할까요? (yes/no): " 를 묻고 입력받은 뒤,
+    //          == 로 비교한 결과와 equals(..., ignoreCase = true) 로 비교한 결과를 출력해 보세요.
+    //          YES 를 입력하면 결과가 어떻게 다른가요?
+
+
+    // [연습 8] total = 100, people = 0 일 때 "한 사람당 10 이상 나눌 수 있는지"를
+    //          에러 없이 출력해 보세요. 힌트: people != 0 을 && 의 왼쪽에!
 
 
 }
