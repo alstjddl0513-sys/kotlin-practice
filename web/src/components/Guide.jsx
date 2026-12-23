@@ -107,8 +107,14 @@ export default function Guide() {
         <p>
           이 사이트의 코드는 인터넷 서버가 아니라 <b>내 컴퓨터의 Kotlin</b>으로 실행돼요. 그래서 웹과 내 컴퓨터를 이어 주는 <b>실행기</b>를 켜 두어야 해요.
         </p>
+        <p>
+          <b>처음 한 번만: 교재 폴더 받기.</b> 실행기는 교재 저장소 안에 들어 있어요.{" "}
+          <a href="https://github.com/alstjddl0513-sys/kotlin-practice" target="_blank" rel="noreferrer">저장소 페이지</a>에서 초록색 <b>Code</b> 버튼 → <b>Download ZIP</b>을 누르고 압축을 풀어요.
+          git을 쓴다면 <code>git clone https://github.com/alstjddl0513-sys/kotlin-practice.git</code>으로 받아도 돼요.
+          35·36장(코루틴)에 필요한 라이브러리도 <code>libs</code> 폴더에 함께 들어 있어요.
+        </p>
         <ol>
-          <li>VS Code에서 <code>kotlin-practice</code> 폴더를 열어요.</li>
+          <li>VS Code에서 받은 <code>kotlin-practice</code> 폴더를 열어요.</li>
           <li>터미널을 열어요 (<kbd>Ctrl</kbd> + <kbd>`</kbd>, 숫자 1 왼쪽 키).</li>
           <li>
             아래를 입력해요.

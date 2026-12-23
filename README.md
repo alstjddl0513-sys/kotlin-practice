@@ -164,6 +164,17 @@ Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/exp
 
 웹사이트의 코드는 **내 컴퓨터의 Kotlin**으로 실행돼요. 그래서 실행기를 먼저 켜 두어야 해요.
 
+**처음 한 번만: 교재 폴더 받기**
+
+실행기는 이 저장소 안에 들어 있어서, 내 컴퓨터에 교재 폴더가 있어야 해요. 둘 중 편한 방법으로 받으세요.
+
+- **ZIP으로 받기:** [저장소 페이지](https://github.com/alstjddl0513-sys/kotlin-practice)에서 초록색 **Code** 버튼 → **Download ZIP** → 압축을 풀어요.
+- **git으로 받기:** `git clone https://github.com/alstjddl0513-sys/kotlin-practice.git`
+
+35·36장(코루틴)에 필요한 라이브러리도 `libs` 폴더에 함께 들어 있어요.
+
+**실행기 켜기**
+
 1. VS Code에서 `kotlin-practice` 폴더를 열어요.
 2. 터미널을 열어요 (``Ctrl + ` ``).
 3. 아래 명령어를 입력해요.

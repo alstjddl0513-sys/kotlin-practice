@@ -67,7 +67,7 @@ export function RunnerStatus({ runner, onRetry }) {
       <h3>내 PC 실행기를 켜 주세요</h3>
       <p>
         코드는 이 웹사이트가 아니라 <b>내 컴퓨터</b>의 kotlinc 로 실행돼요. 터미널(VS Code 에서는 Ctrl + `)을 열고
-        교재 폴더에서 아래를 입력하세요.
+        교재 폴더에서 아래를 입력하세요. 교재 폴더가 아직 없다면 <a href="#/guide">사이트 이용법</a> 5번을 먼저 보세요.
       </p>
       <pre className="code lang-shell">
         <code>

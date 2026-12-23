@@ -11,8 +11,8 @@
 ## ⚙️ 실행 준비 (이번 장과 다음 장만 필요해요)
 
 코루틴은 코틀린 기본 설치에 들어 있지 않은 **라이브러리**가 필요해요.
-프로젝트의 `libs/` 폴더에 `kotlinx-coroutines-core-jvm-1.9.0.jar` 파일이 있는지 확인하세요.
-(없으면 [libs/README.md](../../libs/README.md)를 보고 내려받으세요)
+이 라이브러리 파일(`kotlinx-coroutines-core-jvm-1.9.0.jar`)은 교재의 `libs/` 폴더에 함께 들어 있어요.
+(혹시 없다면 [libs/README.md](../../libs/README.md)를 보고 내려받으세요)
 
 실행 명령도 조금 길어져요. 라이브러리 위치(`-cp`, classpath)를 알려 줘야 하거든요.
 
