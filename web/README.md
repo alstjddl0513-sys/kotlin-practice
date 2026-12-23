@@ -69,7 +69,7 @@ web/
 | 쓰는 법 | 사이트에서 |
 | --- | --- |
 | `// ----- [따라 쓰기 1] 제목 -----` 다음 줄부터 `//` 주석으로 예제 | **따라 쓰기** 탭의 카드. 주석이 끝나는 곳까지가 예제예요. |
-| 제목 끝에 `(main 바깥)` 같은 괄호 | 카드에 "어디에 쓰는지" 표시가 붙어요. |
+| 제목 끝에 `(main 바깥)`, `(main 안)` 처럼 `main` 으로 시작하는 괄호 | 카드에 "어디에 쓰는지" 표시가 붙어요. |
 | 예제 주석 안의 `// ※ ...` 줄 | 코드가 아니라 카드 위의 안내 문장이 돼요. |
 | `// [연습 1] 문제` | **연습 문제** 탭의 카드. 다음 줄을 `//   ` (빈칸 2개 이상)로 시작하면 문제가 이어져요. |
 | 문제 앞의 `(도전)`, `(실험)` | "도전", "실험" 표시. 실험 문제는 채점하지 않아요. |
@@ -82,7 +82,7 @@ web/
 | --- | --- |
 | `## 연습 문제 정답` 아래 `### 연습 1. 제목` | 연습 문제 카드의 **정답 보기**. 설명 탭에서는 빠져요. |
 | 정답 안 코드 블록에 `❌` 가 들어 있음 | "틀린 코드"로 보고, 채점 화면의 **시작 코드**로 넣어 줘요. |
-| `## 제목` | 오른쪽 **이 장의 목차**에 나와요. |
+| `## 제목` | 오른쪽 **이 장의 목차**에 나와요. (`##` 제목이 3개 이상일 때만 목차가 보여요) |
 | `> 💡`, `> ⚠️`, `> 📱` 로 시작하는 인용문 | 팁, 주의, 안드로이드 알림 상자로 꾸며져요. |
 | `[3장](../ch03_variables/explanation.md)` | 사이트 안의 3장으로 가는 링크로 바뀌어요. |
 | `[위 표](#제목-id)` | 같은 장 안의 그 제목으로 스크롤해요. |
@@ -141,7 +141,7 @@ Mac 내용...
 
 | 환경 변수 | 뜻 |
 | --- | --- |
-| `RUNNER_ORIGINS` | 허용할 사이트 주소를 더해요. 여러 개는 쉼표로. 예: `RUNNER_ORIGINS="https://내아이디.github.io" npm run runner` |
+| `RUNNER_ORIGINS` | 허용할 사이트 주소를 더해요. 여러 개는 쉼표로. 예: Mac 은 `RUNNER_ORIGINS="https://내아이디.github.io" npm run runner`, Windows PowerShell 은 `$env:RUNNER_ORIGINS="https://내아이디.github.io"; npm run runner` |
 | `RUNNER_PORT` | 포트를 바꿔요. 바꿨다면 사이트에서도 브라우저 개발자 도구 콘솔에 `localStorage.setItem("kotlin-practice:runner-url", "http://127.0.0.1:포트")` 를 입력해 알려 줘요. |
 
 ## 브라우저에 저장되는 것
@@ -161,16 +161,17 @@ Mac 내용...
 
 ## 배포 (GitHub Pages)
 
-`.github/workflows/pages.yml` 이 `main` 브랜치에 `chapters/`, `web/`, 워크플로 파일이 바뀌면 `npm ci` → `npm run build` 를 하고 `web/dist` 를 GitHub Pages 에 올려요. README 만 바꾼 커밋은 배포하지 않아요.
+`.github/workflows/pages.yml` 이 `main` 브랜치에 `chapters/`, `web/`, 워크플로 파일이 바뀌면 `npm ci` → `npm run build` 를 하고 `web/dist` 를 GitHub Pages 에 올려요. 저장소 맨 위 `README.md` 처럼 이 세 곳 밖의 파일만 바꾼 커밋은 배포하지 않아요. **Actions** 탭에서 직접 돌릴 수도 있어요.
 
 ### 포크해서 내 사이트로 띄우려면
 
-1. 저장소 **Settings → Pages → Source** 를 **GitHub Actions** 로 바꿔요.
-2. 저장소 이름이 `kotlin-practice` 가 아니라면 `vite.config.js` 의 `base` 를 `/새-저장소-이름/` 으로 바꿔요.
-3. 원래 저장소 주소가 적힌 곳을 내 주소로 바꿔요.
+1. 포크한 저장소는 Actions 가 꺼져 있을 수 있어요. **Actions** 탭에서 워크플로를 켜요.
+2. 저장소 **Settings → Pages → Source** 를 **GitHub Actions** 로 바꿔요.
+3. 저장소 이름이 `kotlin-practice` 가 아니라면 `vite.config.js` 의 `base` 를 `/새-저장소-이름/` 으로 바꿔요.
+4. 원래 저장소 주소가 적힌 곳을 내 주소로 바꿔요.
    - `scripts/build-content.mjs` 의 `REPO_URL` (설명서 안 링크가 여는 GitHub 주소)
    - `runner/server.mjs` 의 `ALLOWED_ORIGINS` (실행기가 허용하는 사이트 주소. 고치지 않고 `RUNNER_ORIGINS` 로 더해도 돼요)
    - `src/App.jsx` 아래 라이선스 표시, `src/components/Guide.jsx` 의 저장소 링크
-4. `main` 에 푸시하면 **Actions** 탭에서 배포가 돌아요. 끝나면 `https://내아이디.github.io/저장소-이름/` 에서 열려요.
+5. `main` 에 푸시하면 **Actions** 탭에서 배포가 돌아요. 끝나면 `https://내아이디.github.io/저장소-이름/` 에서 열려요.
 
 교재와 사이트 코드는 [CC BY-NC 4.0](../LICENSE) 을 따라요. 포크해서 쓸 때도 원본 출처를 밝혀 주세요.
