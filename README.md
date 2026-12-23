@@ -17,6 +17,7 @@ kotlin-practice/
 
 [chapters/](chapters/README.md) 폴더에 챕터별 교재가 있어요. 챕터마다 설명서(`explanation.md`)와 연습장(`practice.kt`)이 짝을 이뤄요.
 
+- **0장. 시작하기 전에**: 코틀린 소개, 장단점, 설치 방법, 터미널 사용법, 용어 사전, FAQ — [처음이라면 여기부터!](chapters/ch00_getting_started/explanation.md)
 - **기초편 (1~30장)**: 프로그래밍을 처음 하는 사람을 위한 코틀린 기초
 - **안드로이드 심화편 (31~44장)**: 안드로이드에 필요한 코틀린 심화 + Jetpack Compose 앱 만들기
 

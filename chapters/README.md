@@ -8,6 +8,11 @@
 | `explanation.md` | **설명서.** 코드를 한 줄씩 풀어서 설명하고, 연습 문제 정답도 들어 있어요. |
 | `practice.kt` | **연습장.** 예제를 직접 따라 쓰고, 연습 문제를 풀어 보는 파일이에요. |
 
+## 👉 처음이라면 여기부터
+
+프로그래밍이 처음이거나 아직 아무것도 설치하지 않았다면 **[0장. 시작하기 전에](ch00_getting_started/explanation.md)** 를 먼저 읽으세요.
+코틀린이 어떤 언어인지, 장단점, 설치 방법(JDK, kotlinc, VS Code), 터미널 사용법, 용어 사전, 자주 묻는 질문이 들어 있어요.
+
 ## 공부하는 순서 (챕터마다 반복)
 
 1. `explanation.md`를 처음부터 끝까지 읽어요. (VS Code에서 `Ctrl + Shift + V`를 누르면 보기 좋게 열려요)
@@ -34,6 +39,11 @@ java -jar out.jar
 ## 전체 목차
 
 제목을 누르면 그 챕터의 설명서가 열려요.
+
+### 0부. 준비
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 00 | [시작하기 전에 (코틀린 소개, 장단점, 설치, 터미널, 용어, FAQ)](ch00_getting_started/explanation.md) | ✅ |
 
 ### 1부. 첫걸음
 | 챕터 | 주제 | |
@@ -110,10 +120,12 @@ java -jar out.jar
 | 챕터 | 주제 | |
 | --- | --- | --- |
 | 37 | [Android Studio와 첫 앱 (`@Composable`, `Text`, `@Preview`)](ch37_android_first_app/explanation.md) | ✅ |
-| 38 | 레이아웃 (`Column`, `Row`, `Box`, `Modifier`) | |
-| 39 | 상태와 버튼 (`remember`, `mutableStateOf`) | |
-| 40 | 입력받기 (`TextField`) | |
-| 41 | 리스트 화면 (`LazyColumn`) | |
-| 42 | 화면 이동 (Navigation) | |
-| 43 | `ViewModel`로 상태 관리하기 | |
-| 44 | 최종 프로젝트: 할 일 앱 | |
+| 38 | [레이아웃 (`Column`, `Row`, `Box`, `Modifier`)](ch38_compose_layout/explanation.md) | ✅ |
+| 39 | [상태와 버튼 (`remember`, `mutableStateOf`)](ch39_compose_state/explanation.md) | ✅ |
+| 40 | [입력받기 (`TextField`)](ch40_compose_textfield/explanation.md) | ✅ |
+| 41 | [리스트 화면 (`LazyColumn`)](ch41_compose_lazycolumn/explanation.md) | ✅ |
+| 42 | [화면 이동 (Navigation)](ch42_compose_navigation/explanation.md) | ✅ |
+| 43 | [`ViewModel`로 상태 관리하기](ch43_viewmodel/explanation.md) | ✅ |
+| 44 | [최종 프로젝트: 할 일 앱](ch44_project_todo_app/explanation.md) | ✅ |
+
+🎓 44장까지 끝냈다면 안드로이드 심화편까지 수료예요! 다음에 공부할 것은 [44장 끝부분](ch44_project_todo_app/explanation.md#-수료를-축하해요)을 참고하세요.

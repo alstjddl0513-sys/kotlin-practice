@@ -1,0 +1,374 @@
+# Chapter 44. 최종 프로젝트 — 할 일 앱 만들기 📝
+
+## 이번 장에서 배울 것
+
+지금까지 배운 것을 **모두 합쳐서** 진짜 쓸 수 있는 할 일(To-Do) 앱을 만들어요.
+
+| 쓰는 기술 | 배운 장 |
+| --- | --- |
+| `data class`, `copy` | 29장 |
+| `ViewModel`, `private set` | 43장 |
+| `mutableStateListOf` | 41장 |
+| `OutlinedTextField` | 40장 |
+| `LazyColumn` | 41장 |
+| `Row`, `Column`, `Modifier.weight` | 38장 |
+| `count`, `filter` 같은 컬렉션 함수 | 27장 |
+
+## 0. 준비
+
+43장에서 추가한 `lifecycle-viewmodel-compose` 라이브러리를 그대로 써요. 아직 안 했다면 43장 0번을 먼저 따라 하세요.
+
+## 1. 완성된 앱의 모습
+
+```
+┌──────────────────────────────┐
+│ 할 일 목록                    │
+│ ┌──────────────────┐ ┌────┐  │
+│ │ 할 일을 입력하세요 │ │추가│  │
+│ └──────────────────┘ └────┘  │
+│ 완료 1 / 전체 3               │
+│ ☑ ~~우유 사기~~         삭제  │
+│ ☐ 코틀린 44장 공부       삭제  │
+│ ☐ 운동하기              삭제  │
+└──────────────────────────────┘
+```
+
+- 글을 쓰고 **추가**를 누르면 목록에 생겨요.
+- 체크박스를 누르면 **완료** 표시(가운데 줄)가 생겨요.
+- **삭제**를 누르면 사라져요.
+
+## 2. 데이터 모양: `data class Todo`
+
+```kotlin
+data class Todo(
+    val id: Int,
+    val title: String,
+    val done: Boolean = false
+)
+```
+
+| 속성 | 뜻 |
+| --- | --- |
+| `id` | 할 일마다 다른 **번호표**. 같은 제목의 할 일이 두 개여도 구분할 수 있어요. |
+| `title` | 할 일 내용 |
+| `done` | 끝냈는지. 기본값은 `false`(18장 기본값) |
+
+모두 `val`이에요. 바꿀 땐 `copy`로 **새 객체**를 만들어 바꿔 끼워요. 이렇게 해야 Compose가 "바뀌었다!"를 확실히 알아채요.
+
+## 3. 두뇌: `TodoViewModel` ⭐
+
+```kotlin
+class TodoViewModel : ViewModel() {
+    val todos = mutableStateListOf<Todo>()
+    private var nextId = 1
+
+    fun add(title: String) {
+        if (title.isBlank()) return
+        todos.add(Todo(id = nextId, title = title.trim()))
+        nextId++
+    }
+
+    fun toggle(todo: Todo) {
+        val index = todos.indexOf(todo)
+        if (index != -1) {
+            todos[index] = todo.copy(done = !todo.done)
+        }
+    }
+
+    fun delete(todo: Todo) {
+        todos.remove(todo)
+    }
+}
+```
+
+### 해석
+
+| 조각 | 뜻 |
+| --- | --- |
+| `val todos = mutableStateListOf<Todo>()` | 할 일 목록. 추가·삭제·교체하면 화면이 저절로 바뀌어요. |
+| `private var nextId = 1` | 다음에 줄 번호표. 바깥에선 볼 필요가 없어서 `private`이에요. |
+| `if (title.isBlank()) return` | 빈칸이나 띄어쓰기만 있으면 **아무것도 안 하고** 끝내요. |
+| `title.trim()` | 앞뒤 띄어쓰기를 지워요. (`"  공부 "` → `"공부"`) |
+| `todos.indexOf(todo)` | 그 할 일이 **몇 번째**에 있는지 찾아요. 없으면 `-1`이에요. |
+| `todo.copy(done = !todo.done)` | `done`만 반대로 바꾼 **새 Todo**를 만들어요. |
+| `todos[index] = ...` | 그 자리를 새 Todo로 **바꿔 끼워요.** |
+
+## 4. 한 줄 그리기: `TodoItem`
+
+```kotlin
+@Composable
+fun TodoItem(todo: Todo, onToggle: () -> Unit, onDelete: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Checkbox(checked = todo.done, onCheckedChange = { onToggle() })
+        Text(
+            text = todo.title,
+            modifier = Modifier.weight(1f),
+            fontSize = 18.sp,
+            color = if (todo.done) Color.Gray else Color.Black,
+            textDecoration = if (todo.done) TextDecoration.LineThrough else TextDecoration.None
+        )
+        TextButton(onClick = onDelete) {
+            Text("삭제")
+        }
+    }
+}
+```
+
+| 조각 | 뜻 |
+| --- | --- |
+| `Checkbox(checked = ..., onCheckedChange = { ... })` | 체크박스예요. `checked`로 체크 여부를 보여 주고, 누르면 `onCheckedChange`가 불려요. (`TextField`의 `value`/`onValueChange`와 같은 방식!) |
+| `Modifier.weight(1f)` | 제목이 남는 공간을 다 차지해서, 삭제 버튼은 **오른쪽 끝**으로 밀려나요. |
+| `TextDecoration.LineThrough` | 글자 가운데에 **줄을 그어요.** 완료 표시예요. |
+
+`TodoItem`은 ViewModel을 몰라요. "눌렸어요"만 함수(`onToggle`, `onDelete`)로 알려 줘요. (42장과 같은 방식)
+
+## 5. 전체 화면: `TodoScreen`
+
+```kotlin
+@Composable
+fun TodoScreen(viewModel: TodoViewModel = viewModel()) {
+    var input by remember { mutableStateOf("") }
+    val doneCount = viewModel.todos.count { it.done }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        Text("할 일 목록", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            OutlinedTextField(
+                value = input,
+                onValueChange = { input = it },
+                label = { Text("할 일을 입력하세요") },
+                singleLine = true,
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(
+                onClick = {
+                    viewModel.add(input)
+                    input = ""
+                },
+                enabled = input.isNotBlank()
+            ) {
+                Text("추가")
+            }
+        }
+
+        Text(
+            text = "완료 $doneCount / 전체 ${viewModel.todos.size}",
+            color = Color.Gray,
+            modifier = Modifier.padding(vertical = 8.dp)
+        )
+
+        if (viewModel.todos.isEmpty()) {
+            Text("할 일이 없어요. 하나 추가해 보세요!", color = Color.Gray)
+        }
+
+        LazyColumn {
+            items(viewModel.todos, key = { it.id }) { todo ->
+                TodoItem(
+                    todo = todo,
+                    onToggle = { viewModel.toggle(todo) },
+                    onDelete = { viewModel.delete(todo) }
+                )
+            }
+        }
+    }
+}
+```
+
+| 조각 | 뜻 |
+| --- | --- |
+| `var input by remember { ... }` | 입력 칸 글자는 이 화면 안에서만 쓰니 `remember`로 충분해요. |
+| `viewModel.todos.count { it.done }` | 완료된 할 일 개수 (27장 `count`) |
+| `items(viewModel.todos, key = { it.id })` | `key`로 각 줄에 **번호표**를 붙여요. 중간 항목을 지워도 Compose가 어느 줄인지 헷갈리지 않아요. |
+
+## 6. 데이터가 흐르는 길
+
+```
+[사용자가 체크박스 누름]
+      ↓  onToggle()
+[TodoScreen] → viewModel.toggle(todo)
+      ↓
+[TodoViewModel] todos[index] = todo.copy(done = true)
+      ↓  (상태가 바뀜)
+[Compose가 화면을 다시 그림] → 체크 표시 + 가운데 줄
+```
+
+**이벤트는 위로(화면 → ViewModel), 데이터는 아래로(ViewModel → 화면)** 흘러요.
+안드로이드 앱은 대부분 이 모양으로 만들어져요. 이 흐름을 이해했다면 기본기는 끝났어요! 🎉
+
+## 꼭 기억할 것
+
+1. 데이터는 `data class`, 바꿀 땐 `copy`로 새로 만들어 바꿔 끼워요.
+2. 목록과 규칙은 `ViewModel`에, 그리는 건 Composable에.
+3. 한 줄짜리 Composable(`TodoItem`)은 함수(`onToggle`, `onDelete`)로 이벤트를 알려요.
+4. `LazyColumn`의 `items`에는 `key = { it.id }`를 붙여 주세요.
+
+## 자주 하는 실수
+
+| 실수 | 해결 |
+| --- | --- |
+| `todo.done = true` | `val`이라 안 돼요. `todos[index] = todo.copy(done = true)` |
+| `Todo`의 `done`을 `var`로 바꾸고 직접 수정 | 리스트는 그대로라서 화면이 **안 바뀔 수 있어요.** `copy`로 바꿔 끼우세요. |
+| 체크박스를 눌러도 체크가 안 됨 | `onCheckedChange`에서 ViewModel 함수를 부르는지 확인하세요. |
+| 삭제 버튼이 제목 바로 옆에 붙음 | 제목 `Text`에 `Modifier.weight(1f)`를 주세요. |
+| `TextDecoration` 빨간 줄 | `Alt + Enter` → `androidx.compose.ui.text.style.TextDecoration` |
+
+## 연습 문제 정답
+
+### 연습 1. 남은 할 일 안내 문구
+
+```kotlin
+@Composable
+fun TodoSummary(todos: List<Todo>) {
+    val remaining = todos.count { !it.done }
+    val message = when {
+        todos.isEmpty() -> "할 일을 추가해 보세요."
+        remaining == 0 -> "모두 끝냈어요! 대단해요!"
+        else -> "남은 할 일 ${remaining}개"
+    }
+    Text(message, fontSize = 18.sp, color = if (remaining == 0 && todos.isNotEmpty()) Color.Blue else Color.Black)
+}
+```
+
+`TodoScreen` 안에서 `TodoSummary(viewModel.todos)`로 불러요.
+
+### 연습 2. 완료 항목 한꺼번에 지우기
+
+`TodoViewModel` 안에 함수를 하나 추가해요. (아래는 추가한 뒤의 전체 모습이에요)
+
+```kotlin
+class TodoViewModel : ViewModel() {
+    val todos = mutableStateListOf<Todo>()
+    private var nextId = 1
+
+    fun add(title: String) {
+        if (title.isBlank()) return
+        todos.add(Todo(id = nextId, title = title.trim()))
+        nextId++
+    }
+
+    fun toggle(todo: Todo) {
+        val index = todos.indexOf(todo)
+        if (index != -1) {
+            todos[index] = todo.copy(done = !todo.done)
+        }
+    }
+
+    fun delete(todo: Todo) {
+        todos.remove(todo)
+    }
+
+    fun clearDone() {
+        todos.removeAll { it.done }
+    }
+}
+```
+
+화면에는 버튼을 추가해요.
+
+```kotlin
+@Composable
+fun ClearDoneButton(viewModel: TodoViewModel) {
+    OutlinedButton(
+        onClick = { viewModel.clearDone() },
+        enabled = viewModel.todos.any { it.done }
+    ) {
+        Text("완료 항목 지우기")
+    }
+}
+```
+
+- `removeAll { it.done }` → 조건에 맞는 항목을 **모두** 지워요.
+- `any { it.done }` → 하나라도 완료된 게 있으면 `true`. 지울 게 없으면 버튼을 꺼 둬요.
+
+### 연습 3. 전체 / 진행 중 / 완료 필터
+
+```kotlin
+enum class TodoFilter(val label: String) {
+    ALL("전체"), ACTIVE("진행 중"), DONE("완료")
+}
+
+@Composable
+fun FilteredTodoList(viewModel: TodoViewModel = viewModel()) {
+    var filter by remember { mutableStateOf(TodoFilter.ALL) }
+    val shown = when (filter) {
+        TodoFilter.ALL -> viewModel.todos
+        TodoFilter.ACTIVE -> viewModel.todos.filter { !it.done }
+        TodoFilter.DONE -> viewModel.todos.filter { it.done }
+    }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TodoFilter.entries.forEach { f ->
+                if (f == filter) {
+                    Button(onClick = { filter = f }) { Text(f.label) }
+                } else {
+                    OutlinedButton(onClick = { filter = f }) { Text(f.label) }
+                }
+            }
+        }
+        LazyColumn {
+            items(shown, key = { it.id }) { todo ->
+                TodoItem(
+                    todo = todo,
+                    onToggle = { viewModel.toggle(todo) },
+                    onDelete = { viewModel.delete(todo) }
+                )
+            }
+        }
+    }
+}
+```
+
+- `enum class`(32장)로 필터 세 가지를 정했어요. `TodoFilter.entries`는 모든 값을 리스트로 줘요.
+- 고른 필터는 꽉 찬 `Button`, 나머지는 테두리만 있는 `OutlinedButton`으로 보여 줘요.
+- 원래 목록(`viewModel.todos`)은 그대로 두고, **보여 줄 목록**(`shown`)만 `filter`로 걸러요.
+
+### 연습 4. (도전) 진행률 막대
+
+```kotlin
+@Composable
+fun TodoProgress(todos: List<Todo>) {
+    val total = todos.size
+    val done = todos.count { it.done }
+    val ratio = if (total == 0) 0f else done.toFloat() / total
+
+    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Text("진행률 ${(ratio * 100).toInt()}%  ($done / $total)")
+        LinearProgressIndicator(
+            progress = { ratio },
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+```
+
+- `done.toFloat() / total` → 정수끼리 나누면 소수점이 버려져서(05장) `0`이 돼요. 그래서 `Float`로 바꿔서 나눴어요.
+- `if (total == 0) 0f` → 0으로 나누지 않게 막았어요.
+- `LinearProgressIndicator(progress = { 0.6f })` → 막대가 60% 채워져요.
+
+---
+
+## 🎓 수료를 축하해요!
+
+여기까지 왔다면 여러분은
+
+- 코틀린 문법 (변수, 조건문, 반복문, 함수, 클래스, 컬렉션, 널 안전, 람다, 코루틴)
+- 안드로이드 Compose 화면 (레이아웃, 상태, 입력, 목록, 화면 이동, ViewModel)
+
+을 모두 한 번씩 써 본 거예요.
+
+### 다음에 공부하면 좋은 것
+
+| 주제 | 무엇을 할 수 있나요 |
+| --- | --- |
+| **Room** | 앱을 꺼도 할 일이 **사라지지 않게** 폰에 저장해요. |
+| **Retrofit** | 인터넷에서 **진짜 데이터**(날씨, 뉴스)를 받아와요. |
+| **Hilt** | 큰 앱에서 객체를 깔끔하게 연결해요. |
+| **Flow** | 계속 바뀌는 데이터를 코루틴으로 다뤄요. |
+
+가장 좋은 공부는 **내가 쓰고 싶은 앱을 직접 만들어 보는 것**이에요. 이 할 일 앱에 기능을 하나씩 붙여 보는 것부터 시작해 보세요!
