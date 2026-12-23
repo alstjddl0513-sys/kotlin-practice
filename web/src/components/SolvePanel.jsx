@@ -5,7 +5,7 @@ import { RunnerStatus, useRunner } from "./RunnerStatus.jsx";
 import { judgeCode, compileHint, runtimeHint, runtimeLine } from "../runner.js";
 import { compareOutput, extractPrompts, firstDiffLine, normalize } from "../judge.js";
 import { chapterHref, solveHref } from "../router.js";
-import { isAnswerLocked, LOCK_CONFIRM, useSettings } from "../settings.js";
+import { isAnswerLocked, LOCK_CONFIRM, useSettings, CODE_IMPORTED } from "../settings.js";
 
 const TEMPLATE = "fun main() {\n    \n}\n";
 const codeKey = (id) => `kotlin-practice:solve:v1:${id}`;
@@ -54,6 +54,18 @@ export default function SolvePanel({ chapter, k, progress, mark }) {
   const resultRef = useRef(null);
 
   useEffect(() => () => clearTimeout(saveTimer.current), []);
+
+  // 백업을 가져오면 편집기도 가져온 코드로 바꿔요.
+  useEffect(() => {
+    const onImported = () => {
+      clearTimeout(saveTimer.current); // 가져오기 직전에 친 글자가 가져온 코드를 덮어쓰지 않게
+      editor.current?.setValue(localStorage.getItem(codeKey(id)) ?? judge?.starter ?? TEMPLATE);
+      setReport(null);
+      setFailure(null);
+    };
+    window.addEventListener(CODE_IMPORTED, onImported);
+    return () => window.removeEventListener(CODE_IMPORTED, onImported);
+  }, [id, judge]);
 
   // 채점이 끝나면 결과가 보이게 내려가요.
   useEffect(() => {

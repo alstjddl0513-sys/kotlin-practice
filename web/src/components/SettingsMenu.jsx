@@ -1,6 +1,6 @@
 // 위쪽 ⚙ 버튼: 공부 설정과 진도 백업(내보내기/가져오기)
 import { useEffect, useRef, useState } from "react";
-import { setSetting, replaceSettings, useSettings } from "../settings.js";
+import { setSetting, replaceSettings, useSettings, CODE_IMPORTED } from "../settings.js";
 import { setOs, useOs } from "../os.js";
 
 const PREFIX = "kotlin-practice:";
@@ -76,6 +76,7 @@ export default function SettingsMenu({ onImportProgress }) {
       }
       replaceSettings(data.settings || {});
       onImportProgress(data.progress);
+      window.dispatchEvent(new Event(CODE_IMPORTED));
       setMessage("백업을 가져왔어요.");
     } catch {
       setMessage("이 파일은 코틀린 연습장 백업 파일이 아니에요.");

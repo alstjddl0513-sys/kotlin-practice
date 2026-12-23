@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import CodeEditor from "./CodeEditor.jsx";
 import { runCode, compileHint, runtimeHint, runtimeLine } from "../runner.js";
 import { RunnerStatus, useRunner } from "./RunnerStatus.jsx";
+import { CODE_IMPORTED } from "../settings.js";
 
 const codeKey = (n) => `kotlin-practice:code:v1:${n}`;
 const stdinKey = (n) => `kotlin-practice:stdin:v1:${n}`;
@@ -39,6 +40,21 @@ export default function RunPanel({ chapter }) {
   };
 
   useEffect(() => () => clearTimeout(saveTimer.current), []);
+
+  // 백업을 가져오면 편집기와 입력값도 가져온 내용으로 바꿔요.
+  useEffect(() => {
+    const onImported = () => {
+      clearTimeout(saveTimer.current); // 가져오기 직전에 친 글자가 가져온 코드를 덮어쓰지 않게
+      const text = localStorage.getItem(codeKey(n)) ?? chapter.practice;
+      editor.current?.setValue(text);
+      setUsesInput(/readln|readLine/.test(text));
+      setStdin(localStorage.getItem(stdinKey(n)) ?? "");
+      setResult(null);
+      setFailure(null);
+    };
+    window.addEventListener(CODE_IMPORTED, onImported);
+    return () => window.removeEventListener(CODE_IMPORTED, onImported);
+  }, [n, chapter.practice]);
 
   const onStdin = (e) => {
     setStdin(e.target.value);

@@ -55,3 +55,6 @@ export function isAnswerLocked(settings, exercise, judgeState) {
 
 export const LOCK_CONFIRM =
   "정답 잠금이 켜져 있어요. 먼저 풀어서 한 번 제출해 보면 정답이 열려요.\n그래도 지금 정답을 볼까요?";
+
+// 백업을 가져와 저장된 코드가 바뀌면 알려요. 열려 있는 편집기(코드 실행, 문제 풀기)가 새 코드로 바꿔요.
+export const CODE_IMPORTED = "kotlin-practice:code-imported";
