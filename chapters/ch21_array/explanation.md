@@ -5,6 +5,8 @@
 - 값 여러 개를 한 번에 담는 **배열**
 - 번호(인덱스)로 값을 꺼내고 바꾸기
 - 반복문으로 배열의 값을 하나씩 다루기
+- 배열 안에서 값 찾기(`in`, `indexOf`), 거꾸로 돌기
+- 두 배열을 같은 번호로 짝지어 쓰기
 
 ## 배열이 왜 필요할까?
 
@@ -137,12 +139,74 @@ println(numbers.contentToString())   // [10, 20, 30]
 
 > ⚠️ 배열은 **처음 만들 때 크기가 정해지면 바꿀 수 없어요.** 칸을 늘리거나 줄이려면 23장의 `MutableList`를 써요.
 
+## 6. 배열 안에서 값 찾기
+
+```kotlin
+val scores = arrayOf(90, 85, 77, 68, 95)
+println(90 in scores)          // true    들어 있나?
+println(scores.indexOf(77))    // 2       몇 번 칸에 있나?
+println(scores.indexOf(100))   // -1      없으면 -1
+```
+
+`in`은 12장 `when`의 범위 검사, 22장 리스트에서도 똑같이 써요. "안에 있나?"라고 읽으면 돼요.
+
+## 7. 거꾸로 돌기
+
+```kotlin
+for (i in scores.size - 1 downTo 0) {
+    print("${scores[i]} ")
+}
+println()
+// 95 68 77 85 90
+```
+
+마지막 번호(`size - 1`)부터 0까지 `downTo`(13장)로 내려가요. `scores.indices.reversed()`라고 써도 같아요.
+
+## 8. 두 배열을 같은 번호로 짝짓기
+
+이름과 점수를 따로 담은 배열 두 개가 있다면, **같은 번호끼리** 한 사람의 정보예요.
+
+```kotlin
+val names = arrayOf("민수", "영희", "철수")
+val points = arrayOf(80, 95, 70)
+
+for (i in names.indices) {
+    println("${names[i]}: ${points[i]}점")
+}
+```
+
+실행 결과:
+
+```
+민수: 80점
+영희: 95점
+철수: 70점
+```
+
+> 이렇게 배열 두 개를 나란히 쓰면 하나만 지우거나 순서를 바꿀 때 짝이 어긋나기 쉬워요.
+> 28·29장에서 이름과 점수를 **하나로 묶는 클래스**를 배우면 더 안전하게 쓸 수 있어요.
+
+## 9. 없는 칸을 꺼내면?
+
+```kotlin
+val small = arrayOf(1, 2, 3)
+println(small[3])
+```
+
+```
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3
+```
+
+해석: "배열 번호(Index)가 범위를 벗어났어요(Out Of Bounds). 3번을 찾았는데 길이는 3이에요."
+길이가 3이면 번호는 0, 1, 2까지예요. 에러 메시지에 **어떤 번호를 찾았는지와 길이**가 같이 나오니 꼭 읽어 보세요.
+
 ## 꼭 기억할 것
 
 1. `arrayOf(값, 값, ...)`로 만들고, `배열[번호]`로 꺼내요. 번호는 0부터!
 2. 칸의 개수는 `size`, 마지막 번호는 `size - 1`
 3. `for (값 in 배열)` 또는 `for (i in 배열.indices)`로 하나씩 다뤄요.
 4. 출력할 때는 `contentToString()`
+5. 찾기는 `값 in 배열`, `indexOf(값)` (없으면 `-1`)
 
 ## 자주 하는 실수
 
@@ -152,6 +216,8 @@ println(numbers.contentToString())   // [10, 20, 30]
 | `println(scores)` | 이상한 글자가 나와요. → `scores.contentToString()` |
 | `scores.size()` | `size`는 괄호를 붙이지 않아요. |
 | `for (i in 0..scores.size)` | 마지막 번호를 넘어가요. → `scores.indices` 또는 `0 until scores.size` |
+| `for (i in scores.size downTo 0)` | 첫 번째가 없는 번호예요. 거꾸로는 `size - 1`부터 |
+| `arrayOf(1, 2) == arrayOf(1, 2)` 가 `true`일 거라 생각 | 배열의 `==`는 내용이 아니라 "같은 배열인지"를 봐서 `false`예요. 내용 비교는 `contentEquals` |
 
 ## 연습 문제 정답
 
@@ -216,4 +282,46 @@ for (i in numbers.indices) {
     numbers[i] = readln().toInt()
 }
 println("입력한 숫자: ${numbers.contentToString()}")
+```
+
+### 연습 6. 거꾸로 출력하기
+
+```kotlin
+val letters = arrayOf("가", "나", "다", "라", "마")
+for (i in letters.size - 1 downTo 0) {
+    print("${letters[i]} ")
+}
+println()
+// 마 라 다 나 가
+```
+
+### 연습 7. 이름과 점수 짝지어 최고점 찾기
+
+```kotlin
+val names = arrayOf("민수", "영희", "철수", "지수")
+val points = arrayOf(82, 95, 70, 88)
+
+var best = 0   // 최고점 학생의 번호
+for (i in names.indices) {
+    println("${names[i]}: ${points[i]}점")
+    if (points[i] > points[best]) {
+        best = i
+    }
+}
+println("1등: ${names[best]} (${points[best]}점)")   // 1등: 영희 (95점)
+```
+
+해석: 점수 대신 **번호**를 기억해 두면, 그 번호로 이름과 점수를 둘 다 꺼낼 수 있어요.
+
+### 연습 8. 입력한 숫자가 배열에 있는지
+
+```kotlin
+val lucky = arrayOf(3, 7, 12, 25, 31)
+print("숫자: ")
+val n = readln().toInt()
+if (n in lucky) {
+    println("행운의 숫자! ${lucky.indexOf(n) + 1}번째에 있어요.")
+} else {
+    println("아쉽지만 없어요.")
+}
 ```

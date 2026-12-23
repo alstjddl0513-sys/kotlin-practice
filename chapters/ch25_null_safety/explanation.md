@@ -6,6 +6,9 @@
 - null이 들어갈 수 있는 자료형 `String?`
 - null을 안전하게 다루는 `?.`, `?:`, `if (x != null)`
 - 잘못된 입력에도 멈추지 않는 `toIntOrNull()`
+- "없을 수도 있는 결과"를 돌려주는 함수 (`Int?` 반환)
+- `?:` 뒤에 `continue`, `return` 쓰기
+- `List<String?>`와 `List<String>?`의 차이
 
 ## null이란?
 
@@ -148,12 +151,75 @@ fun main() {
 이제 사용자가 무엇을 입력해도 프로그램이 멈추지 않아요!
 `toDoubleOrNull()`도 같은 방식이에요.
 
+```kotlin
+println("172.5".toDoubleOrNull())      // 172.5
+println("키".toDoubleOrNull() ?: 0.0)  // 0.0
+```
+
+## 6. null 을 돌려주는 함수 만들기
+
+"결과가 없을 수도 있는" 함수는 반환 자료형에 `?`를 붙이고, 결과가 없을 때 `null`을 돌려줘요.
+
+```kotlin
+fun safeDivide(a: Int, b: Int): Int? {
+    if (b == 0) {
+        return null      // 0으로는 나눌 수 없으니 "결과 없음"
+    }
+    return a / b
+}
+
+fun main() {
+    println(safeDivide(10, 2) ?: "나눌 수 없어요")   // 5
+    println(safeDivide(10, 0) ?: "나눌 수 없어요")   // 나눌 수 없어요
+}
+```
+
+코틀린이 만든 `toIntOrNull()`, `map[키]`, `getOrNull()`(22장)도 모두 이런 모양이에요. 이름에 `OrNull`이 붙어 있으면 "**실패하면 null을 줘요**"라는 뜻이에요.
+
+## 7. `?:` 뒤에 `continue`, `return` 쓰기
+
+`?:` 오른쪽에는 값뿐 아니라 **`continue`, `break`, `return`** 도 쓸 수 있어요. "null이면 여기서 그만"을 한 줄로 쓸 수 있어요.
+
+```kotlin
+val inputs = listOf("10", "abc", "25", "", "7")
+var sum = 0
+for (text in inputs) {
+    val number = text.toIntOrNull() ?: continue   // 숫자가 아니면 다음 차례로
+    sum += number                                  // 여기서 number 는 Int (null 아님!)
+}
+println(sum)   // 42
+```
+
+`?: continue` 덕분에 그 아래에서 `number`는 확실히 `Int`예요. `if (number != null) { ... }`로 감싸지 않아도 돼요.
+
+함수 안에서는 `?: return`으로 "null이면 함수를 끝내라"를 쓸 수 있어요.
+
+```kotlin
+fun printPrice(prices: Map<String, Int>, menu: String) {
+    val price = prices[menu] ?: return   // 없는 메뉴면 아무것도 안 하고 끝
+    println("$menu: ${price}원")
+}
+```
+
+## 8. `List<String?>` 와 `List<String>?` 는 달라요
+
+`?`가 **어디에** 붙었는지 잘 봐야 해요.
+
+| 자료형 | 뜻 | 예 |
+| --- | --- | --- |
+| `List<String?>` | 리스트는 꼭 있고, **안의 값**이 null일 수 있어요. | `listOf("코틀린", null)` |
+| `List<String>?` | 안의 값은 null이 아니지만, **리스트 자체**가 없을 수 있어요. | `null` 또는 `listOf("코틀린")` |
+
+`?`는 바로 **앞에 있는 것**에 붙어요. `String?`면 문자열이 null일 수 있고, `List<...>?`면 리스트가 null일 수 있어요.
+
 ## 꼭 기억할 것
 
 1. `null` = 값이 없음. 자료형 뒤에 `?`를 붙여야 넣을 수 있어요.
 2. null일 수도 있으면 `if (x != null)`, `x?.기능`, `x ?: 기본값`으로 다뤄요.
 3. `!!`는 피하세요.
 4. 입력은 `readln().toIntOrNull()`로 받으면 안전해요.
+5. 결과가 없을 수도 있는 함수는 `: Int?`처럼 반환하고, 없으면 `return null`
+6. `?: continue`, `?: return`으로 "null이면 그만"을 한 줄로 써요.
 
 ## 자주 하는 실수
 
@@ -163,6 +229,8 @@ fun main() {
 | `x?.length + 1` | `x?.length`가 null일 수 있어서 더할 수 없어요. → `(x?.length ?: 0) + 1` |
 | `if (x == null) { println(x.length) }` | 조건이 반대예요. null이 **아닐 때** 써야 해요. |
 | `name!!` 남발 | null이면 프로그램이 멈춰요. |
+| `fun f(): Int { return null }` | 반환 자료형에 `?`가 없으면 null을 돌려줄 수 없어요. → `: Int?` |
+| `List<String>`에 `null`을 넣으려 함 | 안의 값이 null일 수 있으면 `List<String?>` |
 
 ## 연습 문제 정답
 
@@ -244,3 +312,57 @@ for (word in words) {
 ```
 
 `listOf("코틀린", null, "안드로이드")`는 `List<String?>`이에요. null이 섞여 있는 리스트예요.
+
+### 연습 6. `?: continue` 로 숫자만 더하기
+
+```kotlin
+val inputs = listOf("3", "사과", "12", "4.5", "5")
+var sum = 0
+for (text in inputs) {
+    val number = text.toIntOrNull() ?: continue
+    sum += number
+}
+println("합계: $sum")   // 합계: 20
+```
+
+`"4.5"`는 정수가 아니라서 `toIntOrNull()`이 `null`을 주고 건너뛰어요.
+
+### 연습 7. null 을 돌려주는 나누기 함수
+
+```kotlin
+fun safeDivide(a: Int, b: Int): Int? {
+    if (b == 0) {
+        return null
+    }
+    return a / b
+}
+
+fun main() {
+    println(safeDivide(20, 4) ?: "나눌 수 없어요")   // 5
+    println(safeDivide(7, 0) ?: "나눌 수 없어요")    // 나눌 수 없어요
+}
+```
+
+> 연습장에서는 따라 쓰기 6에서 이미 `safeDivide`를 만들었으니 호출만 하세요.
+
+### 연습 8. 키를 안전하게 입력받기
+
+```kotlin
+fun readHeight(): Double {
+    while (true) {
+        print("키(cm): ")
+        val height = readln().toDoubleOrNull()
+        if (height != null && height > 0) {
+            return height
+        }
+        println("0보다 큰 숫자를 입력해 주세요!")
+    }
+}
+
+fun main() {
+    val height = readHeight()
+    println("${height / 100}m 예요.")
+}
+```
+
+`height != null`을 `&&` **왼쪽**에 두었기 때문에, 오른쪽 `height > 0`에서는 `height`가 null이 아닌 게 확실해요. (09장의 짧은 계산 + 스마트 캐스트)

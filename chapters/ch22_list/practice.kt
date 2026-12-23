@@ -53,6 +53,29 @@ fun main() {
     // println(average(scores))
 
 
+    // ----- [따라 쓰기 5] 일부 꺼내기와 더하기 -----
+    // val ranks = listOf(10, 20, 30, 40, 50)
+    // println(ranks.take(3))
+    // println(ranks.drop(2))
+    // println(ranks.subList(1, 3))
+    // println(ranks.getOrNull(10))
+    // println(listOf(1, 2) + listOf(3))
+    // println(listOf(1, 2) == listOf(1, 2))
+
+
+    // ----- [따라 쓰기 6] split -----
+    // ※ 실행할 때 숫자 세 개를 띄어쓰기 한 번씩으로 구분해서 입력하세요. (예: 10 20 30)
+    // val fruitList = "사과,바나나,포도".split(",")
+    // println(fruitList)
+    // print("숫자 세 개 (띄어쓰기로 구분): ")
+    // val parts = readln().split(" ")
+    // var total = 0
+    // for (part in parts) {
+    //     total += part.toInt()
+    // }
+    // println("합계: $total")
+
+
     // ==================== 연습 문제: 함수 호출하는 곳 ====================
 
     // [연습 1] 동물 4마리가 들어간 리스트를 만들고
@@ -70,6 +93,18 @@ fun main() {
 
 
     // [연습 5] 라면 끓이는 순서를 리스트로 만들고, joinToString(" → ") 으로 출력해 보세요.
+
+
+    // [연습 6] 순위 리스트 listOf("영희", "민수", "지수", "철수", "수진") 에서
+    //          시상대(앞 3명)와 나머지를 take, drop 으로 출력하고, getOrNull(9) 도 출력해 보세요.
+
+
+    // [연습 7] "나는 코틀린을 공부하는 중이에요" 를 split(" ") 으로 나눠서
+    //          단어 수, 첫 단어, 마지막 단어를 출력해 보세요.
+
+
+    // [연습 8] 점수 여러 개를 한 줄에 띄어쓰기로 입력받아서 평균을 출력해 보세요.
+    //          (90 80 70 을 입력하면 평균: 80.0)
 
 
 }

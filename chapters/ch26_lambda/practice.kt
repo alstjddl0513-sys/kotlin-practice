@@ -4,7 +4,7 @@
 // 먼저 같은 폴더의 explanation.md 를 읽고 오세요.
 // 따라 쓰기: // 뒤의 예제를 보고 바로 아래 빈 줄에 직접 입력하세요. (// 는 빼고!)
 //
-// [실행 방법]
+// [실행 방법] 연습 8은 입력을 받으므로 꼭 터미널에서 실행하세요.
 //   kotlinc chapters/ch26_lambda/practice.kt -include-runtime -d out.jar
 //   java -jar out.jar
 // ==========================================================
@@ -13,6 +13,20 @@
 // ----- [따라 쓰기 1] 람다를 받는 함수 (main 바깥) -----
 // fun calculate(a: Int, b: Int, operation: (Int, Int) -> Int): Int {
 //     return operation(a, b)
+// }
+
+
+// ----- [따라 쓰기 7] 함수 참조로 넘길 함수들 (main 바깥) -----
+// fun isEven(n: Int) = n % 2 == 0
+//
+// fun countIf(numbers: List<Int>, test: (Int) -> Boolean): Int {
+//     var count = 0
+//     for (n in numbers) {
+//         if (test(n)) {
+//             count++
+//         }
+//     }
+//     return count
 // }
 
 
@@ -56,6 +70,23 @@ fun main() {
     // }
 
 
+    // ----- [따라 쓰기 8] 함수 참조 -----
+    // val nums = listOf(1, 2, 3, 4, 5, 6)
+    // println(countIf(nums) { it % 2 == 0 })
+    // println(countIf(nums, ::isEven))
+
+
+    // ----- [따라 쓰기 9] 바깥 변수와 if 식으로 고르기 -----
+    // var total = 0
+    // repeat(4) {
+    //     total += it
+    // }
+    // println(total)
+    // val sign = "-"
+    // val op: (Int, Int) -> Int = if (sign == "+") { a, b -> a + b } else { a, b -> a - b }
+    // println(op(10, 3))
+
+
     // ==================== 연습 문제: 함수 호출하는 곳 ====================
 
     // [연습 1] 아래 세 람다를 만들어서 호출해 보세요.
@@ -76,6 +107,19 @@ fun main() {
 
     // [연습 5] (도전) 람다를 두 번 적용하는 applyTwice(n, action) 함수를 만들어 보세요.
     //          applyTwice(3) { it * 2 } → 12
+
+
+    // [연습 6] 양수인지 확인하는 isPositive 함수를 만들고(main 바깥), 따라 쓰기 7의 countIf 에
+    //          ::isPositive 로 넘겨서 listOf(3, -2, 7, 0, -5, 12) 의 양수 개수를 세어 보세요. (정답: 3)
+    //          음수 개수는 람다 { it < 0 } 으로 세어 보세요. (정답: 2)
+
+
+    // [연습 7] var stars = "" 를 만들고, repeat(5) 안에서 별을 하나씩 이어 붙이면서
+    //          매번 stars 를 출력해 보세요. (별 삼각형이 나와요)
+
+
+    // [연습 8] 기호(+, -, *)를 입력받아서 when 식으로 알맞은 람다를 골라 op 에 담고,
+    //          "12 * 4 = 48" 처럼 출력해 보세요. 그 외 기호는 0 을 돌려주는 람다 { _, _ -> 0 }
 
 
 }

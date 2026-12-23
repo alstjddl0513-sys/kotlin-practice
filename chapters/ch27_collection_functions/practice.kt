@@ -63,6 +63,27 @@ fun main() {
     // println(result)
 
 
+    // ----- [따라 쓰기 8] forEachIndexed -----
+    // val menu = listOf("김밥", "라면", "떡볶이")
+    // menu.forEachIndexed { index, item ->
+    //     println("${index + 1}. $item")
+    // }
+
+
+    // ----- [따라 쓰기 9] sumOf, maxByOrNull -----
+    // val texts = listOf("kotlin", "is", "fun", "and", "powerful")
+    // println(texts.sumOf { it.length })
+    // println(texts.maxByOrNull { it.length })
+    // println(texts.minByOrNull { it.length })
+
+
+    // ----- [따라 쓰기 10] Map 에도 쓰기 -----
+    // val menuPrices = mapOf("김밥" to 3000, "라면" to 4000, "떡볶이" to 5000)
+    // println(menuPrices.filter { it.value >= 4000 })
+    // println(menuPrices.maxByOrNull { it.value }?.key)
+    // menuPrices.forEach { (name, price) -> println("$name: ${price}원") }
+
+
     // ==================== 연습 문제 ====================
 
     // [연습 1] 1부터 20까지의 리스트에서 3의 배수만 filter 로 골라 출력해 보세요.
@@ -85,6 +106,19 @@ fun main() {
     // [연습 5] (도전) 가격 listOf(12000, 3500, 8000, 25000, 4500, 15000) 에서
     //          5000원 이상만 골라 → 20% 할인 → 싼 순으로 정렬한 결과와 그 합계를 출력해 보세요.
     //          체이닝으로 한 번에 써 보세요.
+
+
+    // [연습 6] listOf("코틀린 공부", "운동", "장보기") 를 forEachIndexed 로 "1. 코틀린 공부" 처럼 출력해 보세요.
+
+
+    // [연습 7] listOf("cat", "elephant", "dog", "tiger") 에서
+    //          가장 긴 단어, 가장 짧은 단어, 전체 글자 수를 출력해 보세요.
+    //          힌트: maxByOrNull { it.length }, minByOrNull, sumOf
+
+
+    // [연습 8] 장바구니 mapOf("우유" to 2500, "빵" to 3000, "계란" to 6000) 의
+    //          총액 / 3000원 이상인 물건 이름들 / 가장 비싼 물건 이름 을 출력해 보세요.
+    //          힌트: cart.values.sum(), filter { it.value >= 3000 }.keys, maxByOrNull { it.value }?.key
 
 
 }

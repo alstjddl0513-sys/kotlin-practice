@@ -5,6 +5,8 @@
 - 이름 없는 작은 함수 **람다**
 - 람다를 변수에 담고, 함수에 넘기기
 - `it`과 **뒤에 붙이는 람다** 문법
+- 이미 만든 함수를 람다 대신 넘기는 **함수 참조** `::`
+- 람다 안에서 바깥 변수 쓰기, `if` 식으로 람다 고르기
 
 > 이번 장은 처음엔 조금 낯설 수 있어요. 하지만 다음 장(27장)의 `filter`, `map`을 쓰려면 꼭 필요하니 천천히 따라와 주세요.
 
@@ -138,12 +140,71 @@ repeat(3) {
 
 > 💡 다음 장의 `list.filter { it > 10 }`도 바로 이 모양이에요. `filter`라는 함수에 람다를 넘기는 거예요!
 
+## 6. 함수 참조 `::` — 이미 있는 함수를 넘기기
+
+`fun`으로 만들어 둔 함수가 있다면, 람다를 새로 쓰지 않고 **`::함수이름`** 으로 그 함수 자체를 넘길 수 있어요.
+
+```kotlin
+fun isEven(n: Int) = n % 2 == 0
+
+fun countIf(numbers: List<Int>, test: (Int) -> Boolean): Int {
+    var count = 0
+    for (n in numbers) {
+        if (test(n)) {
+            count++
+        }
+    }
+    return count
+}
+
+fun main() {
+    val nums = listOf(1, 2, 3, 4, 5, 6)
+    println(countIf(nums) { it % 2 == 0 })   // 3   람다로 넘기기
+    println(countIf(nums, ::isEven))         // 3   함수 참조로 넘기기
+}
+```
+
+| 쓰는 법 | 뜻 |
+| --- | --- |
+| `isEven(4)` | 함수를 **지금 실행**해서 결과(`true`)를 얻어요. |
+| `::isEven` | 함수를 실행하지 않고 **함수 자체**를 값처럼 가리켜요. |
+
+`isEven`의 모양이 `(Int) -> Boolean`이라서 `test` 자리에 그대로 넘길 수 있어요. 모양이 다르면 넘길 수 없어요.
+
+## 7. 람다 안에서 바깥 변수 쓰기
+
+람다는 자기를 만든 곳의 변수를 **보고, 바꿀 수도** 있어요.
+
+```kotlin
+var total = 0
+repeat(4) {
+    total += it      // 바깥의 total 을 바꿔요. it 은 0, 1, 2, 3
+}
+println(total)       // 6
+```
+
+19장에서 "변수는 자기 중괄호 안에서만 살아요"라고 했죠? 람다의 중괄호는 `main` **안에** 있으니까, `main`의 변수 `total`을 쓸 수 있는 거예요.
+
+## 8. `if` 식으로 람다 고르기
+
+람다도 **값**이라서 `if` 식(11장)의 결과로 고를 수 있어요.
+
+```kotlin
+val sign = "-"
+val op: (Int, Int) -> Int = if (sign == "+") { a, b -> a + b } else { a, b -> a - b }
+println(op(10, 3))   // 7
+```
+
+`sign`에 따라 "더하는 함수"나 "빼는 함수" 중 하나가 `op`에 담겨요. 그다음엔 어떤 함수인지 신경 쓰지 않고 `op(10, 3)`만 부르면 돼요.
+
 ## 꼭 기억할 것
 
 1. 람다: `{ 매개변수 -> 할 일 }`, 마지막 줄이 결과
 2. 매개변수가 하나면 `it`으로 부를 수 있어요.
 3. 함수의 매개변수로 람다를 넘길 수 있어요. 자료형은 `(받는 자료형) -> 돌려주는 자료형`
 4. 마지막 매개변수인 람다는 괄호 밖으로: `함수(값) { 람다 }`
+5. 이미 만든 함수는 `::함수이름`으로 넘길 수 있어요. (괄호 없이!)
+6. 람다는 바깥 변수를 쓰고 바꿀 수 있어요.
 
 ## 자주 하는 실수
 
@@ -153,6 +214,7 @@ repeat(3) {
 | `{ x: Int -> return x * 2 }` | 람다에서는 `return`을 쓰지 않아요. 마지막 줄이 결과예요. |
 | `{ a, b -> a + it }` | 매개변수가 두 개면 `it`을 쓸 수 없어요. |
 | `val f = { x: Int -> x * 2 }` 후 `f` | 호출하려면 괄호가 필요해요. → `f(3)` |
+| `countIf(nums, isEven)` / `countIf(nums, ::isEven())` | 함수 참조는 `::isEven`이에요. `::` 없이도, 괄호를 붙여도 안 돼요. |
 
 ## 연습 문제 정답
 
@@ -223,3 +285,66 @@ fun main() {
     println(applyTwice(10) { it - 4 })  // 2    (10 → 6 → 2)
 }
 ```
+
+### 연습 6. 함수 참조로 넘기기
+
+```kotlin
+fun isPositive(n: Int) = n > 0
+
+fun countIf(numbers: List<Int>, test: (Int) -> Boolean): Int {
+    var count = 0
+    for (n in numbers) {
+        if (test(n)) {
+            count++
+        }
+    }
+    return count
+}
+
+fun main() {
+    val temps = listOf(3, -2, 7, 0, -5, 12)
+    println(countIf(temps, ::isPositive))   // 3
+    println(countIf(temps) { it < 0 })      // 2
+}
+```
+
+> 연습장에서는 따라 쓰기 7에서 이미 `countIf`를 만들었으니 `isPositive`만 새로 만드세요.
+
+### 연습 7. 바깥 변수에 모으기
+
+```kotlin
+var stars = ""
+repeat(5) {
+    stars += "*"
+    println(stars)
+}
+```
+
+실행 결과:
+
+```
+*
+**
+***
+****
+*****
+```
+
+람다 안에서 바깥의 `stars`에 별을 하나씩 이어 붙여요.
+
+### 연습 8. 기호에 따라 람다 고르기
+
+```kotlin
+print("기호(+, -, *): ")
+val sign = readln()
+val op: (Int, Int) -> Int = when (sign) {
+    "+" -> { a, b -> a + b }
+    "-" -> { a, b -> a - b }
+    "*" -> { a, b -> a * b }
+    else -> { _, _ -> 0 }
+}
+println("12 $sign 4 = ${op(12, 4)}")
+```
+
+`*`를 입력하면 `12 * 4 = 48`이 나와요. `when` 식(12장)으로도 람다를 고를 수 있어요.
+`{ _, _ -> 0 }`의 `_`는 "이 매개변수는 안 쓸게요"라는 표시예요.

@@ -5,6 +5,9 @@
 - 값 여러 개를 순서대로 담는 **리스트**
 - 리스트가 가진 편리한 기능들 (`first`, `last`, `contains`, `indexOf`...)
 - 배열과 리스트의 차이
+- 리스트 일부 꺼내기 (`take`, `drop`, `subList`, `getOrNull`)
+- 리스트 더하기와 비교하기
+- 문자열을 잘라 리스트로 만드는 `split`
 
 ## 리스트란?
 
@@ -112,12 +115,72 @@ fun main() {
 | `List<String>` | 문자열 리스트 |
 | `List<Double>` | 실수 리스트 |
 
+## 5. 리스트 일부 꺼내기
+
+```kotlin
+val ranks = listOf(10, 20, 30, 40, 50)
+
+println(ranks.take(3))         // [10, 20, 30]   앞에서 3개
+println(ranks.drop(2))         // [30, 40, 50]   앞에서 2개 빼고 나머지
+println(ranks.subList(1, 3))   // [20, 30]       1번부터 3번 "전"까지
+println(ranks.getOrNull(10))   // null           없는 번호면 에러 대신 null
+println(ranks.lastIndex)       // 4              마지막 번호 (size - 1)
+```
+
+| 기능 | 하는 일 |
+| --- | --- |
+| `take(n)` | 앞에서 n개만 |
+| `drop(n)` | 앞에서 n개를 버리고 나머지 |
+| `subList(시작, 끝)` | 시작 번호부터 **끝 번호 바로 앞까지** (06장의 `substring`과 같은 규칙) |
+| `getOrNull(번호)` | 번호가 있으면 값, 없으면 `null` (25장) |
+| `lastIndex` | 마지막 번호. `size - 1`과 같아요. |
+
+## 6. 리스트 더하기와 비교하기
+
+```kotlin
+println(listOf(1, 2) + listOf(3))   // [1, 2, 3]   리스트 + 리스트
+println(listOf(1, 2) + 4)           // [1, 2, 4]   리스트 + 값
+println(listOf(1, 2) == listOf(1, 2))   // true   내용이 같으면 true
+```
+
+- `+`는 원래 리스트를 바꾸지 않고, **이어 붙인 새 리스트**를 만들어요. 그래서 `listOf`에도 쓸 수 있어요.
+- 리스트의 `==`는 **내용**을 비교해요. (21장에서 배열의 `==`는 `false`가 나왔던 것과 달라요.)
+
+## 7. `split`: 문자열을 잘라 리스트로 ⭐
+
+```kotlin
+val fruitText = "사과,바나나,포도"
+val fruitList = fruitText.split(",")
+println(fruitList)        // [사과, 바나나, 포도]
+println(fruitList.size)   // 3
+```
+
+`split(구분자)`는 문자열을 구분자 기준으로 잘라서 **`List<String>`** 을 돌려줘요.
+
+### 한 줄에 숫자 여러 개 입력받기
+
+07장에서는 한 줄에 하나씩만 입력받았죠? `split`을 쓰면 한 줄에 여러 개를 받을 수 있어요.
+
+```kotlin
+print("숫자 세 개 (띄어쓰기로 구분): ")
+val parts = readln().split(" ")   // "10 20 30" → ["10", "20", "30"]
+var total = 0
+for (part in parts) {
+    total += part.toInt()
+}
+println("합계: $total")            // 합계: 60
+```
+
+`split`의 결과는 **문자열** 리스트라서, 계산하려면 하나씩 `toInt()`로 바꿔야 해요. (08장)
+
 ## 꼭 기억할 것
 
 1. `listOf(...)`로 만들고, 그냥 `println`해도 내용이 보여요.
 2. `first()`, `last()`, `contains()`, `indexOf()`, `isEmpty()`
 3. `listOf`는 읽기 전용이에요. 바꾸려면 `mutableListOf`(23장)
 4. 자료형은 `List<담긴 자료형>`
+5. `take`, `drop`, `subList`로 일부를 꺼내고, `+`로 이어 붙여요. 리스트의 `==`는 내용 비교예요.
+6. `문자열.split(구분자)` → `List<String>`
 
 ## 자주 하는 실수
 
@@ -127,6 +190,8 @@ fun main() {
 | `fun f(list: List)` | 무엇이 담긴 리스트인지 적어야 해요. → `List<Int>` |
 | `fruits.first` | 괄호가 필요해요. → `first()` |
 | 빈 리스트에 `first()` | 꺼낼 값이 없어서 에러가 나요. 먼저 `isEmpty()`로 확인하세요. |
+| `"10 20".split(" ")` 결과로 바로 계산 | 결과가 문자열 리스트예요. `toInt()`로 바꿔서 계산하세요. |
+| `"10  20".split(" ")` (띄어쓰기 두 번) | 사이에 빈 문자열 `""`이 생겨서 `toInt()`가 에러를 내요. 입력할 때 띄어쓰기는 한 번만! |
 
 ## 연습 문제 정답
 
@@ -192,3 +257,36 @@ val steps = listOf("재료 준비", "물 끓이기", "면 넣기", "완성")
 println(steps.joinToString(" → "))
 // 재료 준비 → 물 끓이기 → 면 넣기 → 완성
 ```
+
+### 연습 6. 시상대에 오를 사람
+
+```kotlin
+val ranking = listOf("영희", "민수", "지수", "철수", "수진")
+println("시상대: ${ranking.take(3)}")      // 시상대: [영희, 민수, 지수]
+println("나머지: ${ranking.drop(3)}")      // 나머지: [철수, 수진]
+println("10등: ${ranking.getOrNull(9)}")   // 10등: null
+```
+
+### 연습 7. 문장을 단어로 나누기
+
+```kotlin
+val sentence = "나는 코틀린을 공부하는 중이에요"
+val words = sentence.split(" ")
+println("단어 수: ${words.size}")          // 단어 수: 4
+println("첫 단어: ${words.first()}")       // 첫 단어: 나는
+println("마지막 단어: ${words.last()}")    // 마지막 단어: 중이에요
+```
+
+### 연습 8. 한 줄에 점수 여러 개 입력받아 평균 내기
+
+```kotlin
+print("점수들 (띄어쓰기로 구분): ")
+val parts = readln().split(" ")
+var total = 0
+for (part in parts) {
+    total += part.toInt()
+}
+println("평균: ${total.toDouble() / parts.size}")
+```
+
+`90 80 70`을 입력하면 `평균: 80.0`이 나와요. 몇 개를 입력하든 `parts.size`로 나누니까 코드는 그대로예요.

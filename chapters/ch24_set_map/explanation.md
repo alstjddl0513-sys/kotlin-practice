@@ -4,6 +4,9 @@
 
 - 중복 없이 모으는 **Set**(집합)
 - 이름표(키)로 값을 찾는 **Map**(사전)
+- 두 Set의 공통·합친·뺀 부분 (`intersect`, `union`, `subtract`)
+- Map에서 `in`은 **키**를 확인한다는 것
+- `split` + Map으로 단어 수 세기
 
 ## 한눈에 비교
 
@@ -140,12 +143,58 @@ println(count)   // {짜장=3, 짬뽕=2}
 - `getOrDefault(vote, 0)` → 키가 있으면 그 값, **없으면 0**을 돌려줘요.
 - 그래서 처음 나온 메뉴는 0 + 1 = 1, 다시 나오면 1 + 1 = 2...
 
+## 4. 두 Set 비교하기: 공통, 합치기, 빼기
+
+```kotlin
+val myHobbies = setOf("축구", "독서", "게임")
+val yourHobbies = setOf("게임", "요리", "축구")
+
+println(myHobbies intersect yourHobbies)   // [축구, 게임]               둘 다 있는 것
+println(myHobbies union yourHobbies)       // [축구, 독서, 게임, 요리]   합친 것 (중복 없이)
+println(myHobbies subtract yourHobbies)    // [독서]                     나한테만 있는 것
+```
+
+| 쓰는 법 | 뜻 | 그림 |
+| --- | --- | --- |
+| `a intersect b` | 교집합: 둘 다 있는 것 | 두 원이 겹친 부분 |
+| `a union b` | 합집합: 어느 쪽이든 있는 것 | 두 원 전체 |
+| `a subtract b` | 차집합: `a`에만 있는 것 | `a` 원에서 겹친 부분을 뺀 것 |
+
+`intersect`처럼 점(`.`)과 괄호 없이 **단어를 가운데 끼워** 쓰는 모양은 13장의 `1 until 5`, `5 downTo 1`과 같아요.
+
+## 5. Map에서 `in`은 키를 확인해요
+
+```kotlin
+println("김밥" in prices)          // true   ← "김밥"이라는 **키**가 있나?
+println(3000 in prices.values)     // true   ← 값에서 찾으려면 values 에서
+```
+
+`키 in map`은 `map.containsKey(키)`와 같은 뜻이에요. 값을 찾고 싶으면 `in map.values`라고 써요.
+
+## 6. `split` 과 Map 으로 단어 수 세기 ⭐
+
+22장의 `split`과 위에서 배운 "개수 세기"를 합치면, 문장 속 단어가 몇 번씩 나오는지 셀 수 있어요.
+
+```kotlin
+val sentence = "나는 사과 너는 사과 우리는 배"
+val wordCount = mutableMapOf<String, Int>()
+
+for (word in sentence.split(" ")) {
+    wordCount[word] = wordCount.getOrDefault(word, 0) + 1
+}
+println(wordCount)   // {나는=1, 사과=2, 너는=1, 우리는=1, 배=1}
+```
+
+> 💡 `mapOf`, `setOf`는 **넣은 순서를 기억**해요. 그래서 출력도 넣은 순서대로 나와요.
+
 ## 꼭 기억할 것
 
 1. Set: `setOf` — 중복 없음, `in`으로 확인
 2. Map: `mapOf(키 to 값)` — `map[키]`로 꺼내요. 없으면 `null`
 3. Map 반복: `for ((키, 값) in map)`
 4. 바꾸려면 `mutableSetOf`, `mutableMapOf`
+5. Set 비교: `intersect`(공통), `union`(합치기), `subtract`(빼기)
+6. `키 in map`은 키를 확인해요. 값은 `in map.values`
 
 ## 자주 하는 실수
 
@@ -156,6 +205,7 @@ println(count)   // {짜장=3, 짬뽕=2}
 | `set[0]` | Set에는 번호가 없어요. |
 | `mutableMapOf()` (빈 Map) | 자료형을 알려 줘야 해요. → `mutableMapOf<String, Int>()` |
 | `for (menu, price in prices)` | 두 변수는 괄호로 묶어야 해요. → `for ((menu, price) in prices)` |
+| `3000 in prices` 로 값 찾기 | Map의 `in`은 키를 봐요. 값은 `3000 in prices.values` |
 
 ## 연습 문제 정답
 
@@ -213,3 +263,45 @@ for (ch in text) {
 }
 println(count)   // {b=1, a=3, n=2}
 ```
+
+### 연습 6. 두 반의 취미 비교
+
+```kotlin
+val classA = setOf("축구", "독서", "게임", "그림")
+val classB = setOf("게임", "요리", "축구", "노래")
+
+println("두 반 모두: ${classA intersect classB}")   // [축구, 게임]
+println("전체 취미: ${classA union classB}")        // [축구, 독서, 게임, 그림, 요리, 노래]
+println("A반에만: ${classA subtract classB}")       // [독서, 그림]
+```
+
+### 연습 7. 성적표에서 1등 찾기
+
+```kotlin
+val scores = mapOf("민수" to 82, "영희" to 95, "철수" to 70)
+var bestName = ""
+var bestScore = 0
+for ((name, score) in scores) {
+    if (score > bestScore) {
+        bestName = name
+        bestScore = score
+    }
+}
+println("1등: $bestName (${bestScore}점)")   // 1등: 영희 (95점)
+```
+
+### 연습 8. 문장 속 단어 세기
+
+```kotlin
+print("문장: ")
+val sentence = readln()
+val wordCount = mutableMapOf<String, Int>()
+for (word in sentence.split(" ")) {
+    wordCount[word] = wordCount.getOrDefault(word, 0) + 1
+}
+for ((word, n) in wordCount) {
+    println("$word: ${n}번")
+}
+```
+
+`오늘 날씨 좋다 오늘 기분 좋다`를 입력하면 `오늘: 2번`, `날씨: 1번`, `좋다: 2번`, `기분: 1번`이 나와요.

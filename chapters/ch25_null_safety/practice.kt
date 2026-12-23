@@ -23,6 +23,15 @@
 // }
 
 
+// ----- [따라 쓰기 6] null 을 돌려주는 함수 (main 바깥) -----
+// fun safeDivide(a: Int, b: Int): Int? {
+//     if (b == 0) {
+//         return null
+//     }
+//     return a / b
+// }
+
+
 // ==================== 연습 문제: 함수 만드는 곳 ====================
 
 
@@ -58,6 +67,21 @@ fun main() {
     // println("내년에는 ${age + 1}살")
 
 
+    // ----- [따라 쓰기 7] null 을 돌려주는 함수 호출하기 -----
+    // println(safeDivide(10, 2) ?: "나눌 수 없어요")
+    // println(safeDivide(10, 0) ?: "나눌 수 없어요")
+
+
+    // ----- [따라 쓰기 8] ?: continue -----
+    // val inputs = listOf("10", "abc", "25", "", "7")
+    // var sum = 0
+    // for (text in inputs) {
+    //     val number = text.toIntOrNull() ?: continue
+    //     sum += number
+    // }
+    // println(sum)
+
+
     // ==================== 연습 문제: 함수 호출하는 곳 ====================
 
     // [연습 1] val nickname: String? = null 을 만들고,
@@ -79,6 +103,19 @@ fun main() {
 
     // [연습 5] listOf("코틀린", null, "안드로이드") 의 각 글자 수를 출력하되,
     //          null 이면 0 을 출력해 보세요.
+
+
+    // [연습 6] listOf("3", "사과", "12", "4.5", "5") 에서 정수만 더해 보세요. (정답: 20)
+    //          이번에는 ?: continue 를 써 보세요.
+
+
+    // [연습 7] 따라 쓰기 6의 safeDivide 를 써서 20 ÷ 4 와 7 ÷ 0 을 출력하되,
+    //          결과가 null 이면 "나눌 수 없어요" 를 출력해 보세요.
+
+
+    // [연습 8] 키를 Double 로 입력받는 readHeight 함수를 만드세요. (함수는 위쪽 "함수 만드는 곳"에)
+    //          숫자가 아니거나 0 이하면 "0보다 큰 숫자를 입력해 주세요!" 를 출력하고 다시 물어봐요.
+    //          힌트: toDoubleOrNull(), if (height != null && height > 0)
 
 
 }

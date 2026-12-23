@@ -5,6 +5,8 @@
 - 리스트를 한 줄로 다루는 **컬렉션 함수**
 - `forEach`, `filter`, `map`, `sum`, `count`, `sorted`, `any`, `all`, `find`
 - 여러 함수를 이어 쓰는 **체이닝**
+- 번호와 함께 돌기 `forEachIndexed`, 기준을 정해 계산하기 `sumOf`, `maxByOrNull`
+- Map에도 쓰는 `filter`, `forEach`
 
 > 컬렉션은 리스트, Set, Map처럼 **값을 여러 개 담는 것**을 통틀어 부르는 말이에요.
 
@@ -152,6 +154,59 @@ println(result)
 
 위에서 아래로 **한 단계씩** 읽으면 돼요. 줄을 바꿀 때는 점(`.`)을 줄 맨 앞에 써요.
 
+## 8. 번호와 함께 돌기: `forEachIndexed`
+
+`forEach`는 값만 주지만, `forEachIndexed`는 **번호와 값을 함께** 줘요.
+
+```kotlin
+val menu = listOf("김밥", "라면", "떡볶이")
+menu.forEachIndexed { index, item ->
+    println("${index + 1}. $item")
+}
+```
+
+실행 결과:
+
+```
+1. 김밥
+2. 라면
+3. 떡볶이
+```
+
+21장의 `for (i in menu.indices) { ... menu[i] ... }`와 같은 일이에요. 람다의 매개변수가 두 개라서 `it` 대신 이름(`index`, `item`)을 지어요.
+
+## 9. 기준을 정해서 계산하기: `sumOf`, `maxByOrNull`
+
+```kotlin
+val texts = listOf("kotlin", "is", "fun", "and", "powerful")
+
+println(texts.sumOf { it.length })        // 22         글자 수의 합
+println(texts.maxByOrNull { it.length })  // powerful   글자 수가 가장 큰 단어
+println(texts.minByOrNull { it.length })  // is         글자 수가 가장 작은 단어
+```
+
+| 함수 | 하는 일 |
+| --- | --- |
+| `sumOf { 기준 }` | 각 값을 기준으로 바꾼 뒤 **더해요**. |
+| `maxByOrNull { 기준 }` | 기준이 가장 큰 **원래 값**을 돌려줘요. 비어 있으면 `null` |
+| `minByOrNull { 기준 }` | 기준이 가장 작은 원래 값 |
+
+`max()`는 값 자체를 비교하지만, `maxByOrNull`은 **무엇으로 비교할지 직접 정해요**. 그리고 돌려주는 건 비교한 기준(8)이 아니라 원래 값(`"powerful"`)이에요.
+
+## 10. Map 에도 써요
+
+```kotlin
+val menuPrices = mapOf("김밥" to 3000, "라면" to 4000, "떡볶이" to 5000)
+
+println(menuPrices.filter { it.value >= 4000 })          // {라면=4000, 떡볶이=5000}
+println(menuPrices.maxByOrNull { it.value }?.key)        // 떡볶이
+menuPrices.forEach { (name, price) -> println("$name: ${price}원") }
+```
+
+- Map의 람다에서 `it`은 **한 쌍**이에요. `it.key`는 키, `it.value`는 값이에요.
+- `forEach { (name, price) -> ... }`처럼 괄호로 쌍을 나눠 받을 수도 있어요. (24장의 `for ((menu, price) in prices)`와 같은 모양)
+- `maxByOrNull`은 null일 수 있어서 `?.key`로 안전하게 꺼냈어요. (25장)
+
 ## 꼭 기억할 것
 
 1. `filter { 조건 }` → 골라내기, `map { 변환 }` → 바꾸기, `forEach { }` → 하나씩 실행
@@ -159,6 +214,8 @@ println(result)
 3. `sorted()`, `sortedDescending()`, `sortedBy { }`
 4. `any`, `all`, `find`
 5. 결과는 새 리스트라서 이어 쓸 수 있어요. 원래 리스트는 그대로!
+6. `forEachIndexed { i, x -> }`, `sumOf { }`, `maxByOrNull { }`
+7. Map의 람다에서 `it.key`, `it.value`
 
 ## 자주 하는 실수
 
@@ -168,6 +225,8 @@ println(result)
 | `numbers.filter { it > 3 }` 후 `numbers`가 바뀌었다고 생각 | 원래 리스트는 그대로예요. 결과를 변수에 담으세요. |
 | `numbers.map { it > 3 }` | `map`은 `true`/`false` 리스트를 만들어요. 골라내려면 `filter` |
 | `listOf<Int>().max()` | 빈 리스트라 에러예요. → `maxOrNull()` |
+| `forEachIndexed { it -> ... }` | 매개변수가 두 개(번호, 값)예요. → `{ index, item -> }` |
+| `texts.maxByOrNull { it.length }` 결과가 숫자일 거라 생각 | 기준(길이)이 아니라 원래 값(단어)을 돌려줘요. |
 
 ## 연습 문제 정답
 
@@ -225,3 +284,43 @@ println(result.sum())   // 48000
 ```
 
 5000원 이상 상품만 골라서 → 20% 할인하고 → 싼 순서로 정렬한 다음 → 합계를 내요.
+
+### 연습 6. 번호 붙여 출력하기
+
+```kotlin
+val todos = listOf("코틀린 공부", "운동", "장보기")
+todos.forEachIndexed { index, todo ->
+    println("${index + 1}. $todo")
+}
+```
+
+실행 결과:
+
+```
+1. 코틀린 공부
+2. 운동
+3. 장보기
+```
+
+### 연습 7. 가장 긴 단어와 전체 글자 수
+
+```kotlin
+val animals = listOf("cat", "elephant", "dog", "tiger")
+println("가장 긴 단어: ${animals.maxByOrNull { it.length }}")    // elephant
+println("가장 짧은 단어: ${animals.minByOrNull { it.length }}")  // cat
+println("전체 글자 수: ${animals.sumOf { it.length }}")          // 19
+```
+
+`cat`과 `dog`는 둘 다 3글자예요. 가장 작은 값이 여러 개면 **먼저 나온 것**(`cat`)을 돌려줘요.
+
+### 연습 8. 장바구니 Map 다루기
+
+```kotlin
+val cart = mapOf("우유" to 2500, "빵" to 3000, "계란" to 6000)
+
+println("총액: ${cart.values.sum()}원")                       // 총액: 11500원
+println("3000원 이상: ${cart.filter { it.value >= 3000 }.keys}")   // [빵, 계란]
+println("가장 비싼 것: ${cart.maxByOrNull { it.value }?.key}")     // 계란
+```
+
+`cart.values`는 값 모음이라 `sum()`을 바로 쓸 수 있어요. `filter`의 결과도 Map이라서 `.keys`로 키만 꺼냈어요.

@@ -57,6 +57,25 @@ fun main() {
     // println(count)
 
 
+    // ----- [따라 쓰기 6] Set 비교 -----
+    // val myHobbies = setOf("축구", "독서", "게임")
+    // val yourHobbies = setOf("게임", "요리", "축구")
+    // println(myHobbies intersect yourHobbies)
+    // println(myHobbies union yourHobbies)
+    // println(myHobbies subtract yourHobbies)
+
+
+    // ----- [따라 쓰기 7] Map 의 in 과 단어 수 세기 -----
+    // println("김밥" in prices)
+    // println(3000 in prices.values)
+    // val sentence = "나는 사과 너는 사과 우리는 배"
+    // val wordCount = mutableMapOf<String, Int>()
+    // for (word in sentence.split(" ")) {
+    //     wordCount[word] = wordCount.getOrDefault(word, 0) + 1
+    // }
+    // println(wordCount)
+
+
     // ==================== 연습 문제 ====================
 
     // [연습 1] listOf("민수", "영희", "철수", "민수", "영희", "지수") 에서 중복을 없애고
@@ -77,6 +96,18 @@ fun main() {
 
     // [연습 5] (도전) "banana" 에 각 글자가 몇 번 나오는지 Map 으로 세어 보세요.
     //          힌트: mutableMapOf<Char, Int>(), for (ch in text)
+
+
+    // [연습 6] A반 취미 setOf("축구", "독서", "게임", "그림"), B반 취미 setOf("게임", "요리", "축구", "노래") 로
+    //          두 반 모두 있는 취미 / 전체 취미 / A반에만 있는 취미를 출력해 보세요.
+
+
+    // [연습 7] 성적표 mapOf("민수" to 82, "영희" to 95, "철수" to 70) 를 반복문으로 돌면서
+    //          1등의 이름과 점수를 찾아 출력해 보세요. (정답: 영희, 95점)
+
+
+    // [연습 8] 문장을 입력받아서 split(" ") 으로 나누고, 각 단어가 몇 번 나왔는지
+    //          "오늘: 2번" 처럼 출력해 보세요.
 
 
 }
