@@ -54,6 +54,33 @@
 // }
 
 
+// ----- [따라 쓰기 8] init 블록 (main 바깥) -----
+// class Player(val name: String, var hp: Int) {
+//     init {
+//         if (hp > 100) {
+//             hp = 100
+//         }
+//         println("${name} 입장! (HP $hp)")
+//     }
+// }
+
+
+// ----- [따라 쓰기 9] private 프로퍼티 (main 바깥) -----
+// class Wallet {
+//     private var money = 0
+//
+//     fun earn(amount: Int) {
+//         if (amount > 0) {
+//             money += amount
+//         }
+//     }
+//
+//     fun showMoney() {
+//         println("지갑: ${money}원")
+//     }
+// }
+
+
 // ==================== 연습 문제: 클래스 만드는 곳 ====================
 // 따라 쓰기에서 만든 클래스와 이름이 겹치지 않게 주의하세요!
 
@@ -99,6 +126,22 @@ fun main() {
     // println("합격자 수: ${passed.size}")
 
 
+    // ----- [따라 쓰기 10] init, private, 같은 객체 가리키기 (main 안) -----
+    // val p1 = Player("민수", 80)
+    // val p2 = Player("영희", 150)
+    // println(p2.hp)
+    //
+    // val wallet = Wallet()
+    // wallet.earn(3000)
+    // wallet.earn(-500)
+    // wallet.showMoney()
+    //
+    // val c1 = Counter()
+    // val c2 = c1
+    // c2.increase()
+    // println(c1.count)
+
+
     // ==================== 연습 문제: 객체 만들고 쓰는 곳 ====================
 
     // [연습 1] 제목, 저자, 쪽수를 가진 Book 클래스를 만들고
@@ -121,6 +164,18 @@ fun main() {
 
     // [연습 5] (도전) 학생 4명을 리스트에 담고 평균 점수, 합격자 이름 목록, 1등 이름을 출력해 보세요.
     //          힌트: map { it.score }.average(), filter, maxBy { it.score }
+
+
+    // [연습 6] 이름과 재고(stock)를 가진 Item 클래스를 만들고, init 블록에서
+    //          재고가 음수면 안내를 출력하고 0으로 바꿔 보세요. Item("공책", -3) → 공책 0개
+
+
+    // [연습 7] private val entries = mutableListOf<String>() 를 가진 Diary 클래스를 만드세요.
+    //          write(text): 빈 글이면 거절, 아니면 추가 / count(): 일기 개수 / showAll(): 번호 붙여 출력
+
+
+    // [연습 8] Character("용사", 100) 을 만들고 val same = hero, val clone = Character(hero.name, hero.hp) 를 만드세요.
+    //          same.hp 를 30, clone.hp 를 50 줄인 뒤 세 변수의 hp 를 출력하고, 왜 그런 결과가 나왔는지 설명해 보세요.
 
 
 }

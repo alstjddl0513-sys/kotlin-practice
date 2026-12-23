@@ -4,6 +4,9 @@
 
 - 이미 있는 클래스에 내 함수를 붙이는 **확장 함수**
 - 코드를 짧고 읽기 좋게 만드는 **스코프 함수** `let`, `apply`, `also`, `run`
+- 함수 대신 프로퍼티처럼 붙이는 **확장 프로퍼티**
+- 조건에 맞을 때만 값을 남기는 **`takeIf`**
+- `?.let`과 `?:`를 함께 써서 **null일 때 대신할 값** 정하기
 
 ## 1. 확장 함수
 
@@ -146,11 +149,91 @@ println(message)   // 영희 님은 22살
 
 > 💡 외우려고 애쓰지 마세요. 처음엔 `?.let`과 `apply`만 써도 충분해요. 안드로이드 코드에서 자주 보다 보면 자연스럽게 익숙해져요.
 
+## 3. 확장 프로퍼티
+
+괄호 없이 `"코틀린".lastChar`처럼 **프로퍼티 모양**으로 붙일 수도 있어요.
+
+```kotlin
+val String.lastChar: Char
+    get() = this[length - 1]
+
+val Int.isPositive: Boolean
+    get() = this > 0
+
+fun main() {
+    println("코틀린".lastChar)   // 린
+    println((-5).isPositive)     // false
+}
+```
+
+### 해석
+
+| 조각 | 뜻 |
+| --- | --- |
+| `val String.lastChar: Char` | `String`에 `Char` 자료형의 `lastChar` 프로퍼티를 붙여요. |
+| `get() = ...` | 이 프로퍼티를 꺼낼 때마다 계산할 내용이에요. 값을 저장해 두는 게 아니라 **꺼낼 때마다 계산**해요. |
+| `(-5).isPositive` | 음수에 점을 찍을 때는 괄호로 감싸요. `-5.isPositive`는 `-(5.isPositive)`로 읽혀서 에러가 나요. |
+
+> 💡 함수로 쓸지 프로퍼티로 쓸지 헷갈리면: "**~의 무엇**"(마지막 글자, 양수인지)처럼 **성질**이면 프로퍼티, "**~해라**"(소리쳐라)처럼 **동작**이면 함수로 만드는 경우가 많아요.
+
+## 4. `takeIf`: 조건에 맞을 때만 남기기
+
+`takeIf { 조건 }`은 조건이 참이면 **그 값을 그대로**, 거짓이면 **`null`**을 돌려줘요.
+
+```kotlin
+val age = "25".toIntOrNull()?.takeIf { it in 1..120 }
+println(age)        // 25
+
+val wrong = "300".toIntOrNull()?.takeIf { it in 1..120 }
+println(wrong)      // null  ← 숫자는 맞지만 범위 밖이라서
+```
+
+### 해석
+
+- `"300".toIntOrNull()` → `300`
+- `?.takeIf { it in 1..120 }` → 300은 범위 밖이니까 `null`
+- "숫자가 아니면 null", "범위 밖이어도 null"을 **한 줄로** 처리했어요.
+- `takeIf`도 null이 될 수 있으니까 결과 자료형은 `Int?`예요.
+
+## 5. `?.let`과 `?:` 함께 쓰기
+
+`?.let`은 마지막 줄을 돌려주고, null이면 `let`이 실행되지 않아서 **결과도 null**이에요.
+그래서 25장의 `?:`를 붙이면 "null일 때 대신할 값"을 정할 수 있어요.
+
+```kotlin
+fun greet(name: String?): String {
+    return name?.let { "안녕하세요, ${it}님!" } ?: "안녕하세요, 손님!"
+}
+
+fun main() {
+    println(greet("민수"))   // 안녕하세요, 민수님!
+    println(greet(null))     // 안녕하세요, 손님!
+}
+```
+
+### 해석
+
+- `name`이 `"민수"` → `let`이 실행돼서 `"안녕하세요, 민수님!"`
+- `name`이 `null` → `let`을 건너뛰고 결과가 `null` → `?:` 오른쪽 `"안녕하세요, 손님!"`
+
+`takeIf`와 함께 쓰면 "조건에 맞으면 이것, 아니면 저것"도 한 줄이에요.
+
+```kotlin
+val input = "abc"
+val message2 = input.toIntOrNull()?.let { "입력한 숫자: $it" } ?: "숫자가 아니에요"
+println(message2)   // 숫자가 아니에요
+```
+
+> ⚠️ 한 줄에 `?.`, `let`, `?:`가 너무 많이 붙으면 오히려 읽기 어려워요. 헷갈리면 `if (x != null) { } else { }`로 풀어 써도 괜찮아요.
+
 ## 꼭 기억할 것
 
 1. 확장 함수: `fun 클래스.함수이름() { this 사용 }` → `값.함수이름()`
 2. null이 아닐 때만 실행: `x?.let { it 사용 }`
 3. 만들면서 설정: `객체().apply { 프로퍼티 = 값 }`
+4. 확장 프로퍼티: `val 클래스.이름: 자료형 get() = 계산` → `값.이름` (괄호 없음)
+5. `값.takeIf { 조건 }` → 조건이 참이면 값, 거짓이면 `null`
+6. `x?.let { ... } ?: 대신할값` → null일 때의 결과까지 한 번에
 
 ## 자주 하는 실수
 
@@ -161,6 +244,10 @@ println(message)   // 영희 님은 22살
 | `val x = Profile().apply { ... "결과" }` 로 문자열 기대 | `apply`는 객체를 돌려줘요. 결과값이 필요하면 `run` |
 | 확장 함수에서 `this`를 빼먹고 헷갈림 | `this`는 생략할 수 있지만, 헷갈리면 써 주세요. |
 | 바깥에 `val name`이 있는데 `apply { name = ... }` | `apply` 안의 `name`이 객체의 프로퍼티가 아니라 **바깥 변수**를 가리켜요. 이름을 다르게 짓거나 `this.name`이라고 쓰세요. |
+| `"코틀린".lastChar()` (확장 프로퍼티) | 프로퍼티는 괄호 없이 써요. → `"코틀린".lastChar` |
+| `-5.isPositive` | `-(5.isPositive)`로 읽혀서 에러예요. → `(-5).isPositive` |
+| `val n: Int = x.takeIf { it > 0 }` | `takeIf`는 null을 돌려줄 수 있어서 `Int?`예요. `?:`로 기본값을 주거나 `Int?`로 받으세요. |
+| `?.let { println(it) } ?: "없음"` 결과를 기대 | `println`의 결과는 값이 아니에요(`Unit`). `let` 마지막 줄을 돌려줄 **값**으로 쓰세요. |
 
 ## 연습 문제 정답
 
@@ -237,3 +324,68 @@ println("최종: $result")
 // 걸러낸 값: [12, 8, 20]
 // 최종: [24, 16, 40]
 ```
+
+### 연습 6. `takeIf`로 올바른 나이만 고르기
+
+```kotlin
+fun main() {
+    val inputs = listOf("15", "-3", "abc", "40", "200")
+    for (text in inputs) {
+        val age = text.toIntOrNull()?.takeIf { it in 1..120 }
+        if (age == null) {
+            println("'$text' → 올바른 나이가 아니에요")
+        } else {
+            println("'$text' → ${age}살 등록")
+        }
+    }
+}
+```
+
+실행 결과:
+
+```
+'15' → 15살 등록
+'-3' → 올바른 나이가 아니에요
+'abc' → 올바른 나이가 아니에요
+'40' → 40살 등록
+'200' → 올바른 나이가 아니에요
+```
+
+`"abc"`는 `toIntOrNull()`에서, `"-3"`과 `"200"`은 `takeIf`에서 `null`이 돼요.
+
+### 연습 7. 확장 프로퍼티 만들기
+
+```kotlin
+val String.isPalindrome: Boolean
+    get() = this == this.reversed()
+
+val Int.isAdultAge: Boolean
+    get() = this >= 19
+
+fun main() {
+    println("토마토".isPalindrome)   // true
+    println("코틀린".isPalindrome)   // false
+    println(20.isAdultAge)          // true
+    println(15.isAdultAge)          // false
+}
+```
+
+`reversed()`는 글자 순서를 거꾸로 뒤집은 문자열을 돌려줘요. 거꾸로 해도 같으면 **회문**(앞뒤가 같은 말)이에요.
+
+### 연습 8. `?.let ?:`로 인사말 만들기
+
+```kotlin
+fun greet(name: String?): String {
+    return name?.takeIf { it.isNotBlank() }?.let { "안녕하세요, ${it}님!" } ?: "안녕하세요, 손님!"
+}
+
+fun main() {
+    println(greet("민수"))   // 안녕하세요, 민수님!
+    println(greet(null))     // 안녕하세요, 손님!
+    println(greet("  "))     // 안녕하세요, 손님!
+}
+```
+
+공백뿐인 이름은 `takeIf { it.isNotBlank() }`에서 `null`이 돼서 손님 인사가 나와요.
+
+> 연습장에서는 따라 쓰기 8에서 이미 `greet`를 만들었으니 새로 만들지 말고 그 함수를 고치세요.

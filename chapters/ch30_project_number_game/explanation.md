@@ -12,6 +12,7 @@
 | `MutableList`, `joinToString` | 22~23장 |
 | `toIntOrNull()`, `Int?` | 25장 |
 | 범위 `in 1..100` | 13장 |
+| `trim()`, `lowercase()`, `"%.1f".format()` | 5·6·8장 (더 다듬기에서 사용) |
 
 ## 게임 규칙
 
@@ -217,6 +218,101 @@ fun main() {
 > 💡 **필승 전략**: 항상 남은 범위의 가운데를 고르면(50 → 25 또는 75 → ...) **최대 7번** 안에 반드시 맞힐 수 있어요.
 > 매번 후보가 절반으로 줄어들기 때문이에요. 이 방법을 **이진 탐색**이라고 하고, 프로그래밍에서 아주 유명한 기법이에요.
 
+## 더 다듬기 1. y/n 질문을 똑똑하게 받기
+
+지금은 `한 판 더? (y/n):`에 `Y`나 `yes`, ` y`(앞에 공백)를 입력하면 게임이 끝나 버려요. `"y"`와 **정확히 같을 때만** 계속하니까요.
+단계 1의 `readGuess()`처럼, **올바른 답이 나올 때까지 다시 묻는** 함수를 만들어요.
+
+```kotlin
+fun readYesNo(question: String): Boolean {
+    while (true) {
+        print("$question (y/n): ")
+        when (readln().trim().lowercase()) {
+            "y", "yes" -> return true
+            "n", "no" -> return false
+            else -> println("y 또는 n 으로 답해 주세요!")
+        }
+    }
+}
+```
+
+### 해석
+
+- `trim()`으로 앞뒤 공백을 지우고, `lowercase()`로 소문자로 바꾼 뒤 비교해요. 그래서 `" Y "`도 `"y"`가 돼요.
+- `when`의 `"y", "yes" ->`처럼 쉼표로 여러 값을 한 번에 검사할 수 있어요. (12장)
+- 엉뚱한 답이면 안내만 하고 `while`이 다시 돌아요.
+- 질문 글자를 매개변수로 받아서 **어떤 y/n 질문에도** 다시 쓸 수 있어요.
+
+`main`에서는 이렇게 바꿔 쓰면 돼요.
+
+```kotlin
+if (!readYesNo("한 판 더?")) {
+    println("게임을 종료합니다. 고마워요!")
+    break
+}
+```
+
+## 더 다듬기 2. 기록 통계 보여 주기
+
+판마다 시도 횟수를 리스트에 모아 두면, 게임이 끝날 때 통계를 보여 줄 수 있어요.
+
+```kotlin
+fun showStats(records: List<Int>) {
+    if (records.isEmpty()) {
+        println("아직 기록이 없어요.")
+        return
+    }
+    println("===== 오늘의 기록 =====")
+    println("플레이한 판 수: ${records.size}판")
+    println("평균 시도 횟수: ${"%.1f".format(records.average())}번")
+    println("최고 기록: ${records.min()}번")
+}
+```
+
+`showStats(listOf(7, 5, 9))`를 실행하면:
+
+```
+===== 오늘의 기록 =====
+플레이한 판 수: 3판
+평균 시도 횟수: 7.0번
+최고 기록: 5번
+```
+
+### 해석
+
+- 빈 리스트에 `min()`을 하면 예외가 나서 프로그램이 멈춰요. 그래서 맨 앞에서 `isEmpty()`로 먼저 막았어요.
+- `records.min()`이 가장 작은 값, 즉 **최고 기록**이에요. 이 리스트가 있으면 `bestRecord` 변수를 따로 관리하지 않아도 돼요.
+
+## 더 다듬기 3. 판단하는 부분을 따로 떼서 시험하기
+
+랜덤 숫자를 쓰는 게임은 시험하기가 어려워요. 정답을 모르니 "UP이 제대로 나오나?"를 확인하려면 몇 번이고 플레이해야 하죠.
+그래서 **입력도 랜덤도 없는 "판단" 부분만** 함수로 떼어 내면 좋아요.
+
+```kotlin
+fun judge(guess: Int, answer: Int): String {
+    return when {
+        guess < answer -> "UP!"
+        guess > answer -> "DOWN!"
+        else -> "정답!"
+    }
+}
+
+fun main() {
+    println(judge(30, 50))   // UP!
+    println(judge(70, 50))   // DOWN!
+    println(judge(50, 50))   // 정답!
+}
+```
+
+### 해석
+
+- 정답을 **내가 정해서** 넣을 수 있으니, 결과가 맞는지 바로 확인할 수 있어요.
+- `playOneGame`의 `when`도 `println(judge(guess, answer))`로 바꾸면, 게임과 시험이 **같은 함수**를 쓰게 돼요.
+- 실제 회사에서도 이렇게 "입력/출력"과 "계산/판단"을 나눠서, 계산 부분을 자동으로 시험(테스트)해요.
+
+> 💡 정답까지 정해서 게임 전체를 시험하고 싶다면 18장의 기본값을 써요.
+> `fun playOneGame(answer: Int = (1..100).random())` → 평소엔 `playOneGame()`, 시험할 땐 `playOneGame(37)`
+
 ## 🎓 졸업 체크리스트
 
 이 게임을 **보지 않고** 혼자 만들 수 있다면 코틀린 기초를 뗀 거예요!
@@ -226,6 +322,9 @@ fun main() {
 - [ ] 리스트에 값을 모으고 출력할 수 있다.
 - [ ] 값을 돌려주는 함수를 만들고, 그 값을 받아 쓸 수 있다.
 - [ ] `null`로 "아직 값이 없음"을 표현하고 안전하게 다룰 수 있다.
+- [ ] 같은 일을 하는 입력 코드를 매개변수가 있는 함수(`readYesNo`)로 묶어 다시 쓸 수 있다.
+- [ ] 빈 리스트처럼 문제가 될 경우를 먼저 막고(`isEmpty()` + `return`) 계산할 수 있다.
+- [ ] 랜덤이나 입력이 없는 판단 함수(`judge`)를 따로 만들어 직접 시험해 볼 수 있다.
 
 ## 다음엔 무엇을 공부할까?
 
@@ -374,3 +473,101 @@ fun main() {
 ```
 
 29장의 `data class`와 27장의 `sortedBy`를 함께 썼어요. `playOneGame()`은 본문의 함수를 그대로 써요.
+
+### 연습 5. `readYesNo`로 바꾸기
+
+`main`의 `print("한 판 더? (y/n): ")`와 `if (readln() != "y")` 두 줄을 이렇게 바꿔요.
+
+```kotlin
+if (!readYesNo("한 판 더?")) {
+    println("게임을 종료합니다. 고마워요!")
+    break
+}
+```
+
+실행 예시:
+
+```
+한 판 더? (y/n): 응
+y 또는 n 으로 답해 주세요!
+한 판 더? (y/n):  Y
+1~100 사이 숫자를 맞혀 보세요:
+```
+
+`readYesNo`가 `true`(계속)를 돌려주면 `!`로 뒤집혀서 `false`가 되니까 `break`하지 않아요.
+
+### 연습 6. 기록을 모아서 마지막에 통계 보여 주기
+
+```kotlin
+fun main() {
+    println("===== 숫자 맞추기 게임 =====")
+    val records = mutableListOf<Int>()
+
+    while (true) {
+        val attempts = playOneGame()
+        records.add(attempts)
+
+        if (attempts == records.min()) {
+            println("최고 기록 달성!")
+        }
+
+        if (!readYesNo("한 판 더?")) {
+            break
+        }
+    }
+
+    showStats(records)
+    println("게임을 종료합니다. 고마워요!")
+}
+```
+
+`records`에 방금 기록을 넣은 뒤라서, 이번 기록이 리스트의 최솟값과 같으면 최고 기록이에요. `bestRecord` 변수가 없어도 돼요.
+`playOneGame()`, `readYesNo()`, `showStats()`는 본문의 함수를 그대로 써요.
+
+### 연습 7. (도전) 컴퓨터가 맞히는 모드
+
+```kotlin
+fun autoPlay(answer: Int) {
+    var low = 1
+    var high = 100
+    var count = 0
+
+    while (true) {
+        val guess = (low + high) / 2
+        count++
+        val result = judge(guess, answer)
+        println("컴퓨터: $guess → $result")
+
+        when (result) {
+            "UP!" -> low = guess + 1
+            "DOWN!" -> high = guess - 1
+            else -> {
+                println("${count}번 만에 맞혔어요!")
+                return
+            }
+        }
+    }
+}
+
+fun main() {
+    autoPlay(77)
+}
+```
+
+실행 결과:
+
+```
+컴퓨터: 50 → UP!
+컴퓨터: 75 → UP!
+컴퓨터: 88 → DOWN!
+컴퓨터: 81 → DOWN!
+컴퓨터: 78 → DOWN!
+컴퓨터: 76 → UP!
+컴퓨터: 77 → 정답!
+7번 만에 맞혔어요!
+```
+
+전체 코드 아래에서 말한 **이진 탐색**이에요. 후보 범위 `low..high`의 가운데를 고르고, UP이면 아래쪽 절반을, DOWN이면 위쪽 절반을 버려요.
+`judge`를 따로 만들어 둔 덕분에 사람이 입력하지 않아도 게임 규칙을 그대로 쓸 수 있어요.
+
+> 연습장에서는 따라 쓰기 6에서 이미 `judge`를 만들었으니 `autoPlay`만 새로 만드세요.

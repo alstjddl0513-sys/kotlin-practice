@@ -42,6 +42,55 @@
 // }
 
 
+// ----- [따라 쓰기 7] 여러 함수가 함께 쓰는 object (main 바깥) -----
+// object UserSession {
+//     var userName = ""
+//     var loginCount = 0
+// }
+//
+// fun login(name: String) {
+//     UserSession.userName = name
+//     UserSession.loginCount++
+// }
+//
+// fun showWelcome() {
+//     println("${UserSession.userName}님 환영해요! (로그인 ${UserSession.loginCount}번째)")
+// }
+
+
+// ----- [따라 쓰기 8] 클래스 안에서 companion 상수 쓰기 (main 바깥) -----
+// class Hero(val name: String) {
+//     var level = 1
+//
+//     fun levelUp() {
+//         if (level >= MAX_LEVEL) {
+//             println("$name 은(는) 이미 최고 레벨($MAX_LEVEL)이에요!")
+//             return
+//         }
+//         level++
+//         println("$name 레벨 업! → $level")
+//     }
+//
+//     companion object {
+//         const val MAX_LEVEL = 3
+//     }
+// }
+
+
+// ----- [따라 쓰기 9] private constructor (main 바깥) -----
+// class Ticket private constructor(val seat: Int) {
+//     companion object {
+//         private var nextSeat = 1
+//
+//         fun issue(): Ticket {
+//             val ticket = Ticket(nextSeat)
+//             nextSeat++
+//             return ticket
+//         }
+//     }
+// }
+
+
 // ==================== 연습 문제: 클래스·object 만드는 곳 ====================
 
 
@@ -67,6 +116,23 @@ fun main() {
     // println("만들어진 학생 수: ${Student.createdCount}")
 
 
+    // ----- [따라 쓰기 10] 함께 쓰는 object, companion 상수, private constructor (main 안) -----
+    // login("민수")
+    // showWelcome()
+    // login("영희")
+    // showWelcome()
+    //
+    // val hero = Hero("용사")
+    // hero.levelUp()
+    // hero.levelUp()
+    // hero.levelUp()
+    // println("최고 레벨: ${Hero.MAX_LEVEL}")
+    //
+    // val t1 = Ticket.issue()
+    // val t2 = Ticket.issue()
+    // println("${t1.seat}번 좌석, ${t2.seat}번 좌석")
+
+
     // ==================== 연습 문제: 호출하는 곳 ====================
 
     // [연습 1] score 와 addPoint(point), reset() 을 가진 object ScoreBoard 를 만들고 사용해 보세요.
@@ -83,6 +149,20 @@ fun main() {
     // [연습 4] (도전) 섭씨(celsius)를 가진 Temperature 클래스를 만들고, companion object 에
     //          화씨로 객체를 만드는 fromFahrenheit(f) 함수와 ABSOLUTE_ZERO 상수를 넣어 보세요.
     //          섭씨 = (화씨 - 32) / 1.8
+
+
+    // [연습 5] items(MutableList), add(item), show() 를 가진 object Cart 를 만드세요.
+    //          shopAtBakery() 에서 두 개, shopAtMart() 에서 하나를 담은 뒤
+    //          main 에서 Cart.show() 로 세 개가 모두 담겼는지 확인해 보세요.
+
+
+    // [연습 6] companion object 에 const val MIN_LENGTH = 8 을 가진 Password(text) 클래스를 만들고,
+    //          길이가 MIN_LENGTH 이상이면 true 인 isValid() 로 "1234", "kotlin2024", "abcdefg" 를 검사해 보세요.
+
+
+    // [연습 7] (도전) 생성자가 private 인 Email(address) 클래스를 만들고,
+    //          companion object 의 of(text): Email? 이 "@" 가 없으면 null, 있으면 Email 을 돌려주게 해 보세요.
+    //          println(email?.address ?: "이메일 형식이 아니에요") 로 출력해요.
 
 
 }

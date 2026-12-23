@@ -5,6 +5,9 @@
 - 나만의 자료형을 만드는 **클래스**
 - 클래스로 만든 실제 물건, **객체**
 - 클래스 안의 변수(**프로퍼티**)와 함수(**메서드**)
+- 객체가 만들어질 때 자동으로 실행되는 **`init` 블록**
+- 밖에서 함부로 못 바꾸게 막는 **`private`**
+- 변수에는 객체가 통째로 들어 있는 게 아니라 **객체를 가리키는 표시**가 들어 있다는 것
 
 ## 클래스가 왜 필요할까?
 
@@ -178,12 +181,113 @@ println("합격자 수: ${passed.size}")   // 합격자 수: 2
 
 27장의 `filter`도 그대로 쓸 수 있어요. `it`에는 `Student` 객체가 하나씩 들어가요.
 
+## 7. `init` 블록: 만들어질 때 자동으로 실행
+
+객체가 만들어지는 순간 **딱 한 번** 자동으로 실행할 코드를 `init { }` 안에 넣을 수 있어요.
+
+```kotlin
+class Player(val name: String, var hp: Int) {
+    init {
+        if (hp > 100) {
+            hp = 100
+        }
+        println("${name} 입장! (HP $hp)")
+    }
+}
+
+fun main() {
+    val p1 = Player("민수", 80)    // 민수 입장! (HP 80)
+    val p2 = Player("영희", 150)   // 영희 입장! (HP 100)
+}
+```
+
+### 해석
+
+- `Player("영희", 150)`을 하는 순간 `init`이 실행돼서 hp를 100으로 줄이고 안내를 출력해요.
+- 메서드처럼 따로 부를 필요가 없어요. 부를 수도 없어요.
+- "처음 값이 이상하면 고쳐 두기", "만들어졌다고 알리기" 같은 일에 써요.
+
+## 8. `private`: 밖에서 함부로 못 바꾸게
+
+4번의 `BankAccount`는 `balance`가 `var`라서 밖에서 이렇게 할 수 있어요.
+
+```kotlin
+account.balance = -999999   // 규칙(잔액 부족 검사)을 무시하고 바꿔 버림!
+```
+
+프로퍼티 앞에 `private`을 붙이면 **클래스 안에서만** 쓸 수 있어요.
+
+```kotlin
+class Wallet {
+    private var money = 0
+
+    fun earn(amount: Int) {
+        if (amount > 0) {
+            money += amount
+        }
+    }
+
+    fun showMoney() {
+        println("지갑: ${money}원")
+    }
+}
+
+fun main() {
+    val wallet = Wallet()
+    wallet.earn(3000)
+    wallet.earn(-500)      // 규칙에 맞지 않아서 무시돼요
+    wallet.showMoney()     // 지갑: 3000원
+    // wallet.money = 100  // 에러!
+}
+```
+
+마지막 줄의 주석을 풀면 이런 에러가 나요.
+
+```
+error: cannot access 'var money: Int': it is private in 'Wallet'.
+```
+
+> 💡 "바꾸는 방법은 메서드로만 열어 둔다"가 핵심이에요. 그러면 메서드 안의 규칙(`amount > 0`)을 아무도 건너뛸 수 없어요.
+> 메서드에도 `private fun`을 붙여서 클래스 안에서만 쓰는 도우미 함수로 만들 수 있어요.
+
+## 9. 변수에는 객체를 "가리키는 표시"가 들어 있어요
+
+```kotlin
+val c1 = Counter()
+val c2 = c1          // 복사가 아니에요!
+
+c2.increase()
+println(c1.count)    // 1  ← c1으로 꺼내도 바뀌어 있어요
+```
+
+`val c2 = c1`은 새 `Counter`를 만들지 않아요. **같은 객체**를 가리키는 이름이 하나 더 생길 뿐이에요.
+
+```
+c1 ──┐
+     ├──▶ [ Counter 객체: count = 1 ]
+c2 ──┘
+```
+
+진짜 새 객체가 필요하면 `Counter()`처럼 **다시 만들어야** 해요. (23장에서 함수에 `MutableList`를 넘기면 원본이 바뀌던 것도 같은 이유예요.)
+
+### 객체를 그냥 출력하면?
+
+```kotlin
+println(Student("민수", 85))   // Student@57829d67 처럼 이상한 글자
+```
+
+일반 클래스는 출력하면 `클래스이름@알 수 없는 번호`가 나와요. (번호는 실행할 때마다 달라요.)
+지금은 `minsu.name`처럼 프로퍼티를 직접 꺼내서 출력하세요. 다음 29장의 `data class`를 쓰면 내용이 예쁘게 출력돼요.
+
 ## 꼭 기억할 것
 
 1. `class 이름(val 프로퍼티: 자료형, ...) { 메서드들 }` — `main` 바깥에, 이름은 대문자로 시작
 2. 객체 만들기: `val 객체 = 클래스이름(값, ...)`
 3. 프로퍼티와 메서드는 점(`.`)으로: `객체.프로퍼티`, `객체.메서드()`
 4. 객체는 서로 독립적이에요.
+5. `init { }`은 객체가 만들어질 때 자동으로 한 번 실행돼요.
+6. `private`을 붙이면 클래스 안에서만 쓸 수 있어요. 바꾸는 방법은 메서드로만 열어 두세요.
+7. `val b = a`는 객체를 복사하지 않아요. 두 변수가 **같은 객체**를 가리켜요.
 
 ## 자주 하는 실수
 
@@ -194,6 +298,9 @@ println("합격자 수: ${passed.size}")   // 합격자 수: 2
 | `minsu.name = "철수"` | `val` 프로퍼티는 못 바꿔요. |
 | `Student("민수")` (값 두 개가 필요한데) | 생성자 괄호에 적힌 값을 모두 넘겨야 해요. |
 | `minsu.introduce` | 메서드 호출에는 괄호가 필요해요. → `introduce()` |
+| `wallet.money` (`private var money`) | `cannot access ... it is private` 에러가 나요. 클래스가 열어 둔 메서드로 쓰세요. |
+| `val copy = hero` 로 복사했다고 생각함 | 같은 객체를 가리킬 뿐이에요. `copy`를 바꾸면 `hero`도 바뀌어요. |
+| `println(minsu)` 로 내용이 나올 거라 기대 | `Student@57829d67` 같은 글자가 나와요. 프로퍼티를 직접 꺼내서 출력하세요. |
 
 ## 연습 문제 정답
 
@@ -318,3 +425,101 @@ fun main() {
 ```
 
 `maxBy { it.score }`는 점수가 가장 큰 **객체**를 돌려줘요.
+
+### 연습 6. `init`으로 처음 값 고치기
+
+```kotlin
+class Item(val name: String, var stock: Int) {
+    init {
+        if (stock < 0) {
+            println("${name}: 재고는 음수가 될 수 없어서 0으로 바꿨어요.")
+            stock = 0
+        }
+    }
+}
+
+fun main() {
+    val pen = Item("볼펜", 12)
+    val note = Item("공책", -3)
+    println("${pen.name} ${pen.stock}개, ${note.name} ${note.stock}개")
+}
+```
+
+실행 결과:
+
+```
+공책: 재고는 음수가 될 수 없어서 0으로 바꿨어요.
+볼펜 12개, 공책 0개
+```
+
+`init` 안에서는 생성자로 받은 `var` 프로퍼티를 바꿀 수 있어요.
+
+### 연습 7. `private` 리스트를 가진 일기장
+
+```kotlin
+class Diary {
+    private val entries = mutableListOf<String>()
+
+    fun write(text: String) {
+        if (text.isBlank()) {
+            println("빈 일기는 쓸 수 없어요.")
+            return
+        }
+        entries.add(text)
+    }
+
+    fun count(): Int {
+        return entries.size
+    }
+
+    fun showAll() {
+        for (i in entries.indices) {
+            println("${i + 1}. ${entries[i]}")
+        }
+    }
+}
+
+fun main() {
+    val diary = Diary()
+    diary.write("코틀린 28장 공부")
+    diary.write("   ")
+    diary.write("클래스 연습 문제 풀기")
+    println("일기 ${diary.count()}개")
+    diary.showAll()
+}
+```
+
+실행 결과:
+
+```
+빈 일기는 쓸 수 없어요.
+일기 2개
+1. 코틀린 28장 공부
+2. 클래스 연습 문제 풀기
+```
+
+`entries`가 `private`이라서 밖에서 `diary.entries.clear()` 같은 걸로 일기를 몰래 지울 수 없어요.
+
+### 연습 8. 같은 객체 vs 새 객체
+
+```kotlin
+class Character(val name: String, var hp: Int)
+
+fun main() {
+    val hero = Character("용사", 100)
+    val same = hero
+    val clone = Character(hero.name, hero.hp)
+
+    same.hp -= 30
+    clone.hp -= 50
+
+    println("hero: ${hero.hp}")    // hero: 70
+    println("same: ${same.hp}")    // same: 70
+    println("clone: ${clone.hp}")  // clone: 50
+}
+```
+
+`same`은 `hero`와 **같은 객체**라서 `same`을 바꾸면 `hero`도 바뀌어요.
+`clone`은 `Character(...)`로 **새로 만든** 객체라서 따로 움직여요.
+
+> 연습장에서 연습 3의 `Character`를 이미 만들었다면 클래스는 다시 만들지 말고 그대로 쓰세요.

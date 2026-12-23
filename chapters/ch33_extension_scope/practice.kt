@@ -24,6 +24,20 @@
 // }
 
 
+// ----- [따라 쓰기 7] 확장 프로퍼티 (main 바깥) -----
+// val String.lastChar: Char
+//     get() = this[length - 1]
+//
+// val Int.isPositive: Boolean
+//     get() = this > 0
+
+
+// ----- [따라 쓰기 8] ?.let 과 ?: 를 함께 쓰는 함수 (main 바깥) -----
+// fun greet(name: String?): String {
+//     return name?.let { "안녕하세요, ${it}님!" } ?: "안녕하세요, 손님!"
+// }
+
+
 // ==================== 연습 문제: 함수·클래스 만드는 곳 ====================
 
 
@@ -69,6 +83,22 @@ fun main() {
     // println(message)
 
 
+    // ----- [따라 쓰기 9] 확장 프로퍼티, takeIf, ?.let ?: (main 안) -----
+    // println("코틀린".lastChar)
+    // println((-5).isPositive)
+    //
+    // val age = "25".toIntOrNull()?.takeIf { it in 1..120 }
+    // println(age)
+    // val wrong = "300".toIntOrNull()?.takeIf { it in 1..120 }
+    // println(wrong)
+    //
+    // println(greet("민수"))
+    // println(greet(null))
+    // val input = "abc"
+    // val message2 = input.toIntOrNull()?.let { "입력한 숫자: $it" } ?: "숫자가 아니에요"
+    // println(message2)
+
+
     // ==================== 연습 문제: 호출하는 곳 ====================
 
     // [연습 1] 확장 함수 세 개를 만들어 보세요.
@@ -89,6 +119,19 @@ fun main() {
 
     // [연습 5] listOf(5, 12, 8, 20) 에서 6보다 큰 값만 골라 → also 로 중간 결과 출력 → 2배로 바꾸기
     //          를 체이닝으로 써 보세요.
+
+
+    // [연습 6] listOf("15", "-3", "abc", "40", "200") 을 돌면서 toIntOrNull()?.takeIf { it in 1..120 } 으로
+    //          올바른 나이만 "'15' → 15살 등록", 나머지는 "'-3' → 올바른 나이가 아니에요" 처럼 출력해 보세요.
+
+
+    // [연습 7] 확장 프로퍼티 두 개를 만들어 보세요.
+    //          String.isPalindrome: 거꾸로 해도 같으면 true ("토마토") / Int.isAdultAge: 19 이상이면 true
+    //          힌트: 문자열 뒤집기는 reversed()
+
+
+    // [연습 8] 따라 쓰기 8의 greet 를 고쳐서, 공백뿐인 이름("  ")도 "안녕하세요, 손님!" 이 나오게 해 보세요.
+    //          힌트: name?.takeIf { it.isNotBlank() }?.let { ... } ?: ...
 
 
 }

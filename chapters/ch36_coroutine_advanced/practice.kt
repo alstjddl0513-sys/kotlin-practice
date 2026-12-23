@@ -49,6 +49,20 @@ import kotlin.system.measureTimeMillis
 // }
 
 
+// ----- [따라 쓰기 8] 오래 걸리는 suspend 함수 (main 바깥) -----
+// suspend fun slowSearch(): String {
+//     delay(3000)
+//     return "검색 결과"
+// }
+
+
+// ----- [따라 쓰기 9] 페이지 불러오기 (main 바깥) -----
+// suspend fun loadPage(page: Int): String {
+//     delay(1000)
+//     return "${page}페이지"
+// }
+
+
 // ==================== 연습 문제: 함수 만드는 곳 ====================
 
 
@@ -99,6 +113,37 @@ fun main() = runBlocking {
     // println("사용자가 다운로드를 취소했어요.")
 
 
+    // ----- [따라 쓰기 10] 시간 제한 (main 안) -----
+    // val fast = withTimeoutOrNull(5000) { slowSearch() }
+    // println(fast)
+    // val result = withTimeoutOrNull(1000) { slowSearch() }
+    // println(result ?: "시간 초과! 검색을 멈췄어요.")
+
+
+    // ----- [따라 쓰기 11] awaitAll (main 안) -----
+    // val time = measureTimeMillis {
+    //     val pages = (1..3).map { p -> async { loadPage(p) } }.awaitAll()
+    //     println(pages)
+    // }
+    // println("걸린 시간: ${time}ms")
+
+
+    // ----- [따라 쓰기 12] 취소돼도 finally (main 안) -----
+    // val conn = launch {
+    //     try {
+    //         repeat(10) { i ->
+    //             println("데이터 받는 중 ${i + 1}")
+    //             delay(400)
+    //         }
+    //     } finally {
+    //         println("연결을 닫았어요.")
+    //     }
+    // }
+    // delay(1000)
+    // conn.cancel()
+    // println("취소 요청")
+
+
     // ==================== 연습 문제: 호출하는 곳 ====================
 
     // [연습 1] 1초 뒤 3000 을 돌려주는 getPriceA, 1.5초 뒤 4500 을 돌려주는 getPriceB 를 만들고
@@ -120,6 +165,20 @@ fun main() = runBlocking {
 
     // [연습 5] (도전) 1초마다 "○초째 응답 기다리는 중..." 을 출력하는 코루틴을 만들고,
     //          3.5초 뒤에 취소해 보세요.
+
+
+    // [연습 6] millis 만큼 기다린 뒤 "○○ 응답 도착" 을 돌려주는 request(name, millis) 를 만들고,
+    //          withTimeoutOrNull(2000) 으로 1초짜리 서버A, 3초짜리 서버B 를 불러 보세요.
+    //          시간 초과면 ?: 로 "서버B 시간 초과" 를 출력해요.
+
+
+    // [연습 7] 1초 뒤 가게별 가격을 돌려주는 getPrice(shop) 을 만들고, 가게 4곳의 가격을
+    //          map { async { ... } }.awaitAll() 로 한꺼번에 받아 가장 싼 가격과 걸린 시간을 출력해 보세요.
+
+
+    // [연습 8] (도전) 0.5초마다 "다운로드 10%" 처럼 진행률을 출력하는 코루틴을 만들고 1.2초 뒤에 취소하세요.
+    //          취소돼도 finally 에서 "임시 파일을 지웠어요." 가 나와야 하고,
+    //          cancel() 다음 join() 을 해서 "다운로드를 취소했어요." 가 맨 마지막에 나오게 해 보세요.
 
 
 }
