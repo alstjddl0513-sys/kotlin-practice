@@ -302,10 +302,10 @@ fun main() = runBlocking {
 | `import` 줄을 빼먹음 | `launch`, `delay`를 찾을 수 없다는 에러가 나요. |
 | 일반 `fun` 안에서 `delay` | `suspend fun`이어야 해요. |
 | `runBlocking` 없이 `main`에서 `launch` | 코루틴을 시작할 곳이 없어요. `fun main() = runBlocking { }` |
-| `kotlinc` 할 때 `-cp` 빼먹음 | `unresolved reference: kotlinx` 에러가 나요. |
+| `kotlinc` 할 때 `-cp` 빼먹음 | `unresolved reference 'kotlinx'.` 에러가 나요. |
 | 실행할 때 `java -jar out.jar` | 라이브러리를 못 찾아요. `java -cp "out.jar;libs/..." PracticeKt` |
 | `launch` 다음 줄이 코루틴이 끝난 뒤에 실행될 거라 기대 | `launch`는 출발만 시키고 바로 다음 줄로 가요. 기다리려면 `join()` |
-| `delay((3 - i) * 500)` | `Int`끼리 곱하면 `Int`예요. `delay`에 넘길 땐 `500L`처럼 `Long`으로 만드는 습관을 들이세요. |
+| `delay((3 - i) * 500)` | `Int`끼리 곱하면 `Int`라서 `none of the following candidates is applicable` 컴파일 에러가 나요. `delay`에는 `Long`을 넘겨야 해요. → `500L` |
 | `jobs.joinAll()` 없이 바로 `finished` 출력 | 코루틴이 아직 안 끝나서 `0`이 나와요. |
 
 ## 연습 문제 정답

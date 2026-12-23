@@ -128,23 +128,32 @@ println(cup2)     // 콜라
 ### 1) 같은 이름으로 두 번 만들었을 때
 
 ```kotlin
-var score = 70
-var score = 90
+fun main() {
+    var score = 70
+    var score = 90
+}
 ```
 
 ```
+practice.kt:2:9: error: conflicting declarations:
+local var score: Int
+local var score: Int
 practice.kt:3:9: error: conflicting declarations:
 local var score: Int
 local var score: Int
 ```
 
-해석: "선언(declaration)이 충돌(conflicting)해요. `score`가 두 개예요." → 두 번째 줄의 `var`를 지우세요.
+같은 에러가 **두 줄 모두**(2번째 줄, 3번째 줄)에 나와요. 줄 번호는 `fun main() {`을 1번째 줄로 세요. `:9`는 그 줄의 **9번째 글자**(`score`가 시작하는 곳)예요.
+
+해석: "선언(declaration)이 충돌(conflicting)해요. `score`가 두 개예요." → 두 번째로 만든 `var score = 90`에서 `var`를 지우세요.
 
 ### 2) 변수 이름에 오타가 났을 때
 
 ```kotlin
-val score = 70
-println(scor)
+fun main() {
+    val score = 70
+    println(scor)
+}
 ```
 
 ```

@@ -275,7 +275,7 @@ fun StepNav() {
 처음으로:               [step1]                ← step2, step3을 한 번에 치움
 ```
 
-연습 4의 `popUpTo("login") { inclusive = true }`는 **이동하면서** 치우는 것, `popBackStack("step1", ...)`은 **돌아가면서** 치우는 거예요.
+연습 문제 4번 힌트에 나오는 `popUpTo("login") { inclusive = true }`는 **이동하면서** 치우는 것, `popBackStack("step1", ...)`은 **돌아가면서** 치우는 거예요.
 
 ## 7. `BackHandler`: 뒤로 가기 가로채기
 

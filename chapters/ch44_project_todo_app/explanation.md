@@ -95,6 +95,8 @@ class TodoViewModel : ViewModel() {
 | `todo.copy(done = !todo.done)` | `done`만 반대로 바꾼 **새 Todo**를 만들어요. |
 | `todos[index] = ...` | 그 자리를 새 Todo로 **바꿔 끼워요.** |
 
+> 💡 43장 6번처럼 `_todos`(안에서만)와 `todos: List<Todo>`(읽기만)로 나누면 더 안전해요. 여기서는 코드를 짧게 하려고 `todos`를 바로 열어 뒀어요.
+
 ## 4. 한 줄 그리기: `TodoItem`
 
 ```kotlin
@@ -222,6 +224,8 @@ OutlinedTextField(
 | `KeyboardActions(onDone = { ... })` | 그 완료 버튼을 눌렀을 때 할 일이에요. |
 
 import: `androidx.compose.foundation.text.KeyboardActions`, `androidx.compose.ui.text.input.ImeAction`
+
+> `submit()`은 **추가** 버튼을 누를 때와 같은 일을 하는 람다예요. 바로 아래 8번에서 만들어요.
 
 ## 8. 더 다듬기 2: 같은 할 일은 두 번 넣지 않기
 

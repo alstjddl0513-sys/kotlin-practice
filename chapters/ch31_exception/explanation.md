@@ -216,6 +216,8 @@ Exception in thread "main" java.lang.NumberFormatException: For input string: "�
 
 `java.base/...`로 시작하는 줄은 코틀린과 자바 내부 코드라서 건너뛰면 돼요.
 
+> 🌐 웹사이트의 **코드 실행** 탭에서는 파일 이름이 `practice.kt` 대신 `Main.kt`(`MainKt`)로 나와요. 결과 칸에 **몇 번째 줄에서 멈췄는지**도 함께 알려 주니, 그 줄을 누르면 에디터의 해당 줄로 이동해요.
+
 ### 위쪽에서 잡을 수도 있어요
 
 예외가 올라가는 길 **어디에서든** 잡을 수 있어요. `main`에서 감싸 볼게요.

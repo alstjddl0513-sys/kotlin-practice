@@ -10,7 +10,9 @@
 - 여러 `async`를 한 번에 기다리는 **`awaitAll()`**
 - 취소돼도 정리 작업을 하게 해 주는 **`finally`**
 
-> 실행 방법은 35장과 같아요. `-cp`로 코루틴 라이브러리를 꼭 알려 주세요.
+> 실행 방법은 35장과 같아요. VS Code 터미널에서 실행할 때는 `-cp`로 코루틴 라이브러리를 꼭 알려 주세요.
+>
+> 🌐 웹사이트의 **코드 실행** 탭에서는 라이브러리를 알아서 함께 쓰니까 그냥 실행하면 돼요.
 
 ## 1. `launch` vs `async`
 
@@ -64,6 +66,8 @@ fun main() = runBlocking {
 ```kotlin
 import kotlinx.coroutines.*
 import kotlin.system.measureTimeMillis
+
+// getWeather(), getTemperature()는 1번 예제의 함수를 그대로 함께 써요.
 
 fun main() = runBlocking {
     val sequential = measureTimeMillis {
@@ -189,6 +193,8 @@ fun main() = runBlocking {
 서버가 대답을 안 하면 앱이 계속 기다리기만 할 수는 없어요. **정해진 시간 안에 안 끝나면 포기**하게 할 수 있어요.
 
 ```kotlin
+import kotlinx.coroutines.*
+
 suspend fun slowSearch(): String {
     delay(3000)
     return "검색 결과"
@@ -220,6 +226,9 @@ fun main() = runBlocking {
 받아 올 게 많으면 `async`를 하나씩 쓰기 힘들어요. 리스트의 `map`으로 한꺼번에 출발시키고 `awaitAll()`로 모두 받아요.
 
 ```kotlin
+import kotlinx.coroutines.*
+import kotlin.system.measureTimeMillis
+
 suspend fun loadPage(page: Int): String {
     delay(1000)
     return "${page}페이지"
@@ -253,6 +262,8 @@ fun main() = runBlocking {
 31장의 `finally`는 취소될 때도 실행돼요.
 
 ```kotlin
+import kotlinx.coroutines.*
+
 fun main() = runBlocking {
     val conn = launch {
         try {

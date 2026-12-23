@@ -1,6 +1,8 @@
 # Chapter 37. Android Studio와 첫 앱
 
 > 📱 드디어 **진짜 안드로이드 앱**을 만들어요! 37장부터는 VS Code가 아니라 **Android Studio**에서 실습해요.
+>
+> 🌐 웹사이트에서는 37~44장에 **코드 실행** 탭이 없어요. 안드로이드 앱은 웹에서 실행할 수 없거든요. 설명·따라 쓰기·연습 문제는 웹에서 읽고, 코드는 Android Studio에서 쓰고 실행하세요.
 
 ## 이번 장에서 배울 것
 
@@ -169,7 +171,7 @@ Text(
 | `color` | 글자 색 | `Color.Red`, `Color.Gray` |
 | `fontWeight` | 글자 굵기 | `FontWeight.Bold` |
 
-> `30.sp`는 33장에서 배운 **확장 함수**예요! `Int`에 `sp`라는 기능을 붙여 둔 거예요.
+> `30.sp`는 33장에서 배운 **확장 프로퍼티**예요! `Int`에 `sp`라는 기능을 붙여 둔 거예요. 그래서 괄호 없이 `30.sp`로 써요.
 
 ## 8. `@Preview`: 실행하지 않고 미리 보기
 
@@ -275,7 +277,7 @@ Design 창에 "아침", "오후" 두 미리보기가 **나란히** 보여요. �
 
 1. 이 챕터의 `practice.kt` 내용을 **전부 복사**해요.
 2. Android Studio의 `MainActivity.kt` 내용을 **전부 지우고 붙여 넣어요.**
-3. 따라 쓰기 부분을 **직접 타자로** 입력해요. (이번에는 `practice.kt`를 붙여 넣는 것만 복사예요!)
+3. 따라 쓰기 부분은 **직접 타자로** 입력해요. (복사해도 되는 건 1~2번에서 파일을 통째로 붙여 넣는 것뿐이에요!)
 4. **▶ Run**으로 실행하거나, `@Preview`로 확인해요.
 
 > ⚠️ 붙여 넣었는데 빨간 줄이 생기면, 프로젝트를 만들 때 Package name을 `com.example.kotlinpractice`로 했는지 확인하세요.
@@ -315,7 +317,7 @@ Design 창에 "아침", "오후" 두 미리보기가 **나란히** 보여요. �
 | --- | --- |
 | `@Composable`을 빼먹음 | `@Composable invocations can only happen from the context of a @Composable function` 에러가 나요. 화면 함수에는 꼭 붙이세요. |
 | `fontSize = 30` | 단위가 필요해요. → `30.sp` |
-| 빨간 글씨로 `Unresolved reference: sp` | import가 빠졌어요. 빨간 글자에 커서를 두고 `Alt + Enter` → Import를 누르면 자동으로 추가돼요. |
+| 빨간 글씨로 `Unresolved reference 'sp'.` | import가 빠졌어요. 빨간 글자에 커서를 두고 `Alt + Enter` → Import를 누르면 자동으로 추가돼요. |
 | 프로젝트를 만들자마자 빨간 줄이 가득 | 아직 Gradle이 준비 중이에요. 아래 진행 막대가 끝날 때까지 기다리세요. |
 | 미리보기가 안 보임 | 오른쪽 위 **Split** 또는 **Design** 버튼을 누르고, **Build & Refresh** |
 | `for`로 `Text`를 여러 개 그렸더니 글자가 겹침 | 겹치지 않게 `Column { }`으로 감싸세요. |

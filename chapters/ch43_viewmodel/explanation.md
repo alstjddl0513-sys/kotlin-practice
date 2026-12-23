@@ -136,7 +136,7 @@ class WeatherViewModel : ViewModel() {
 | `mutableStateOf<UiState>(UiState.Idle)` | `<UiState>`를 꼭 써요. 안 쓰면 `Idle`만 넣을 수 있는 상태가 돼요. |
 | `viewModelScope.launch { }` | ViewModel 전용 코루틴을 시작해요. (`runBlocking`은 앱에서 쓰면 안 돼요! 화면이 멈춰요.) |
 | `delay(2000)` | 2초 기다려요. 그동안에도 화면은 멈추지 않아요. |
-| `Random.nextBoolean()` | `true`/`false`를 무작위로. 성공과 실패를 둘 다 볼 수 있게 했어요. |
+| `Random.nextBoolean()` | `true`/`false`를 무작위로. 성공과 실패를 둘 다 볼 수 있게 했어요. import는 `kotlin.random.Random`이에요. (`Alt + Enter`에서 `java.util.Random`을 고르면 빨간 줄이 남아요.) |
 
 화면에서는 `when`(12장)으로 상태마다 다르게 보여 줘요.
 

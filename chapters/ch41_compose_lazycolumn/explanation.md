@@ -319,7 +319,7 @@ fun CategoryRow() {
 | `items`에 빨간 줄 | `Alt + Enter` → `androidx.compose.foundation.lazy.items` import |
 | `mutableListOf`로 만들고 `add` | 화면이 안 바뀌어요. → `mutableStateListOf` |
 | `LazyColumn` 안에 `for` 사용 | `LazyColumn` 안에서는 `items`, `item`을 써요. |
-| `verticalScroll`이 있는 `Column` 안에 `LazyColumn` | 스크롤이 두 개라 에러가 나요. `LazyColumn` 하나만 쓰세요. |
+| `verticalScroll`이 있는 `Column` 안에 `LazyColumn` | 같은 방향 스크롤이 겹쳐서 **앱이 꺼져요.** (40장) `LazyColumn` 하나만 쓰세요. |
 | `itemsIndexed(list) { item -> }` | `itemsIndexed`는 `index, item` 두 개를 받아요. 순서도 index가 먼저예요. |
 | `mutableStateListOf()` (빈 리스트, 자료형 없음) | 무엇을 담을지 몰라서 에러가 나요. → `mutableStateListOf<String>()` |
 | `LazyRow`에 `verticalArrangement` | 가로 목록은 `horizontalArrangement`로 간격을 줘요. |
