@@ -9,7 +9,7 @@ import ThemeToggle from "./components/ThemeToggle.jsx";
 
 export default function App() {
   const route = useRoute();
-  const { progress, toggle, visit, reset } = useProgress();
+  const { progress, toggle, mark, visit, reset } = useProgress();
   const [index, setIndex] = useState(null);
   const [error, setError] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,8 +69,10 @@ export default function App() {
               index={index}
               n={route.n}
               tab={route.tab}
+              k={route.k}
               progress={progress}
               toggle={toggle}
+              mark={mark}
               visit={visit}
             />
           )}

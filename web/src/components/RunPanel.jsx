@@ -1,7 +1,8 @@
 // "코드 실행" 탭: 코드를 쓰고 내 PC 실행기로 돌려 봐요.
 import { useCallback, useEffect, useRef, useState } from "react";
 import CodeEditor from "./CodeEditor.jsx";
-import { checkRunner, runCode, compileHint, runtimeHint, runtimeLine } from "../runner.js";
+import { runCode, compileHint, runtimeHint, runtimeLine } from "../runner.js";
+import { RunnerStatus, useRunner } from "./RunnerStatus.jsx";
 
 const codeKey = (n) => `kotlin-practice:code:v1:${n}`;
 const stdinKey = (n) => `kotlin-practice:stdin:v1:${n}`;
@@ -25,30 +26,11 @@ export default function RunPanel({ chapter }) {
   const [code] = useState(() => localStorage.getItem(codeKey(n)) ?? chapter.practice);
   const [stdin, setStdin] = useState(() => localStorage.getItem(stdinKey(n)) ?? "");
   const [usesInput, setUsesInput] = useState(() => /readln|readLine/.test(code));
-  const [runner, setRunner] = useState({ state: "checking" });
+  const [runner, recheck] = useRunner();
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState(null);
   const [failure, setFailure] = useState(null);
   const saveTimer = useRef(null);
-
-  const recheck = useCallback(async () => {
-    setRunner((r) => (r.state === "online" ? r : { state: "checking" }));
-    setRunner(await checkRunner());
-  }, []);
-
-  useEffect(() => {
-    recheck();
-    const onFocus = () => recheck();
-    window.addEventListener("focus", onFocus);
-    return () => window.removeEventListener("focus", onFocus);
-  }, [recheck]);
-
-  // 실행기가 꺼져 있으면 5초마다 다시 확인해요.
-  useEffect(() => {
-    if (runner.state !== "offline") return;
-    const id = setInterval(recheck, 5000);
-    return () => clearInterval(id);
-  }, [runner.state, recheck]);
 
   const onChange = (text) => {
     setUsesInput(/readln|readLine/.test(text));
@@ -147,52 +129,7 @@ export default function RunPanel({ chapter }) {
   );
 }
 
-function RunnerStatus({ runner, onRetry }) {
-  if (runner.state === "online") {
-    return (
-      <p className="runner-status online">
-        <span className="dot-live" aria-hidden="true" /> 내 PC 실행기 연결됨 · Kotlin {runner.info.kotlin}
-      </p>
-    );
-  }
-  if (runner.state === "checking") {
-    return <p className="runner-status">실행기 확인 중...</p>;
-  }
-  if (runner.state === "no-kotlin") {
-    return (
-      <div className="runner-help">
-        <h3>실행기는 켜졌는데 Kotlin(kotlinc) 이나 Java 를 찾지 못했어요</h3>
-        <p>0장의 설치 방법을 따라 설치한 뒤, 실행기 창을 닫고(Ctrl + C) 다시 켜 주세요.</p>
-        <button className="button small" onClick={onRetry}>다시 확인</button>
-      </div>
-    );
-  }
-  return (
-    <div className="runner-help">
-      <h3>내 PC 실행기를 켜 주세요</h3>
-      <p>
-        코드는 이 웹사이트가 아니라 <b>내 컴퓨터</b>의 kotlinc 로 실행돼요. 터미널(VS Code 에서는 Ctrl + `)을 열고
-        교재 폴더에서 아래를 입력하세요.
-      </p>
-      <pre className="code lang-shell">
-        <code>
-          {"cd web\nnpm install      "}
-          <span className="hljs-comment"># 처음 한 번만</span>
-          {"\nnpm run runner"}
-        </code>
-      </pre>
-      <ul className="muted">
-        <li>"실행기가 켜졌어요" 가 보이면 이 화면이 저절로 연결돼요. 터미널 창은 켜 둔 채로 두세요.</li>
-        <li>Node.js 가 없다면 nodejs.org 에서 LTS 버전을 설치하세요.</li>
-        <li>브라우저가 "로컬 네트워크(기기) 접근" 허용을 물으면 허용을 눌러 주세요. Chrome·Edge 를 권장해요.</li>
-      </ul>
-      {runner.state === "error" && <p className="error-box">{runner.message}</p>}
-      <button className="button small" onClick={onRetry}>다시 확인</button>
-    </div>
-  );
-}
-
-function Result({ result, failure, running, onGoTo }) {
+export function Result({ result, failure, running, onGoTo }) {
   if (running) return <p className="muted result-empty">컴파일하고 실행하는 중이에요... (보통 2~5초)</p>;
   if (failure) return <p className="error-box">실행기와 연결이 끊겼어요: {failure}</p>;
   if (!result) return <p className="muted result-empty">▶ 실행을 누르면 여기에 결과가 나와요.</p>;

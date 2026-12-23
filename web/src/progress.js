@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 const KEY = "kotlin-practice:progress:v1";
-const empty = { chapters: {}, follows: {}, exercises: {}, last: null };
+// judge: 채점 결과 { "7-2": "ac" | "tried" }
+const empty = { chapters: {}, follows: {}, exercises: {}, judge: {}, last: null };
 
 function read() {
   try {
@@ -37,11 +38,19 @@ export function useProgress() {
     });
   }, []);
 
+  // 값을 직접 정해요 (채점 결과 저장, 풀었어요 체크 등)
+  const mark = useCallback((group, key, value) => {
+    setProgress((p) => {
+      if (p[group]?.[key] === value) return p;
+      return { ...p, [group]: { ...p[group], [key]: value } };
+    });
+  }, []);
+
   const visit = useCallback((n) => {
     setProgress((p) => (p.last === n ? p : { ...p, last: n }));
   }, []);
 
   const reset = useCallback(() => setProgress(empty), []);
 
-  return { progress, toggle, visit, reset };
+  return { progress, toggle, mark, visit, reset };
 }

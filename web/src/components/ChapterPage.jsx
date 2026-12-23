@@ -8,8 +8,9 @@ import PracticeFile from "./PracticeFile.jsx";
 
 // 편집기는 무거워서 "코드 실행" 탭을 열 때만 불러와요.
 const RunPanel = lazy(() => import("./RunPanel.jsx"));
+const SolvePanel = lazy(() => import("./SolvePanel.jsx"));
 
-export default function ChapterPage({ index, n, tab, progress, toggle, visit }) {
+export default function ChapterPage({ index, n, tab, k, progress, toggle, mark, visit }) {
   const [chapter, setChapter] = useState(null);
   const [error, setError] = useState(null);
   const meta = index.chapters.find((c) => c.n === n);
@@ -22,7 +23,7 @@ export default function ChapterPage({ index, n, tab, progress, toggle, visit }) 
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [n, tab]);
+  }, [n, tab, k]);
 
   useEffect(() => {
     if (chapter) document.title = `${chapter.n}장. ${chapter.title.split(" — ")[0]} · 코틀린 연습장`;
@@ -77,7 +78,7 @@ export default function ChapterPage({ index, n, tab, progress, toggle, visit }) 
           <a
             key={t.id}
             role="tab"
-            aria-selected={tab === t.id}
+            aria-selected={tab === t.id || (tab === "solve" && t.id === "exercise")}
             className="tab"
             href={chapterHref(n, t.id)}
           >
@@ -105,6 +106,11 @@ export default function ChapterPage({ index, n, tab, progress, toggle, visit }) 
             </p>
           ))}
         {tab === "file" && <PracticeFile chapter={chapter} />}
+        {tab === "solve" && (
+          <Suspense fallback={<p className="loading">편집기 불러오는 중...</p>}>
+            <SolvePanel key={k} chapter={chapter} k={k} progress={progress} mark={mark} />
+          </Suspense>
+        )}
       </div>
 
       <section className={`finish ${isDone ? "is-done" : ""}`}>

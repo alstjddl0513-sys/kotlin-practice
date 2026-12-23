@@ -77,3 +77,17 @@ export function runtimeLine(stderr) {
   const m = stderr.match(/\(Main\.kt:(\d+)\)/);
   return m ? Number(m[1]) : null;
 }
+
+// 채점: 코드를 한 번 컴파일해서 입력값마다 실행해요. (실행기 버전 2 이상)
+export async function judgeCode({ code, inputs, label, signal }) {
+  const res = await fetch(`${runnerUrl()}/judge`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, inputs, label }),
+    signal,
+  });
+  if (res.status === 404) throw new Error("old_runner");
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `실행기 응답 ${res.status}`);
+  return data;
+}

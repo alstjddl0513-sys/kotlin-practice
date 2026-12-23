@@ -10,6 +10,7 @@ import hljs from "highlight.js/lib/core";
 import kotlin from "highlight.js/lib/languages/kotlin";
 import bash from "highlight.js/lib/languages/bash";
 import powershell from "highlight.js/lib/languages/powershell";
+import { splitExplanation, parsePractice } from "./parse.mjs";
 
 hljs.registerLanguage("kotlin", kotlin);
 hljs.registerLanguage("bash", bash);
@@ -18,6 +19,9 @@ hljs.registerLanguage("powershell", powershell);
 const here = path.dirname(fileURLToPath(import.meta.url));
 const chaptersDir = path.resolve(here, "../../chapters");
 const outDir = path.resolve(here, "../public/content");
+const testsPath = path.resolve(here, "../problems/tests.json");
+// 채점 데이터 (npm run tests 로 만들어요). 없으면 채점 없이 보기만 해요.
+const judgeData = fs.existsSync(testsPath) ? JSON.parse(fs.readFileSync(testsPath, "utf8")) : {};
 
 const PARTS = [
   { id: 0, name: "0부. 준비", range: [0, 0], tool: "—" },
@@ -119,89 +123,6 @@ function renderMarkdown(src) {
   return { html, toc: env.toc || [] };
 }
 
-// ---------- 설명서 나누기 ----------
-function splitExplanation(src) {
-  const lines = src.replace(/\r\n/g, "\n").split("\n");
-  const titleLine = lines.find((l) => l.startsWith("# ")) || "";
-  const body = lines.filter((l) => l !== titleLine).join("\n");
-
-  const startMatch = body.match(/^## 연습 문제 정답\s*$/m);
-  if (!startMatch) return { titleLine, explanation: body, answers: new Map() };
-
-  const start = startMatch.index;
-  const afterStart = start + startMatch[0].length;
-  const rest = body.slice(afterStart);
-  const nextH2 = rest.search(/^(---\s*\n+)?## /m);
-  const answersSrc = nextH2 === -1 ? rest : rest.slice(0, nextH2);
-  const tail = nextH2 === -1 ? "" : rest.slice(nextH2).replace(/^---\s*\n+/, "");
-
-  const answers = new Map();
-  const parts = answersSrc.split(/^### (?=연습\s*\d)/m).slice(1);
-  for (const part of parts) {
-    const nl = part.indexOf("\n");
-    const heading = part.slice(0, nl).trim();
-    const m = heading.match(/^연습\s*(\d+)\.?\s*(.*)$/);
-    if (!m) continue;
-    answers.set(Number(m[1]), { heading: m[2], src: part.slice(nl + 1).trim() });
-  }
-
-  const explanation = body.slice(0, start).trimEnd() + (tail ? "\n\n" + tail : "");
-  return { titleLine, explanation, answers };
-}
-
-// ---------- 연습장 나누기 ----------
-const isComment = (l) => /^\s*\/\/( |$)/.test(l);
-const uncomment = (l) => l.replace(/^\s*\/\/ ?/, "");
-
-function parsePractice(src) {
-  const lines = src.replace(/\r\n/g, "\n").split("\n");
-  const follows = [];
-  const exercises = [];
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-
-    const f = line.match(/^\s*\/\/ -{3,} \[따라 쓰기 (\d+)\] (.*?) -{3,}\s*$/);
-    if (f) {
-      const body = [];
-      let j = i + 1;
-      while (j < lines.length && isComment(lines[j])) {
-        body.push(uncomment(lines[j]));
-        j++;
-      }
-      const notes = body.filter((l) => l.trim().startsWith("※")).map((l) => l.trim());
-      const code = body.filter((l) => !l.trim().startsWith("※")).join("\n").replace(/\s+$/, "");
-      const placeMatch = f[2].match(/\((main [^)]+)\)\s*$/);
-      follows.push({
-        n: Number(f[1]),
-        title: f[2].replace(/\s*\(main [^)]+\)\s*$/, ""),
-        place: placeMatch ? placeMatch[1] : null,
-        notes,
-        code,
-        codeHtml: highlight(code, "kotlin"),
-      });
-      i = j - 1;
-      continue;
-    }
-
-    const e = line.match(/^\s*\/\/ \[연습 (\d+)\] (.*)$/);
-    if (e) {
-      const text = [e[2].trim()];
-      let j = i + 1;
-      while (j < lines.length && /^\s*\/\/\s{2,}\S/.test(lines[j])) {
-        text.push(uncomment(lines[j]).trim());
-        j++;
-      }
-      exercises.push({ n: Number(e[1]), text: text.join("\n") });
-      i = j - 1;
-    }
-  }
-
-  follows.sort((a, b) => a.n - b.n);
-  exercises.sort((a, b) => a.n - b.n);
-  return { follows, exercises };
-}
-
 // ---------- 실행 ----------
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
@@ -222,7 +143,9 @@ for (const dir of dirs) {
   const fullTitle = titleLine.replace(/^#\s*/, "").trim();
   const title = fullTitle.replace(/^Chapter\s*\d+\.\s*/, "").replace(/`/g, "").trim();
   const { html, toc } = renderMarkdown(explanation);
-  const { follows, exercises } = parsePractice(practiceSrc);
+  const parsed = parsePractice(practiceSrc);
+  const follows = parsed.follows.map((f) => ({ ...f, codeHtml: highlight(f.code, "kotlin") }));
+  const exercises = parsed.exercises;
 
   const exerciseData = exercises.map((ex) => {
     const answer = answers.get(ex.n);
@@ -233,6 +156,7 @@ for (const dir of dirs) {
       experiment: ex.text.includes("(실험)"),
       answerTitle: answer ? answer.heading : null,
       answerHtml: answer ? renderMarkdown(answer.src).html : null,
+      judge: judgeData[`${n}-${ex.n}`] || null,
     };
   });
 
@@ -260,6 +184,7 @@ for (const dir of dirs) {
     part: part.id,
     follows: follows.map((f) => f.n),
     exercises: exerciseData.map((e) => e.n),
+    judged: exerciseData.filter((e) => e.judge).map((e) => e.n),
   });
 
   const missing = exerciseData.filter((e) => !e.answerHtml).map((e) => e.n);
