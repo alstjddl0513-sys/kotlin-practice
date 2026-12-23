@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { solveHref } from "../router.js";
+import { isAnswerLocked, LOCK_CONFIRM, useSettings } from "../settings.js";
 
 function Exercise({ chapterN, exercise, done, judged, onToggle }) {
   const [open, setOpen] = useState(false);
+  const settings = useSettings();
+  const locked = isAnswerLocked(settings, exercise, judged);
   return (
     <section className={`card exercise ${done ? "is-done" : ""}`}>
       <header className="card-head">
@@ -33,9 +36,12 @@ function Exercise({ chapterN, exercise, done, judged, onToggle }) {
             className="button small"
             aria-expanded={open}
             aria-controls={`answer-${chapterN}-${exercise.n}`}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => {
+              if (!open && locked && !window.confirm(LOCK_CONFIRM)) return;
+              setOpen((o) => !o);
+            }}
           >
-            {open ? "정답 숨기기" : "정답 보기"}
+            {open ? "정답 숨기기" : locked ? "🔒 정답 보기" : "정답 보기"}
           </button>
         ) : (
           <span className="muted">정답이 따로 없는 문제예요. 직접 실행해서 확인해 보세요.</span>

@@ -5,6 +5,7 @@ import { RunnerStatus, useRunner } from "./RunnerStatus.jsx";
 import { judgeCode, compileHint, runtimeHint, runtimeLine } from "../runner.js";
 import { compareOutput, extractPrompts, firstDiffLine, normalize } from "../judge.js";
 import { chapterHref, solveHref } from "../router.js";
+import { isAnswerLocked, LOCK_CONFIRM, useSettings } from "../settings.js";
 
 const TEMPLATE = "fun main() {\n    \n}\n";
 const codeKey = (id) => `kotlin-practice:solve:v1:${id}`;
@@ -48,6 +49,7 @@ export default function SolvePanel({ chapter, k, progress, mark }) {
   const [report, setReport] = useState(null);
   const [failure, setFailure] = useState(null);
   const [showAnswer, setShowAnswer] = useState(false);
+  const settings = useSettings();
   const saveTimer = useRef(null);
   const resultRef = useRef(null);
 
@@ -175,8 +177,17 @@ export default function SolvePanel({ chapter, k, progress, mark }) {
           )}
 
           {exercise.answerHtml && (
-            <details className="solve-answer" open={showAnswer} onToggle={(e) => setShowAnswer(e.currentTarget.open)}>
-              <summary>정답 보기 {state !== "ac" && <span className="muted">(먼저 스스로 풀어 보세요)</span>}</summary>
+            <details className="solve-answer" open={showAnswer}>
+              <summary
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (!showAnswer && isAnswerLocked(settings, exercise, state) && !window.confirm(LOCK_CONFIRM)) return;
+                  setShowAnswer((o) => !o);
+                }}
+              >
+                {isAnswerLocked(settings, exercise, state) ? "🔒 " : ""}정답 보기{" "}
+                {state !== "ac" && <span className="muted">(먼저 스스로 풀어 보세요)</span>}
+              </summary>
               <div className="prose" dangerouslySetInnerHTML={{ __html: exercise.answerHtml }} />
             </details>
           )}

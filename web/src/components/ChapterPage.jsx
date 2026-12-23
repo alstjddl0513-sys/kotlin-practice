@@ -90,7 +90,7 @@ export default function ChapterPage({ index, n, tab, k, progress, toggle, mark, 
 
       <div className="tab-panel" role="tabpanel">
         {tab === "explain" && <Explanation chapter={chapter} />}
-        {tab === "follow" && <FollowList chapter={chapter} progress={progress} toggle={toggle} />}
+        {tab === "follow" && <FollowList chapter={chapter} progress={progress} toggle={toggle} mark={mark} />}
         {tab === "exercise" && (
           <ExerciseList chapter={chapter} progress={progress} toggle={toggle} />
         )}

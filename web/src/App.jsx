@@ -6,10 +6,11 @@ import Sidebar from "./components/Sidebar.jsx";
 import Home from "./components/Home.jsx";
 import ChapterPage from "./components/ChapterPage.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
+import SettingsMenu from "./components/SettingsMenu.jsx";
 
 export default function App() {
   const route = useRoute();
-  const { progress, toggle, mark, visit, reset } = useProgress();
+  const { progress, toggle, mark, visit, reset, replace } = useProgress();
   const [index, setIndex] = useState(null);
   const [error, setError] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -46,6 +47,7 @@ export default function App() {
             <span className="bar-fill" style={{ width: `${percent}%` }} />
           </span>
         </div>
+        <SettingsMenu onImportProgress={replace} />
         <ThemeToggle />
       </header>
 

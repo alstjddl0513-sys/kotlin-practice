@@ -1,10 +1,10 @@
-import { chapterHref } from "../router.js";
+import { chapterHref, solveHref } from "../router.js";
 
 const STEPS = [
   { title: "설명 읽기", text: "설명 탭을 처음부터 끝까지 읽어요. 코드마다 한 줄씩 풀어 둔 표가 있어요." },
-  { title: "손으로 따라 쓰기", text: "따라 쓰기 예제를 복사하지 말고 연습장(practice.kt)에 직접 입력해요." },
+  { title: "손으로 따라 쓰기", text: "따라 쓰기 예제를 복사하지 말고 직접 입력해요. 타자 연습으로 손을 풀어도 좋아요." },
   { title: "실행해서 확인", text: "실행 결과가 설명과 같은지 확인해요. 다르면 오타를 찾아봐요." },
-  { title: "연습 문제 풀기", text: "스스로 풀어 본 뒤, 막히면 정답을 열어 봐요. 푼 문제는 체크해 두세요." },
+  { title: "연습 문제 풀기", text: "풀기 · 채점으로 코드를 제출해 채점받아요. 막히면 정답을 열어 봐요." },
 ];
 
 export default function Home({ index, progress, onReset }) {
@@ -14,6 +14,16 @@ export default function Home({ index, progress, onReset }) {
   const totalExercises = chapters.reduce((s, c) => s + c.exercises.length, 0);
   const last = progress.last != null ? chapters.find((c) => c.n === progress.last) : null;
   const firstUndone = chapters.find((c) => !progress.chapters[c.n]);
+  const judge = progress.judge || {};
+  const totalJudged = chapters.reduce((s, c) => s + (c.judged?.length || 0), 0);
+  const accepted = Object.values(judge).filter((v) => v === "ac").length;
+  // 제출했지만 아직 못 맞힌 문제 (다시 풀어 보기)
+  const retry = Object.entries(judge)
+    .filter(([, v]) => v === "tried")
+    .map(([key]) => key.split("-").map(Number))
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .map(([n, k]) => ({ n, k, chapter: chapters.find((c) => c.n === n) }))
+    .filter((r) => r.chapter);
 
   return (
     <div className="home">
@@ -55,8 +65,33 @@ export default function Home({ index, progress, onReset }) {
               <small> / {totalExercises}</small>
             </dd>
           </div>
+          <div>
+            <dt>채점 맞힌 문제</dt>
+            <dd>
+              {accepted}
+              <small> / {totalJudged}</small>
+            </dd>
+          </div>
         </dl>
       </section>
+
+      {retry.length > 0 && (
+        <section className="home-section">
+          <h2>다시 풀어 볼 문제</h2>
+          <p className="muted section-lead">제출했지만 아직 "맞았습니다"를 받지 못한 문제예요. 틀린 문제를 다시 풀 때 가장 많이 늘어요.</p>
+          <ul className="retry-list">
+            {retry.slice(0, 12).map(({ n, k, chapter }) => (
+              <li key={`${n}-${k}`}>
+                <a href={solveHref(n, k)}>
+                  <span className="chip-num">{n}</span>
+                  {chapter.title.split(" — ")[0]} · <b>연습 {k}</b>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {retry.length > 12 && <p className="muted">외 {retry.length - 12}문제</p>}
+        </section>
+      )}
 
       <section className="home-section">
         <h2>공부하는 방법</h2>
@@ -105,7 +140,7 @@ export default function Home({ index, progress, onReset }) {
       </section>
 
       <footer className="home-footer">
-        <p>진도는 이 브라우저에만 저장돼요. 다른 기기에서는 따로 기록돼요.</p>
+        <p>진도는 이 브라우저에만 저장돼요. 다른 기기로 옮기려면 위쪽 ⚙ 설정에서 내보내기·가져오기를 쓰세요.</p>
         {(doneCount > 0 || solved > 0) && (
           <button
             className="link-button"

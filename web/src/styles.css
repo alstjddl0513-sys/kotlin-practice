@@ -1685,6 +1685,218 @@ pre.code.lang-output {
   }
 }
 
+/* ================= 설정 (⚙) ================= */
+.settings {
+  position: relative;
+}
+
+.settings-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 40;
+  width: min(340px, calc(100vw - 24px));
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  display: grid;
+  gap: 10px;
+}
+
+.settings-panel h2 {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.setting-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.setting-row input {
+  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.setting-row span {
+  display: grid;
+  gap: 2px;
+}
+
+.setting-row small {
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-message {
+  margin: 0;
+  font-size: 13px;
+  color: var(--good);
+  font-weight: 600;
+}
+
+/* ================= 다시 풀어 볼 문제 ================= */
+.section-lead {
+  margin: -6px 0 12px;
+}
+
+.retry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.retry-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--warn);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.retry-list a:hover {
+  border-color: var(--warn);
+}
+
+/* ================= 타자 연습 ================= */
+.typing {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.typing-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.typing-progress {
+  width: 120px;
+}
+
+.typing-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.typing-area {
+  position: relative;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  border: 2px solid transparent;
+  cursor: text;
+}
+
+.typing-area:focus-within {
+  border-color: var(--accent);
+}
+
+.typing-ghost,
+.typing-input {
+  margin: 0;
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+  tab-size: 4;
+  font-variant-ligatures: none;
+}
+
+.typing-ghost {
+  color: #5b5f69;
+  min-height: 80px;
+}
+
+.typing-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  overflow: hidden;
+}
+
+.t-ok {
+  color: #e8e8ea;
+}
+
+.t-bad {
+  color: #fff;
+  background: #c9372c;
+  border-radius: 2px;
+}
+
+.t-composing {
+  color: #e8e8ea;
+  text-decoration: underline;
+}
+
+.t-caret {
+  box-shadow: inset 2px 0 0 #a58bff;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+.t-end {
+  display: inline-block;
+  width: 1px;
+}
+
+@keyframes caret-blink {
+  50% {
+    box-shadow: none;
+  }
+}
+
+.typing-done {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--good-soft);
+  color: var(--text);
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.typing-done b {
+  color: var(--good);
+}
+
+.card .card-actions {
+  margin-top: 4px;
+}
+
 /* ================= 화면 크기별 ================= */
 @media (max-width: 1280px) {
   .explain-layout {

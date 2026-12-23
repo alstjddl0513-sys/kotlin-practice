@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 
 const KEY = "kotlin-practice:progress:v1";
 // judge: 채점 결과 { "7-2": "ac" | "tried" }
-const empty = { chapters: {}, follows: {}, exercises: {}, judge: {}, last: null };
+// typing: 타자 연습 최고 기록 { "28-1": { ms, errors } }
+const empty = { chapters: {}, follows: {}, exercises: {}, judge: {}, typing: {}, last: null };
 
 function read() {
   try {
@@ -52,5 +53,8 @@ export function useProgress() {
 
   const reset = useCallback(() => setProgress(empty), []);
 
-  return { progress, toggle, mark, visit, reset };
+  // 백업 파일에서 가져오기
+  const replace = useCallback((data) => setProgress({ ...empty, ...data }), []);
+
+  return { progress, toggle, mark, visit, reset, replace };
 }
