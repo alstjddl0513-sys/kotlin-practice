@@ -100,6 +100,18 @@ export default function App() {
               visit={visit}
             />
           )}
+          <footer className="site-footer">
+            <p>
+              코틀린 왕초보 교재 ·{" "}
+              <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>
+              {" "}· 출처를 밝히면 자유롭게 공부·공유할 수 있어요. 상업적 이용은 안 돼요.
+            </p>
+            <p>
+              <a href="https://github.com/alstjddl0513-sys/kotlin-practice" target="_blank" rel="noreferrer">GitHub 저장소</a>
+              {" "}·{" "}
+              <a href="https://github.com/alstjddl0513-sys/kotlin-practice/blob/main/LICENSE" target="_blank" rel="noreferrer">라이선스 전문</a>
+            </p>
+          </footer>
         </main>
       </div>
     </div>

@@ -2025,3 +2025,28 @@ pre.code.lang-output {
 .site-guide-toc a { text-decoration: none; padding: 2px 0; }
 .site-guide [id] { scroll-margin-top: calc(var(--topbar-h) + 24px); }
 .site-guide-start { margin-top: 40px; }
+
+/* ================= 아래쪽 라이선스 표시 ================= */
+.site-footer {
+  max-width: 1120px;
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
