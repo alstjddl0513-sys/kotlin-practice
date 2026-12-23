@@ -53,7 +53,7 @@ fun part1Basics() {
 
     // 문자열 템플릿과 문자열 함수 → 6장
     val word = "Kotlin"
-    println("$word 의 길이: ${word.length}, 대문자: ${word.uppercase()}")
+    println("${word}의 길이: ${word.length}, 대문자: ${word.uppercase()}")
 
     // 형 변환 → 8장
     val number = "42".toInt()
@@ -228,7 +228,7 @@ fun part5Classes() {
 }
 
 
-// ==================== 6부. 코틀린 심화 (31~34장) ====================
+// ==================== 6부. 안드로이드를 위한 코틀린 심화 (31~34장) ====================
 
 // enum class → 32장
 enum class Direction { UP, DOWN, LEFT, RIGHT }
@@ -255,7 +255,7 @@ object AppConfig {
 }
 
 fun part6Advanced() {
-    println("\n===== 6부. 코틀린 심화 =====")
+    println("\n===== 6부. 안드로이드를 위한 코틀린 심화 =====")
 
     // 예외 처리 → 31장
     try {
