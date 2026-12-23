@@ -32,6 +32,24 @@ fun main() {
     // println(count)
 
 
+    // ----- [따라 쓰기 4] 변수 값 복사하기 -----
+    // val a = 10
+    // var b = a
+    // b = 20
+    // println(a)
+    // println(b)
+
+
+    // ----- [따라 쓰기 5] 임시 변수로 값 바꾸기 -----
+    // var cup1 = "콜라"
+    // var cup2 = "사이다"
+    // val temp = cup1
+    // cup1 = cup2
+    // cup2 = temp
+    // println(cup1)
+    // println(cup2)
+
+
     // ==================== 연습 문제 ====================
 
     // [연습 1] 좋아하는 색을 val 변수 favoriteColor 에 저장하고 출력해 보세요.
@@ -46,6 +64,24 @@ fun main() {
 
 
     // [연습 4] 내 이름은 val myName, 내 나이는 var myAge 로 만들어서 둘 다 출력해 보세요.
+
+
+    // [연습 5] var breakfast = "김밥", var lunch = "라면" 을 만들고,
+    //          임시 변수 temp 를 써서 두 값을 서로 바꾼 뒤 둘 다 출력해 보세요.
+    //          (정답: 라면, 김밥 순서로 출력)
+
+
+    // [연습 6] var steps = 0 으로 시작해서 1000, 2500, 1500 걸음을 차례로 더하고,
+    //          더할 때마다 steps 를 출력해 보세요. (steps = steps + 1000 처럼)
+
+
+    // [연습 7] 아래 코드에는 틀린 곳이 4군데 있어요. 주석을 풀고 컴파일해서
+    //          에러 메시지를 읽어 본 다음, 고쳐 보세요.
+    // val 2ndPlace = "민수"
+    // val my pet = "강아지"
+    // val color = "빨강"
+    // color = "파랑"
+    // println(colr)
 
 
 }

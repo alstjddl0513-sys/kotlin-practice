@@ -4,6 +4,8 @@
 
 - 값을 저장해 두는 **변수**
 - 바꿀 수 없는 변수 `val`, 바꿀 수 있는 변수 `var`
+- 변수 값을 다른 변수에 넣기, 두 변수의 값 바꾸기
+- 변수 관련 에러 메시지 읽는 법
 
 ## 변수란?
 
@@ -79,11 +81,92 @@ birthday = "2월 2일"   // ❌ error: 'val' cannot be reassigned.
 | 여러 단어는 두 번째 단어부터 대문자로 (카멜 표기법) | `favoriteFood` | `favoritefood` |
 | 뜻이 드러나게 지어요 | `age` | `a` |
 
+## 변수 값을 다른 변수에 넣으면?
+
+```kotlin
+val a = 10
+var b = a      // a 상자의 값(10)을 "복사"해서 b 상자에 넣어요.
+b = 20         // b 상자만 바뀌어요.
+println("$a $b")   // 10 20
+```
+
+해석: `var b = a`는 "b와 a를 묶어라"가 아니라 **"지금 a에 들어 있는 값을 b에 넣어라"**예요.
+그래서 나중에 `b`를 바꿔도 `a`는 그대로 10이에요.
+
+> `"$a $b"`는 문자열 안에 변수 값을 넣는 방법이에요. 06장에서 자세히 배우니, 지금은 "a와 b 값을 띄어서 출력한다" 정도로만 알아 두세요.
+
+## 두 변수의 값 바꾸기 (임시 상자)
+
+컵 두 개에 콜라와 사이다가 있어요. 내용물을 서로 바꾸려면 **빈 컵 하나**가 더 필요하죠?
+변수도 똑같아요.
+
+```kotlin
+var cup1 = "콜라"
+var cup2 = "사이다"
+
+val temp = cup1   // 1. 빈 컵(temp)에 콜라를 잠깐 옮겨요.
+cup1 = cup2       // 2. cup1 에 사이다를 넣어요.
+cup2 = temp       // 3. cup2 에 잠깐 옮겨 둔 콜라를 넣어요.
+
+println(cup1)     // 사이다
+println(cup2)     // 콜라
+```
+
+| 단계 | cup1 | cup2 | temp |
+| --- | --- | --- | --- |
+| 처음 | 콜라 | 사이다 | (없음) |
+| `val temp = cup1` | 콜라 | 사이다 | 콜라 |
+| `cup1 = cup2` | 사이다 | 사이다 | 콜라 |
+| `cup2 = temp` | 사이다 | 콜라 | 콜라 |
+
+`temp` 없이 `cup1 = cup2`부터 하면 콜라가 사라져 버려요. 두 컵 모두 사이다가 돼요.
+
+## 변수 에러 메시지 읽는 법
+
+01장에서 배운 대로 에러 메시지는 **`파일:줄:칸: error: 내용`** 순서예요. 변수에서 자주 만나는 에러 세 가지를 알아 두세요.
+
+### 1) 같은 이름으로 두 번 만들었을 때
+
+```kotlin
+var score = 70
+var score = 90
+```
+
+```
+practice.kt:3:9: error: conflicting declarations:
+local var score: Int
+local var score: Int
+```
+
+해석: "선언(declaration)이 충돌(conflicting)해요. `score`가 두 개예요." → 두 번째 줄의 `var`를 지우세요.
+
+### 2) 변수 이름에 오타가 났을 때
+
+```kotlin
+val score = 70
+println(scor)
+```
+
+```
+practice.kt:3:13: error: unresolved reference 'scor'.
+```
+
+해석: "`scor`가 뭔지 못 찾겠어요." → 01장에서 본 `Println` 에러와 같은 종류예요. 이름을 정확히 쓰세요.
+
+### 3) `val`에 다시 값을 넣었을 때
+
+```
+error: 'val' cannot be reassigned.
+```
+
+해석: "`val`은 다시 값을 넣을 수 없어요." → `var`로 바꾸거나, 값을 바꾸는 줄을 지우세요.
+
 ## 꼭 기억할 것
 
 1. `=`는 "같다"가 아니라 "넣어라"예요.
 2. `val`은 못 바꾸고, `var`는 바꿀 수 있어요.
 3. 변수를 출력할 때는 따옴표를 쓰지 않아요.
+4. 두 변수의 값을 바꿀 때는 임시 변수(`temp`)를 하나 더 써요.
 
 ## 자주 하는 실수
 
@@ -93,6 +176,8 @@ birthday = "2월 2일"   // ❌ error: 'val' cannot be reassigned.
 | `println("name")` | 따옴표 때문에 변수 값이 아니라 글자 "name"이 나와요. |
 | `println(Name)` | 대소문자가 달라요. `name`과 `Name`은 다른 변수예요. |
 | 변수를 만들기 전에 사용 | 코드는 위에서 아래로 실행돼요. 변수를 먼저 만들어야 해요. |
+| `val 1st = "a"` | 숫자로 시작하는 이름은 안 돼요. 문법 에러가 여러 줄 나와요. → `first` |
+| `cup1 = cup2` 다음 `cup2 = cup1` 로 값 바꾸기 | 첫 줄에서 cup1 의 원래 값이 사라져요. 임시 변수를 쓰세요. |
 
 ## 연습 문제 정답
 
@@ -137,3 +222,59 @@ var myAge = 20
 println(myName)
 println(myAge)
 ```
+
+### 연습 5. 아침 메뉴와 점심 메뉴 바꾸기
+
+```kotlin
+var breakfast = "김밥"
+var lunch = "라면"
+
+val temp = breakfast
+breakfast = lunch
+lunch = temp
+
+println(breakfast)   // 라면
+println(lunch)       // 김밥
+```
+
+### 연습 6. 걸음 수 누적하기
+
+```kotlin
+var steps = 0
+steps = steps + 1000
+println(steps)   // 1000
+steps = steps + 2500
+println(steps)   // 3500
+steps = steps + 1500
+println(steps)   // 5000
+```
+
+해석: `steps = steps + 1000`은 "지금 steps 값에 1000을 더해서 다시 steps에 넣어라"예요. 오른쪽을 먼저 계산해요.
+05장에서 이걸 `steps += 1000`으로 줄여 쓰는 법을 배워요.
+
+### 연습 7. 틀린 코드 고치기
+
+```kotlin
+// ❌ 틀린 코드
+val 2ndPlace = "민수"
+val my pet = "강아지"
+val color = "빨강"
+color = "파랑"
+println(colr)
+```
+
+```kotlin
+// ✅ 고친 코드
+val secondPlace = "민수"
+val myPet = "강아지"
+var color = "빨강"
+color = "파랑"
+println(color)
+```
+
+| 틀린 코드 | 이유 | 고친 방법 |
+| --- | --- | --- |
+| `val 2ndPlace` | 숫자로 시작하는 이름 | `secondPlace` |
+| `val my pet` | 이름에 띄어쓰기 | `myPet` (카멜 표기법) |
+| `val color` 다음 `color = "파랑"` | `'val' cannot be reassigned.` | `var color` |
+| `println(colr)` | `unresolved reference 'colr'.` | `println(color)` |

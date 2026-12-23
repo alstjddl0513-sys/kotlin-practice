@@ -6,6 +6,9 @@
 - 숫자를 문자열로 바꾸기 `toString()`
 - 정수 ↔ 실수 바꾸기
 - 입력받은 숫자로 계산하기
+- 소수점 버리기 vs 반올림 `roundToInt()`
+- 띄어쓰기가 섞인 입력을 숫자로 바꾸기 `trim().toInt()`
+- 큰 수를 바꾸는 `toLong()`
 
 ## 형 변환이란?
 
@@ -89,11 +92,80 @@ Exception in thread "main" java.lang.NumberFormatException: For input string: "a
 > 숫자를 입력해야 하는 곳에 글자를 입력하면 프로그램이 멈춰요.
 > 이걸 안전하게 처리하는 방법(`toIntOrNull()`)은 25장 null 안전성에서 배워요. 지금은 숫자를 잘 입력해 주세요!
 
+## 5. 띄어쓰기가 섞인 입력: `trim()` 먼저!
+
+07장에서 배운 `trim()`을 기억하나요? 사용자가 실수로 `  15 `처럼 앞뒤에 띄어쓰기를 넣으면 `toInt()`가 에러를 내요.
+**먼저 `trim()`으로 띄어쓰기를 지우고 나서** 숫자로 바꾸면 안전해요.
+
+```kotlin
+print("사과 몇 개 살래요? ")
+val apples = readln().trim().toInt()
+println("${apples * 1200}원이에요.")
+```
+
+`readln().trim().toInt()`도 왼쪽부터 차례대로예요.
+
+1. `readln()` → `"  15 "`
+2. `.trim()` → `"15"`
+3. `.toInt()` → `15`
+
+순서가 바뀌면 안 돼요. `readln().toInt().trim()`은 이미 `toInt()`에서 에러가 나고, 숫자에는 `trim()` 기능도 없어요.
+
+## 6. 소수점 버리기 vs 반올림
+
+`toInt()`는 소수점 아래를 **버려요**. 반올림을 하고 싶으면 `roundToInt()`를 써요.
+
+```kotlin
+import kotlin.math.roundToInt   // 파일 맨 위, fun main() 보다 위에 써요.
+
+fun main() {
+    println(3.7.toInt())        // 3   버리기
+    println(3.7.roundToInt())   // 4   반올림
+    println(3.5.roundToInt())   // 4
+    println(3.2.roundToInt())   // 3
+}
+```
+
+| 쓰는 법 | 3.7 | 3.2 | 하는 일 |
+| --- | --- | --- | --- |
+| `.toInt()` | 3 | 3 | 소수점 아래를 버려요. |
+| `.roundToInt()` | 4 | 3 | 반올림해요. |
+
+### `import`는 뭐예요?
+
+`roundToInt()`는 코틀린에 들어 있지만 **수학 도구 상자(`kotlin.math`)** 안에 있어서, 쓰기 전에 "이 도구를 꺼내 쓸게요"라고 알려 줘야 해요. 그게 `import`예요.
+`import`는 **파일 맨 위**에 써요. 빼먹으면 `unresolved reference 'roundToInt'.` 에러가 나요.
+
+## 7. 아주 큰 수는 `toLong()`
+
+04장에서 `Int`는 약 21억까지만 담을 수 있다고 했죠? 그보다 큰 수를 문자열에서 바꿀 때는 `toLong()`을 써요.
+
+```kotlin
+println("3000000000".toLong())   // 3000000000
+```
+
+`"3000000000".toInt()`는 `Int`에 다 안 들어가서 `NumberFormatException` 에러가 나요.
+
+## 8. 바꾸기 전과 후 비교 실험
+
+```kotlin
+println("20" + 1)           // 201   문자열 + 숫자 → 이어 붙임
+println("20".toInt() + 1)   // 21    숫자 + 숫자 → 더하기
+```
+
+반대로 `1 + "20"`처럼 **숫자를 앞에** 쓰면 컴파일 에러가 나요.
+
+```
+error: none of the following candidates is applicable:
+```
+
+해석: "숫자 `1`에 문자열을 더하는 방법은 없어요." → 계산하려면 `1 + "20".toInt()`, 이어 붙이려면 `1.toString() + "20"`처럼 써요.
+
 ## 꼭 기억할 것
 
 1. 문자열 → 정수 `toInt()`, 문자열 → 실수 `toDouble()`, 아무거나 → 문자열 `toString()`
-2. 숫자를 입력받을 때는 `readln().toInt()`
-3. `Double`을 `toInt()`하면 소수점 아래가 버려져요.
+2. 숫자를 입력받을 때는 `readln().toInt()`, 띄어쓰기가 걱정되면 `readln().trim().toInt()`
+3. `Double`을 `toInt()`하면 소수점 아래가 버려져요. 반올림은 `roundToInt()` (`import` 필요)
 
 ## 자주 하는 실수
 
@@ -103,6 +175,9 @@ Exception in thread "main" java.lang.NumberFormatException: For input string: "a
 | `readln().toint()` | 대소문자가 틀렸어요. → `toInt()` |
 | `readln().toInt` | 괄호를 빼먹었어요. → `toInt()` |
 | 실수를 입력받는데 `toInt()` | `3.5` 같은 입력은 에러가 나요. → `toDouble()` |
+| `readln().toInt().trim()` | 순서가 거꾸로예요. 띄어쓰기를 먼저 지워야 해요. → `readln().trim().toInt()` |
+| `import` 없이 `roundToInt()` | `unresolved reference 'roundToInt'.` → 파일 맨 위에 `import kotlin.math.roundToInt` |
+| `toInt()` 가 반올림해 줄 거라 생각 | `3.9.toInt()`는 `3`이에요. 반올림은 `roundToInt()` |
 
 ## 연습 문제 정답
 
@@ -143,3 +218,37 @@ val math = readln().toInt()
 val average = (korean + math).toDouble() / 2
 println("평균: $average")
 ```
+
+### 연습 6. 버리기와 반올림 비교하기
+
+```kotlin
+import kotlin.math.roundToInt
+
+fun main() {
+    val height = 172.6
+    println(height.toInt())        // 172
+    println(height.roundToInt())   // 173
+}
+```
+
+### 연습 7. 띄어쓰기가 섞여도 괜찮은 주문 프로그램
+
+```kotlin
+print("사과 몇 개 살래요? ")
+val apples = readln().trim().toInt()
+println("${apples * 1200}원이에요.")
+```
+
+`  15 `를 입력하면 `18000원이에요.`가 나와요. `trim()`을 빼고 같은 값을 넣으면 `NumberFormatException` 에러가 나요.
+
+### 연습 8. 섭씨를 화씨로 바꾸기
+
+```kotlin
+print("섭씨 온도: ")
+val celsius = readln().toDouble()
+val fahrenheit = celsius * 9 / 5 + 32
+println("화씨 ${fahrenheit}도예요.")
+```
+
+`36.5`를 입력하면 `화씨 97.7도예요.`가 나와요.
+`celsius`가 `Double`이라서 `* 9 / 5`도 소수점까지 계산돼요. (05장에서 본 정수 나누기 문제가 생기지 않아요.)
