@@ -241,6 +241,8 @@ npm run dev        # 화면에 나오는 주소(http://localhost:5173/kotlin-pra
 | ☝️ 꼭 지켜 주세요 | 쓸 때 **출처를 표시**해 주세요. 예: `원본: 코틀린 왕초보 교재 (https://github.com/alstjddl0513-sys/kotlin-practice), CC BY-NC 4.0` |
 | 🚫 안 돼요 | 돈을 받고 팔기, 유료 강의 자료로 쓰기 같은 **상업적 이용** |
 
+[웹사이트](https://alstjddl0513-sys.github.io/kotlin-practice/)의 모든 페이지 맨 아래에도 같은 라이선스가 표시돼요. 라이선스 요약과 함께 GitHub 저장소, 라이선스 전문으로 가는 링크가 있어요. 이 표시는 [web/src/App.jsx](web/src/App.jsx)의 `site-footer` 부분에 있어요.
+
 `libs/` 폴더의 코루틴 라이브러리는 이 교재의 일부가 아니라 JetBrains가 만든 것이고, [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)을 따라요.
 
 ## 📁 폴더 구성
