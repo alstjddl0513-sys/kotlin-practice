@@ -64,6 +64,13 @@ class MainActivity : ComponentActivity() {
                         // GreetingForm()
 
 
+                        // ----- [따라 쓰기 8] 걸러 내기와 안내 문구 화면에 놓기 -----
+                        // ※ verticalScroll 은 이 바로 바깥 Column 에 이미 들어 있어요. (본문 8번)
+                        // NicknameField()
+                        // PhoneField()
+                        // EmailField()
+
+
                         // ===== 연습 문제: 만든 Composable 을 여기서 호출해 보세요 =====
 
 
@@ -151,6 +158,56 @@ class MainActivity : ComponentActivity() {
 // }
 
 
+// ----- [따라 쓰기 6] 입력 걸러 내기 -----
+// @Composable
+// fun NicknameField() {
+//     var nickname by remember { mutableStateOf("") }
+//
+//     OutlinedTextField(
+//         value = nickname,
+//         onValueChange = { if (it.length <= 10) nickname = it },
+//         label = { Text("닉네임 (10자까지)") },
+//         singleLine = true
+//     )
+// }
+//
+// @Composable
+// fun PhoneField() {
+//     var phone by remember { mutableStateOf("") }
+//
+//     OutlinedTextField(
+//         value = phone,
+//         onValueChange = { new -> if (new.all { it.isDigit() } && new.length <= 11) phone = new },
+//         label = { Text("전화번호 (숫자만)") },
+//         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+//         singleLine = true
+//     )
+// }
+
+
+// ----- [따라 쓰기 7] supportingText 와 isError -----
+// @Composable
+// fun EmailField() {
+//     var email by remember { mutableStateOf("") }
+//     val invalid = email.isNotEmpty() && "@" !in email
+//
+//     OutlinedTextField(
+//         value = email,
+//         onValueChange = { email = it },
+//         label = { Text("이메일") },
+//         singleLine = true,
+//         isError = invalid,
+//         supportingText = {
+//             if (invalid) {
+//                 Text("@가 들어가야 해요")
+//             } else {
+//                 Text("예: minsu@kotlin.com")
+//             }
+//         }
+//     )
+// }
+
+
 // ==================== 연습 문제: Composable 만드는 곳 ====================
 
 // [연습 1] 자기소개 입력 칸 아래에 "12 / 50자" 처럼 글자 수를 보여 주는 CharCounter() 를 만드세요.
@@ -168,3 +225,16 @@ class MainActivity : ComponentActivity() {
 // [연습 4] (도전) 비밀번호와 비밀번호 확인 칸을 만들고, 8자 이상이면서 두 값이 같을 때만
 //          "가입하기" 버튼이 켜지는 PasswordCheck() 를 만들어 보세요.
 //          힌트: visualTransformation = PasswordVisualTransformation() 으로 글자 가리기
+
+
+// [연습 5] 30자까지만 써지는 "한 줄 소개" 칸 ShortBio() 를 만들고,
+//          supportingText 로 "12자 남았어요" 처럼 남은 글자 수를 보여 주세요.
+
+
+// [연습 6] 숫자만 써지는 금액 칸 MoneyField() 를 만들고, 금액이 있으면 아래에 "10% 할인하면 ○○원" 을 보여 주세요.
+//          힌트: onValueChange = { new -> if (new.all { it.isDigit() }) amount = new }
+
+
+// [연습 7] (도전) 아이디 칸 UserIdField() 를 만들고 when 으로 안내 문구를 골라 supportingText 에 보여 주세요.
+//          비었으면 "영어와 숫자로 4~12자", 4자 미만·12자 초과·띄어쓰기가 있으면 각각 안내 + 빨간 칸(isError),
+//          통과하면 "사용할 수 있는 아이디예요"

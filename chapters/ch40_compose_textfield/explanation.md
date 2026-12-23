@@ -5,6 +5,9 @@
 - 사용자가 글자를 입력하는 **`TextField`**
 - 입력값을 상태로 다루는 방법
 - 숫자 입력 키보드, 입력 검사 (25장 `toIntOrNull` 활용)
+- 글자 수 제한, 숫자만 받기처럼 **입력을 걸러 내는** 방법
+- 입력 칸 아래에 안내를 보여 주는 `supportingText`
+- 내용이 길어지면 스크롤되게 하는 `verticalScroll`
 
 ## 1. `OutlinedTextField` 기본
 
@@ -144,6 +147,114 @@ fun GreetingForm() {
 - `enabled = input.isNotBlank()` → 아무것도 안 썼거나 띄어쓰기만 있으면 버튼이 비활성화돼요.
 - 버튼을 누르면 이름을 `savedName`에 옮기고, 입력 칸은 비워요.
 
+## 6. 입력을 걸러 내기: `onValueChange`에서 고르기
+
+`onValueChange`는 "사용자가 이렇게 바꾸려고 해요"라고 **새 글자를 알려 주는** 곳이에요. 상태에 저장할지 말지는 **내가 정할 수 있어요.**
+
+```kotlin
+@Composable
+fun NicknameField() {
+    var nickname by remember { mutableStateOf("") }
+
+    OutlinedTextField(
+        value = nickname,
+        onValueChange = { if (it.length <= 10) nickname = it },
+        label = { Text("닉네임 (10자까지)") },
+        singleLine = true
+    )
+}
+```
+
+- 새 글자가 10자 이하일 때만 저장해요. 11번째 글자를 치면 저장하지 않으니 **칸에 써지지 않아요.**
+
+숫자만 받고 싶을 때도 같은 방법이에요.
+
+```kotlin
+@Composable
+fun PhoneField() {
+    var phone by remember { mutableStateOf("") }
+
+    OutlinedTextField(
+        value = phone,
+        onValueChange = { new -> if (new.all { it.isDigit() } && new.length <= 11) phone = new },
+        label = { Text("전화번호 (숫자만)") },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+        singleLine = true
+    )
+}
+```
+
+### 해석
+
+- `{ new -> ... }` → 새 글자에 `new`라는 이름을 붙였어요. 안에서 `all { it ... }`의 `it`과 헷갈리지 않게요. (26장)
+- `it.isDigit()` → 글자(`Char`) 하나가 숫자(0~9)면 `true`
+- `new.all { it.isDigit() }` → 모든 글자가 숫자일 때만 `true` (27장 `all`). `-`나 띄어쓰기가 섞이면 저장하지 않아요.
+- `KeyboardType.Phone` → 전화번호 키보드가 올라와요.
+
+## 7. `supportingText`: 입력 칸 아래 안내 문구
+
+입력 칸 **바로 아래**에 작은 안내를 붙일 수 있어요. `isError`와 함께 쓰면 잘못됐을 때 이유를 보여 줄 수 있어요.
+
+```kotlin
+@Composable
+fun EmailField() {
+    var email by remember { mutableStateOf("") }
+    val invalid = email.isNotEmpty() && "@" !in email
+
+    OutlinedTextField(
+        value = email,
+        onValueChange = { email = it },
+        label = { Text("이메일") },
+        singleLine = true,
+        isError = invalid,
+        supportingText = {
+            if (invalid) {
+                Text("@가 들어가야 해요")
+            } else {
+                Text("예: minsu@kotlin.com")
+            }
+        }
+    )
+}
+```
+
+화면 모습:
+
+```
+┌ 이메일 ─────────────┐   ← @가 없으면 빨간 테두리
+│ minsu.kotlin.com    │
+└─────────────────────┘
+  @가 들어가야 해요         ← 빨간 작은 글씨
+```
+
+- `supportingText`도 `label`처럼 **중괄호 안에 `Text`**를 넣어요.
+- `isError = true`이면 안내 문구도 자동으로 빨간색이 돼요.
+- `invalid`는 `email`로 계산할 수 있으니까 상태가 아니라 `val`이에요. (39장)
+
+## 8. `verticalScroll`: 길어지면 스크롤하기
+
+입력 칸이 많아지면 화면 아래가 잘려요. 특히 **키보드가 올라오면** 화면이 반으로 줄어들죠.
+`Column`에 `verticalScroll`을 붙이면 손가락으로 위아래로 밀 수 있어요.
+
+```kotlin
+Column(
+    modifier = Modifier
+        .padding(innerPadding)
+        .verticalScroll(rememberScrollState())
+) {
+    // 내용이 아무리 길어도 스크롤돼요
+}
+```
+
+| 조각 | 뜻 |
+| --- | --- |
+| `.verticalScroll(...)` | 세로로 스크롤할 수 있게 해요. 가로는 `horizontalScroll` |
+| `rememberScrollState()` | 지금 **얼마나 내렸는지** 기억해 두는 상태예요. 다시 그려도 스크롤 위치가 유지돼요. (39장 `remember`와 같은 생각) |
+
+이번 장 연습장의 `setContent` 맨 바깥 `Column`에 이미 들어 있어요. 따라 쓰기를 여러 개 놓아도 아래로 밀어서 볼 수 있는 이유예요.
+
+> ⚠️ 스크롤되는 `Column` 안에 또 `verticalScroll`을 넣으면 **앱이 꺼져요.** 같은 방향 스크롤은 겹쳐 쓰지 마세요. (41장 `LazyColumn`도 마찬가지예요)
+
 ## 실행해 보면
 
 입력 칸을 누르면 아래에서 **키보드**가 올라와요.
@@ -177,6 +288,9 @@ fun GreetingForm() {
 2. `onValueChange`에서 상태에 저장해야 글자가 써져요.
 3. 입력값은 항상 문자열 → 숫자는 `toIntOrNull()` / `toDoubleOrNull()`
 4. 숫자 키보드: `keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)`
+5. `onValueChange = { if (조건) 상태 = it }` → 조건에 맞는 입력만 받아요.
+6. 입력 칸 아래 안내: `supportingText = { Text("...") }`, `isError`와 함께 쓰면 빨간색
+7. 길어지는 화면은 `Modifier.verticalScroll(rememberScrollState())`
 
 ## 자주 하는 실수
 
@@ -186,6 +300,9 @@ fun GreetingForm() {
 | `value = 0` (숫자 상태) | `value`는 문자열이어야 해요. 문자열 상태로 받고 계산할 때 바꾸세요. |
 | `ageText.toInt()` 사용 | 비어 있거나 글자면 **앱이 꺼져요.** `toIntOrNull()`을 쓰세요. |
 | `KeyboardOptions` 빨간 줄 | `Alt + Enter`로 import (`androidx.compose.foundation.text.KeyboardOptions`) |
+| `KeyboardType.Number`만 믿고 `toInt()` | 키보드로는 못 막아요. `onValueChange`에서 걸러 내거나 `toIntOrNull()`을 쓰세요. |
+| `supportingText = Text("...")` | 중괄호가 필요해요. → `supportingText = { Text("...") }` |
+| 스크롤되는 `Column` 안에 또 `verticalScroll` | 같은 방향 스크롤이 겹치면 앱이 꺼져요. 바깥 하나만 두세요. |
 
 ## 연습 문제 정답
 
@@ -320,3 +437,76 @@ fun PasswordCheck() {
 ```
 
 `visualTransformation = PasswordVisualTransformation()` → 입력한 글자를 `•••`로 가려요.
+
+### 연습 5. 글자 수 제한과 남은 글자
+
+```kotlin
+@Composable
+fun ShortBio() {
+    var bio by remember { mutableStateOf("") }
+    val maxLength = 30
+
+    OutlinedTextField(
+        value = bio,
+        onValueChange = { if (it.length <= maxLength) bio = it },
+        label = { Text("한 줄 소개") },
+        supportingText = { Text("${maxLength - bio.length}자 남았어요") },
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+```
+
+30자가 되면 더 써지지 않고, 안내 문구가 `0자 남았어요`가 돼요.
+
+### 연습 6. 숫자만 받는 금액 칸
+
+```kotlin
+@Composable
+fun MoneyField() {
+    var amount by remember { mutableStateOf("") }
+    val money = amount.toIntOrNull()
+
+    Column {
+        OutlinedTextField(
+            value = amount,
+            onValueChange = { new -> if (new.all { it.isDigit() }) amount = new },
+            label = { Text("금액") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true
+        )
+        if (money != null) {
+            Text("10% 할인하면 ${money * 9 / 10}원")
+        }
+    }
+}
+```
+
+숫자가 아닌 글자는 아예 칸에 써지지 않아요. 그래도 칸을 비우면 `""`가 되니까 `toIntOrNull()`로 확인한 뒤 계산해요.
+
+### 연습 7. (도전) 아이디 검사 안내
+
+```kotlin
+@Composable
+fun UserIdField() {
+    var userId by remember { mutableStateOf("") }
+    val message = when {
+        userId.isEmpty() -> "영어와 숫자로 4~12자"
+        userId.length < 4 -> "4자 이상 입력해 주세요"
+        userId.length > 12 -> "12자 이하로 입력해 주세요"
+        userId.contains(" ") -> "띄어쓰기는 쓸 수 없어요"
+        else -> "사용할 수 있는 아이디예요"
+    }
+    val invalid = userId.isNotEmpty() && message != "사용할 수 있는 아이디예요"
+
+    OutlinedTextField(
+        value = userId,
+        onValueChange = { userId = it },
+        label = { Text("아이디") },
+        singleLine = true,
+        isError = invalid,
+        supportingText = { Text(message) }
+    )
+}
+```
+
+`when`(12장)으로 상황마다 다른 안내를 골랐어요. 안내 문구와 `invalid` 모두 `userId`로 계산할 수 있어서 상태가 아니에요.

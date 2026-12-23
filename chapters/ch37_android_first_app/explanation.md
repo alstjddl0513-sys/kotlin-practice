@@ -7,6 +7,9 @@
 - Android Studio로 프로젝트 만들고 실행하기
 - 안드로이드 프로젝트의 구조
 - 화면을 코드로 그리는 **Jetpack Compose**의 기본: `@Composable`, `Text`, `@Preview`
+- 테마에 정해진 글자 스타일 `MaterialTheme.typography`
+- Composable 안에서 `if`, `for` 쓰기
+- 미리보기 여러 개로 경우별 모습 비교하기
 
 ## 1. 준비물: Android Studio
 
@@ -181,6 +184,93 @@ fun GreetingPreview() {
 `@Preview`를 붙인 함수는 앱을 실행하지 않아도 **오른쪽 Design 창**(또는 Split 창)에서 바로 모습을 볼 수 있어요.
 코드를 고치면 미리보기도 바로 바뀌어요. (가끔 위쪽의 **Build & Refresh**를 눌러야 해요)
 
+## 9. 테마에 들어 있는 글자 스타일
+
+크기와 굵기를 매번 `fontSize`, `fontWeight`로 정하는 대신, 앱 테마(`MaterialTheme`)에 **미리 정해 둔 스타일**을 쓸 수 있어요.
+
+```kotlin
+@Composable
+fun ArticleHeader() {
+    Column {
+        Text(text = "오늘의 코틀린", style = MaterialTheme.typography.headlineMedium)
+        Text(text = "Compose 첫걸음", style = MaterialTheme.typography.titleMedium)
+        Text(text = "화면을 함수로 그려 봐요.", style = MaterialTheme.typography.bodyLarge)
+        Text(text = "2분 읽기", style = MaterialTheme.typography.labelSmall)
+    }
+}
+```
+
+| 스타일 | 언제 쓰나 |
+| --- | --- |
+| `headlineLarge` / `headlineMedium` / `headlineSmall` | 화면의 큰 제목 |
+| `titleLarge` / `titleMedium` / `titleSmall` | 카드나 항목의 제목 |
+| `bodyLarge` / `bodyMedium` / `bodySmall` | 본문 글자 |
+| `labelLarge` / `labelMedium` / `labelSmall` | 버튼 글자, 작은 안내 |
+
+- 앱 전체가 **같은 규칙**으로 글자 크기를 쓰게 돼서 깔끔해 보여요.
+- `style`과 `fontSize`를 함께 쓰면 직접 적은 `fontSize`가 이겨요. 스타일을 쓰면서 색만 바꾸고 싶으면 `color`만 더 적으면 돼요.
+- `Column { }`은 글자를 위에서 아래로 쌓아 주는 상자예요. (38장에서 자세히 배워요)
+
+## 10. Composable 안에서 `if`와 `for` 쓰기
+
+Composable도 **코틀린 함수**라서 지금까지 배운 `if`, `for`를 그대로 쓸 수 있어요.
+
+```kotlin
+@Composable
+fun NameList(names: List<String>) {
+    Column {
+        for (name in names) {
+            Text(text = "• $name")
+        }
+    }
+}
+
+@Composable
+fun WelcomeMessage(hour: Int) {
+    if (hour < 12) {
+        Text(text = "좋은 아침이에요!", color = Color.Red)
+    } else {
+        Text(text = "좋은 오후예요!", color = Color.Blue)
+    }
+}
+```
+
+`NameList(listOf("민수", "영희", "철수"))`를 부르면:
+
+```
+• 민수
+• 영희
+• 철수
+```
+
+### 해석
+
+- `for`가 돌 때마다 `Text`를 **하나씩 그려요.** 리스트가 5개면 글자도 5줄이에요.
+- `if`는 조건에 맞는 쪽의 `Text`**만** 그려요. `hour`가 9면 빨간 "좋은 아침이에요!"만 나와요.
+- 화면이 데이터에 따라 달라지는 것, 이게 Compose의 핵심이에요. 39장에서 버튼을 누를 때마다 화면이 바뀌게 만들어요.
+
+## 11. 미리보기 여러 개 만들기
+
+`@Preview`는 여러 개 만들 수 있어요. `name`을 붙이면 Design 창에서 구별하기 쉬워요.
+
+```kotlin
+@Preview(name = "아침", showBackground = true)
+@Composable
+fun MorningPreview() {
+    WelcomeMessage(hour = 9)
+}
+
+@Preview(name = "오후", showBackground = true)
+@Composable
+fun AfternoonPreview() {
+    WelcomeMessage(hour = 15)
+}
+```
+
+Design 창에 "아침", "오후" 두 미리보기가 **나란히** 보여요. 앱을 실행하지 않고도 경우별 모습을 한 번에 비교할 수 있어요.
+
+> 💡 미리보기 함수에는 매개변수를 두지 마세요. 미리보기는 값을 넣어 줄 수 없어서 보이지 않아요. 보고 싶은 값은 위처럼 **미리보기 함수 안에서** 넣어 주세요.
+
 ## 연습장 사용법 (37~44장 공통)
 
 1. 이 챕터의 `practice.kt` 내용을 **전부 복사**해요.
@@ -215,6 +305,9 @@ fun GreetingPreview() {
 2. 화면 조각 함수에는 `@Composable`, 이름은 대문자로 시작
 3. 글자는 `Text(text = "...")`, 크기 `fontSize = 20.sp`, 색 `color = Color.Red`
 4. `@Preview`로 실행하지 않고 미리 볼 수 있어요.
+5. 글자 크기는 테마 스타일로도: `style = MaterialTheme.typography.bodyLarge`
+6. Composable 안에서도 `if`, `for`를 그대로 써요. 조건과 데이터에 따라 그려지는 화면이 달라져요.
+7. `@Preview(name = "...")`로 미리보기를 여러 개 만들어 경우별 모습을 비교할 수 있어요.
 
 ## 자주 하는 실수
 
@@ -225,6 +318,9 @@ fun GreetingPreview() {
 | 빨간 글씨로 `Unresolved reference: sp` | import가 빠졌어요. 빨간 글자에 커서를 두고 `Alt + Enter` → Import를 누르면 자동으로 추가돼요. |
 | 프로젝트를 만들자마자 빨간 줄이 가득 | 아직 Gradle이 준비 중이에요. 아래 진행 막대가 끝날 때까지 기다리세요. |
 | 미리보기가 안 보임 | 오른쪽 위 **Split** 또는 **Design** 버튼을 누르고, **Build & Refresh** |
+| `for`로 `Text`를 여러 개 그렸더니 글자가 겹침 | 겹치지 않게 `Column { }`으로 감싸세요. |
+| `style`을 줬는데 `fontSize`도 줘서 크기가 안 바뀜 | 직접 적은 `fontSize`가 스타일보다 우선이에요. 하나만 쓰세요. |
+| `fun MyPreview(name: String)`에 `@Preview` | 미리보기 함수는 매개변수 없이 만들고, 값은 안에서 넣어 주세요. |
 
 > 💡 **`Alt + Enter`는 안드로이드 스튜디오의 만능 키**예요. 빨간 줄이 생기면 일단 눌러 보세요. 대부분 해결 방법을 알려 줘요.
 
@@ -284,3 +380,59 @@ fun TeamPreview() {
 ```
 
 > 미리보기에서 글자가 겹쳐 보이면 정상이에요. `Column`으로 감싸지 않으면 같은 자리에 겹쳐 그려지거든요. 다음 장에서 해결해요!
+
+### 연습 5. 테마 스타일로 제목과 본문
+
+```kotlin
+@Composable
+fun TitleAndBody() {
+    Column {
+        Text(text = "코틀린 연습장", style = MaterialTheme.typography.headlineLarge)
+        Text(text = "37장: 첫 안드로이드 앱", style = MaterialTheme.typography.titleMedium)
+        Text(text = "오늘은 화면에 글자를 그려 봤어요.", style = MaterialTheme.typography.bodyMedium)
+    }
+}
+```
+
+### 연습 6. `for`로 구구단 그리기
+
+```kotlin
+@Composable
+fun TimesTable(dan: Int) {
+    Column {
+        Text(text = "${dan}단", fontWeight = FontWeight.Bold)
+        for (i in 1..9) {
+            Text(text = "$dan x $i = ${dan * i}")
+        }
+    }
+}
+```
+
+`setContent`에서 `TimesTable(dan = 7)`을 부르면 7단 9줄이 그려져요. 숫자만 바꾸면 다른 단이 나와요.
+
+### 연습 7. `if`로 점수 결과 보여 주기
+
+```kotlin
+@Composable
+fun ScoreResult(score: Int) {
+    if (score >= 60) {
+        Text(text = "${score}점: 합격!", color = Color.Blue, fontSize = 24.sp)
+    } else {
+        Text(text = "${score}점: 불합격", color = Color.Red, fontSize = 24.sp)
+    }
+}
+
+@Preview(name = "합격", showBackground = true)
+@Composable
+fun PassPreview() {
+    ScoreResult(score = 85)
+}
+
+@Preview(name = "불합격", showBackground = true)
+@Composable
+fun FailPreview() {
+    ScoreResult(score = 40)
+}
+```
+
+미리보기 두 개로 합격일 때와 불합격일 때 모습을 한 번에 확인할 수 있어요.

@@ -13,6 +13,8 @@
 | `LazyColumn` | 41장 |
 | `Row`, `Column`, `Modifier.weight` | 38장 |
 | `count`, `filter` 같은 컬렉션 함수 | 27장 |
+| 확장 함수 (더 다듬기에서 사용) | 33장 |
+| `supportingText`, `isError` (더 다듬기에서 사용) | 40장 |
 
 ## 0. 준비
 
@@ -200,6 +202,125 @@ fun TodoScreen(viewModel: TodoViewModel = viewModel()) {
 **이벤트는 위로(화면 → ViewModel), 데이터는 아래로(ViewModel → 화면)** 흘러요.
 안드로이드 앱은 대부분 이 모양으로 만들어져요. 이 흐름을 이해했다면 기본기는 끝났어요! 🎉
 
+## 7. 더 다듬기 1: 키보드의 완료 버튼으로 추가하기
+
+지금은 글을 쓴 뒤 손을 뻗어 **추가** 버튼을 눌러야 해요. 키보드 오른쪽 아래 버튼을 **완료(✓)**로 바꾸고, 그걸 누르면 바로 추가되게 해 볼게요.
+
+```kotlin
+OutlinedTextField(
+    value = input,
+    onValueChange = { input = it },
+    singleLine = true,
+    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+    keyboardActions = KeyboardActions(onDone = { submit() })
+)
+```
+
+| 조각 | 뜻 |
+| --- | --- |
+| `KeyboardOptions(imeAction = ImeAction.Done)` | 키보드의 Enter 자리 버튼을 **완료** 버튼으로 바꿔요. (40장에서는 `keyboardType`으로 숫자 키보드를 골랐죠) |
+| `KeyboardActions(onDone = { ... })` | 그 완료 버튼을 눌렀을 때 할 일이에요. |
+
+import: `androidx.compose.foundation.text.KeyboardActions`, `androidx.compose.ui.text.input.ImeAction`
+
+## 8. 더 다듬기 2: 같은 할 일은 두 번 넣지 않기
+
+"우유 사기"를 실수로 두 번 넣지 않게 막아 볼게요. `TodoViewModel`을 고치지 않고 **확장 함수**(33장)로 기능을 붙일 수 있어요.
+
+```kotlin
+fun TodoViewModel.addIfNew(title: String): Boolean {
+    val trimmed = title.trim()
+    if (todos.any { it.title == trimmed }) {
+        return false
+    }
+    add(trimmed)
+    return true
+}
+```
+
+- `todos.any { 조건 }` → 하나라도 조건에 맞으면 `true`예요. (27장)
+- 이미 있으면 `false`, 새로 넣었으면 `true`를 돌려줘서 **결과를 화면에 알려 줘요.**
+- 확장 함수 안에서는 `todos`, `add()`처럼 `TodoViewModel`의 **바깥에 열린 것**만 쓸 수 있어요. `private var nextId`는 못 써요.
+
+이제 입력 칸을 따로 떼어 내서, 위의 두 가지를 모두 담아요.
+
+```kotlin
+@Composable
+fun TodoInput(onAdd: (String) -> Boolean) {
+    var input by remember { mutableStateOf("") }
+    var error by remember { mutableStateOf("") }
+
+    val submit = {
+        if (input.isNotBlank()) {
+            if (onAdd(input)) {
+                input = ""
+                error = ""
+            } else {
+                error = "이미 있는 할 일이에요"
+            }
+        }
+    }
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        OutlinedTextField(
+            value = input,
+            onValueChange = {
+                input = it
+                error = ""
+            },
+            label = { Text("할 일을 입력하세요") },
+            singleLine = true,
+            isError = error.isNotEmpty(),
+            supportingText = { if (error.isNotEmpty()) Text(error) },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { submit() }),
+            modifier = Modifier.weight(1f)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Button(onClick = submit, enabled = input.isNotBlank()) {
+            Text("추가")
+        }
+    }
+}
+```
+
+### 해석
+
+- `onAdd: (String) -> Boolean` → 글자를 받아서 "넣었는지"를 돌려주는 함수를 받아요. `TodoInput`은 ViewModel을 몰라요. (39장 상태 끌어올리기)
+- `val submit = { ... }` → 람다(26장)를 변수에 담아서, 완료 버튼과 추가 버튼이 **같은 동작**을 쓰게 했어요.
+- `Button(onClick = submit)` → 담아 둔 람다를 그대로 넘겨요. 괄호를 붙이지 않아요.
+- 넣지 못했으면 입력 칸을 비우지 않고 빨간 안내만 보여 줘요. 다시 타자를 치면 안내가 사라져요.
+
+## 9. 더 다듬기 3: 진행 중인 할 일을 먼저 보여 주기
+
+할 일이 많아지면 끝낸 것과 남은 것이 섞여서 보기 불편해요. **보여 줄 때만** 정렬해요.
+
+```kotlin
+@Composable
+fun SortedTodoScreen(viewModel: TodoViewModel = viewModel()) {
+    val sorted = viewModel.todos.sortedBy { it.done }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        Text("할 일 목록 (진행 중 먼저)", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        TodoInput(onAdd = { viewModel.addIfNew(it) })
+        LazyColumn {
+            items(sorted, key = { it.id }) { todo ->
+                TodoItem(
+                    todo = todo,
+                    onToggle = { viewModel.toggle(todo) },
+                    onDelete = { viewModel.delete(todo) }
+                )
+            }
+        }
+    }
+}
+```
+
+- `sortedBy { it.done }` → `false`(진행 중)가 `true`(완료)보다 **앞**에 와요. (27장 `sortedBy`)
+- `sortedBy`는 원래 리스트를 바꾸지 않고 **정렬된 새 리스트**를 돌려줘요. 그래서 ViewModel의 `todos` 순서는 그대로예요.
+- 체크박스를 누르면 그 할 일이 **아래로 내려가요.** `todos`가 바뀌면 화면이 다시 그려지면서 `sorted`도 새로 계산되기 때문이에요.
+- `key = { it.id }` 덕분에 순서가 바뀌어도 Compose가 어느 줄이 어느 할 일인지 헷갈리지 않아요.
+
 ## 실행해 보면
 
 할 일 세 개를 추가하고, 첫 번째를 체크하고, 세 번째를 삭제해 봤어요.
@@ -224,6 +345,9 @@ fun TodoScreen(viewModel: TodoViewModel = viewModel()) {
 2. 목록과 규칙은 `ViewModel`에, 그리는 건 Composable에.
 3. 한 줄짜리 Composable(`TodoItem`)은 함수(`onToggle`, `onDelete`)로 이벤트를 알려요.
 4. `LazyColumn`의 `items`에는 `key = { it.id }`를 붙여 주세요.
+5. 키보드 완료 버튼: `keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done)` + `keyboardActions = KeyboardActions(onDone = { })`
+6. 클래스를 고치지 않고 기능을 붙일 땐 확장 함수 `fun TodoViewModel.이름() { }`
+7. 정렬은 보여 줄 때만: `todos.sortedBy { it.done }` (원래 리스트는 그대로)
 
 ## 자주 하는 실수
 
@@ -234,6 +358,10 @@ fun TodoScreen(viewModel: TodoViewModel = viewModel()) {
 | 체크박스를 눌러도 체크가 안 됨 | `onCheckedChange`에서 ViewModel 함수를 부르는지 확인하세요. |
 | 삭제 버튼이 제목 바로 옆에 붙음 | 제목 `Text`에 `Modifier.weight(1f)`를 주세요. |
 | `TextDecoration` 빨간 줄 | `Alt + Enter` → `androidx.compose.ui.text.style.TextDecoration` |
+| `imeAction`만 바꾸고 완료를 눌러도 추가가 안 됨 | 눌렀을 때 할 일은 `keyboardActions = KeyboardActions(onDone = { ... })`에 따로 적어야 해요. |
+| 확장 함수에서 `nextId` 사용 | `private`이라 클래스 밖(확장 함수)에서는 못 써요. 열려 있는 `add()`를 부르세요. |
+| `todos.sortBy { it.done }`로 정렬 | `sortBy`는 **원래 리스트를 바꿔요.** 보여 주기만 할 땐 새 리스트를 주는 `sortedBy`를 쓰세요. |
+| `Button(onClick = submit())` | 괄호를 붙이면 그리는 순간 실행돼요. → `onClick = submit` |
 
 ## 연습 문제 정답
 
@@ -368,6 +496,110 @@ fun TodoProgress(todos: List<Todo>) {
 - `done.toFloat() / total` → 정수끼리 나누면 소수점이 버려져서(05장) `0`이 돼요. 그래서 `Float`로 바꿔서 나눴어요.
 - `if (total == 0) 0f` → 0으로 나누지 않게 막았어요.
 - `LinearProgressIndicator(progress = { 0.6f })` → 막대가 60% 채워져요.
+
+### 연습 5. 모두 완료하기
+
+```kotlin
+fun TodoViewModel.completeAll() {
+    for (i in todos.indices) {
+        todos[i] = todos[i].copy(done = true)
+    }
+}
+```
+
+`TodoScreen`의 "완료 1 / 전체 3" 글자 아래에 버튼을 하나 붙여요.
+
+```kotlin
+OutlinedButton(
+    onClick = { viewModel.completeAll() },
+    enabled = viewModel.todos.any { !it.done }
+) {
+    Text("모두 완료")
+}
+```
+
+- 자리마다 `copy(done = true)`로 **바꿔 끼워요.** (2번에서 배운 방식)
+- 남은 할 일이 하나도 없으면 버튼을 막았어요. (`any { !it.done }` → 안 끝난 게 하나라도 있나?)
+
+### 연습 6. 정렬 방식 고르기
+
+```kotlin
+@Composable
+fun SortableTodoList(viewModel: TodoViewModel = viewModel()) {
+    var newestFirst by remember { mutableStateOf(false) }
+    val shown = if (newestFirst) {
+        viewModel.todos.sortedByDescending { it.id }
+    } else {
+        viewModel.todos.sortedBy { it.done }
+    }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        TodoInput(onAdd = { viewModel.addIfNew(it) })
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { newestFirst = false }, enabled = newestFirst) {
+                Text("진행 중 먼저")
+            }
+            Button(onClick = { newestFirst = true }, enabled = !newestFirst) {
+                Text("최근 추가 순")
+            }
+        }
+        LazyColumn {
+            items(shown, key = { it.id }) { todo ->
+                TodoItem(
+                    todo = todo,
+                    onToggle = { viewModel.toggle(todo) },
+                    onDelete = { viewModel.delete(todo) }
+                )
+            }
+        }
+    }
+}
+```
+
+- `id`는 추가할 때마다 1씩 커지니까, `sortedByDescending { it.id }`면 **최근에 넣은 것**이 맨 위예요.
+- 지금 고른 방식의 버튼은 `enabled = false`로 흐릿하게 해서 무엇을 골랐는지 보여 줘요.
+
+### 연습 7. (도전) 삭제 취소하기
+
+`TodoViewModel` 안에 아래 내용을 추가하고, 원래 있던 `delete`를 이것으로 바꿔요.
+
+```kotlin
+    private var lastDeleted: Todo? = null
+    private var lastDeletedIndex = -1
+    var canUndo by mutableStateOf(false)
+        private set
+
+    fun delete(todo: Todo) {
+        val index = todos.indexOf(todo)
+        if (index == -1) return
+        todos.removeAt(index)
+        lastDeleted = todo
+        lastDeletedIndex = index
+        canUndo = true
+    }
+
+    fun undo() {
+        val todo = lastDeleted ?: return
+        todos.add(minOf(lastDeletedIndex, todos.size), todo)
+        lastDeleted = null
+        canUndo = false
+    }
+```
+
+화면(`TodoScreen`)에는 버튼을 하나 붙여요.
+
+```kotlin
+if (viewModel.canUndo) {
+    TextButton(onClick = { viewModel.undo() }) {
+        Text("방금 지운 할 일 되돌리기")
+    }
+}
+```
+
+- 지울 때 **무엇을**(`lastDeleted`), **어디서**(`lastDeletedIndex`) 지웠는지 기억해 둬요.
+- `val todo = lastDeleted ?: return` → 기억한 게 없으면 아무것도 안 해요. (25장 `?: return`)
+- `todos.add(위치, 항목)` → 원래 있던 **자리에** 다시 끼워 넣어요. 그사이 다른 걸 더 지워서 리스트가 짧아졌을 수도 있으니, `minOf`로 위치와 리스트 크기 중 **작은 값**을 골라 범위를 벗어나지 않게 했어요.
+- `canUndo`는 화면이 보고 버튼을 보여 줄지 정하니까 **상태**(`mutableStateOf`)예요.
 
 ---
 

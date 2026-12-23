@@ -46,6 +46,12 @@ class MainActivity : ComponentActivity() {
                         // BigTitle()
 
 
+                        // ----- [따라 쓰기 8] 새로 만든 Composable 호출하기 -----
+                        // ArticleHeader()
+                        // NameList(listOf("민수", "영희", "철수"))
+                        // WelcomeMessage(hour = 9)
+
+
                         // ===== 연습 문제: 만든 Composable 을 여기서 호출해 보세요 =====
 
 
@@ -84,6 +90,52 @@ class MainActivity : ComponentActivity() {
 // }
 
 
+// ----- [따라 쓰기 5] 테마 글자 스타일 -----
+// @Composable
+// fun ArticleHeader() {
+//     Column {
+//         Text(text = "오늘의 코틀린", style = MaterialTheme.typography.headlineMedium)
+//         Text(text = "Compose 첫걸음", style = MaterialTheme.typography.titleMedium)
+//         Text(text = "화면을 함수로 그려 봐요.", style = MaterialTheme.typography.bodyLarge)
+//         Text(text = "2분 읽기", style = MaterialTheme.typography.labelSmall)
+//     }
+// }
+
+
+// ----- [따라 쓰기 6] Composable 안의 for 와 if -----
+// @Composable
+// fun NameList(names: List<String>) {
+//     Column {
+//         for (name in names) {
+//             Text(text = "• $name")
+//         }
+//     }
+// }
+//
+// @Composable
+// fun WelcomeMessage(hour: Int) {
+//     if (hour < 12) {
+//         Text(text = "좋은 아침이에요!", color = Color.Red)
+//     } else {
+//         Text(text = "좋은 오후예요!", color = Color.Blue)
+//     }
+// }
+
+
+// ----- [따라 쓰기 7] 미리보기 여러 개 -----
+// @Preview(name = "아침", showBackground = true)
+// @Composable
+// fun MorningPreview() {
+//     WelcomeMessage(hour = 9)
+// }
+//
+// @Preview(name = "오후", showBackground = true)
+// @Composable
+// fun AfternoonPreview() {
+//     WelcomeMessage(hour = 15)
+// }
+
+
 // ==================== 연습 문제: Composable 만드는 곳 ====================
 
 // [연습 1] 자기소개 세 줄을 Text 로 보여 주는 Introduce() Composable 을 만들고
@@ -98,3 +150,14 @@ class MainActivity : ComponentActivity() {
 
 
 // [연습 4] Team() 을 보여 주는 @Preview 함수 TeamPreview() 를 만들어 보세요.
+
+
+// [연습 5] MaterialTheme.typography 의 headlineLarge, titleMedium, bodyMedium 을 써서
+//          제목·부제목·본문 세 줄을 보여 주는 TitleAndBody() 를 만들어 보세요. (Column 으로 감싸요)
+
+
+// [연습 6] dan 을 받아서 "7단" 제목과 "7 x 1 = 7" ~ "7 x 9 = 63" 을 for 로 그리는 TimesTable(dan) 을 만들어 보세요.
+
+
+// [연습 7] score 를 받아서 60점 이상이면 파란 "85점: 합격!", 아니면 빨간 "40점: 불합격" 을 그리는
+//          ScoreResult(score) 를 만들고, 합격·불합격 미리보기 두 개(PassPreview, FailPreview)도 만들어 보세요.

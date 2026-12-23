@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
@@ -48,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -66,6 +69,10 @@ class MainActivity : ComponentActivity() {
 
                         // ----- [따라 쓰기 5] 앱 실행하기 -----
                         // TodoScreen()
+
+
+                        // ----- [따라 쓰기 9] 다듬은 화면 실행하기 (위의 TodoScreen() 을 주석 처리하고!) -----
+                        // SortedTodoScreen()
 
 
                         // ===== 연습 문제: 만든 화면을 여기서 호출해 보세요 =====
@@ -186,6 +193,78 @@ class MainActivity : ComponentActivity() {
 // }
 
 
+// ----- [따라 쓰기 6] 더 다듬기 2: 같은 할 일 막기 (확장 함수) -----
+// fun TodoViewModel.addIfNew(title: String): Boolean {
+//     val trimmed = title.trim()
+//     if (todos.any { it.title == trimmed }) {
+//         return false
+//     }
+//     add(trimmed)
+//     return true
+// }
+
+
+// ----- [따라 쓰기 7] 더 다듬기 1·2: 완료 버튼과 안내가 있는 입력 칸 -----
+// @Composable
+// fun TodoInput(onAdd: (String) -> Boolean) {
+//     var input by remember { mutableStateOf("") }
+//     var error by remember { mutableStateOf("") }
+//
+//     val submit = {
+//         if (input.isNotBlank()) {
+//             if (onAdd(input)) {
+//                 input = ""
+//                 error = ""
+//             } else {
+//                 error = "이미 있는 할 일이에요"
+//             }
+//         }
+//     }
+//
+//     Row(verticalAlignment = Alignment.CenterVertically) {
+//         OutlinedTextField(
+//             value = input,
+//             onValueChange = {
+//                 input = it
+//                 error = ""
+//             },
+//             label = { Text("할 일을 입력하세요") },
+//             singleLine = true,
+//             isError = error.isNotEmpty(),
+//             supportingText = { if (error.isNotEmpty()) Text(error) },
+//             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+//             keyboardActions = KeyboardActions(onDone = { submit() }),
+//             modifier = Modifier.weight(1f)
+//         )
+//         Spacer(modifier = Modifier.width(8.dp))
+//         Button(onClick = submit, enabled = input.isNotBlank()) {
+//             Text("추가")
+//         }
+//     }
+// }
+
+
+// ----- [따라 쓰기 8] 더 다듬기 3: 진행 중인 할 일 먼저 -----
+// @Composable
+// fun SortedTodoScreen(viewModel: TodoViewModel = viewModel()) {
+//     val sorted = viewModel.todos.sortedBy { it.done }
+//
+//     Column(modifier = Modifier.padding(16.dp)) {
+//         Text("할 일 목록 (진행 중 먼저)", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+//         TodoInput(onAdd = { viewModel.addIfNew(it) })
+//         LazyColumn {
+//             items(sorted, key = { it.id }) { todo ->
+//                 TodoItem(
+//                     todo = todo,
+//                     onToggle = { viewModel.toggle(todo) },
+//                     onDelete = { viewModel.delete(todo) }
+//                 )
+//             }
+//         }
+//     }
+// }
+
+
 // ==================== 연습 문제: 클래스와 Composable 만드는 곳 ====================
 
 // [연습 1] 할 일 목록을 받아 "남은 할 일 2개" 를 보여 주는 TodoSummary(todos) 를 만드세요.
@@ -204,3 +283,16 @@ class MainActivity : ComponentActivity() {
 
 // [연습 4] (도전) "진행률 60%  (3 / 5)" 글자와 막대를 보여 주는 TodoProgress(todos) 를 만들어 보세요.
 //          힌트: LinearProgressIndicator(progress = { ratio }), 정수 나눗셈 주의!
+
+
+// [연습 5] 모든 할 일을 완료로 바꾸는 확장 함수 TodoViewModel.completeAll() 을 만들고,
+//          TodoScreen 에 "모두 완료" 버튼을 붙여 보세요. 남은 할 일이 없으면 버튼을 막아요(enabled).
+
+
+// [연습 6] "진행 중 먼저"(sortedBy { it.done }) 와 "최근 추가 순"(sortedByDescending { it.id }) 버튼으로
+//          정렬 방식을 고르는 SortableTodoList() 를 만들어 보세요. 입력 칸은 따라 쓰기 7의 TodoInput 을 써요.
+
+
+// [연습 7] (도전) TodoViewModel 에 "삭제 취소" 기능을 넣어 보세요.
+//          delete 할 때 지운 할 일과 위치를 기억해 두고, undo() 를 부르면 원래 자리에 다시 넣어요.
+//          지운 게 있을 때만 화면에 "방금 지운 할 일 되돌리기" 버튼이 보여야 해요. (canUndo 상태)

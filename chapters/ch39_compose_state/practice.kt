@@ -68,6 +68,11 @@ class MainActivity : ComponentActivity() {
                         // ButtonKinds()
 
 
+                        // ----- [따라 쓰기 10] 상태 끌어올리기, enabled 화면에 놓기 -----
+                        // CoffeeOrder()
+                        // VoteBox()
+
+
                         // ===== 연습 문제: 만든 Composable 을 여기서 호출해 보세요 =====
 
 
@@ -161,6 +166,48 @@ class MainActivity : ComponentActivity() {
 // }
 
 
+// ----- [따라 쓰기 8] 상태 끌어올리기와 계산한 값 -----
+// @Composable
+// fun QuantityStepper(quantity: Int, onMinus: () -> Unit, onPlus: () -> Unit) {
+//     Row(verticalAlignment = Alignment.CenterVertically) {
+//         OutlinedButton(onClick = onMinus) { Text("-") }
+//         Text(text = "$quantity", fontSize = 20.sp, modifier = Modifier.padding(horizontal = 16.dp))
+//         OutlinedButton(onClick = onPlus) { Text("+") }
+//     }
+// }
+//
+// @Composable
+// fun CoffeeOrder() {
+//     var quantity by remember { mutableStateOf(1) }
+//     val price = 4500
+//     val total = price * quantity
+//
+//     Column {
+//         Text("아메리카노 ${price}원")
+//         QuantityStepper(
+//             quantity = quantity,
+//             onMinus = { if (quantity > 1) quantity-- },
+//             onPlus = { quantity++ }
+//         )
+//         Text("합계: ${total}원", fontSize = 20.sp)
+//     }
+// }
+
+
+// ----- [따라 쓰기 9] enabled 로 버튼 막기 -----
+// @Composable
+// fun VoteBox() {
+//     var votesLeft by remember { mutableStateOf(3) }
+//
+//     Column {
+//         Text("남은 투표권: $votesLeft")
+//         Button(onClick = { votesLeft-- }, enabled = votesLeft > 0) {
+//             Text(if (votesLeft > 0) "투표하기" else "투표 끝")
+//         }
+//     }
+// }
+
+
 // ==================== 연습 문제: Composable 만드는 곳 ====================
 
 // [연습 1] 숫자를 크게 보여 주고, "-1", "+1", "초기화" 버튼이 가로로 놓인 FullCounter() 를 만들어 보세요.
@@ -176,3 +223,15 @@ class MainActivity : ComponentActivity() {
 
 // [연습 4] (도전) "다음 신호" 버튼을 누를 때마다 빨강 → 초록 → 노랑 → 빨강... 으로 바뀌는
 //          동그란 신호등 TrafficLightScreen() 을 만들어 보세요. 힌트: step = (step + 1) % 3
+
+
+// [연습 5] liked 와 onToggle 을 받기만 하는 LikeToggle(liked, onToggle) 을 만들고,
+//          상태는 PostScreen() 이 가지게 해 보세요. 버튼 아래에 좋아요 여부 안내 문구도 함께 바뀌어야 해요.
+
+
+// [연습 6] 따라 쓰기 8의 QuantityStepper 를 두 번 써서 어른(10000원)·어린이(5000원) 표 수를 고르고
+//          합계를 보여 주는 TicketScreen() 을 만들어 보세요. 합계는 상태가 아니라 val 로 계산해요.
+
+
+// [연습 7] "☐ 약관에 동의합니다" 를 누르면 ☑ 로 바뀌고, 동의했을 때만 누를 수 있는 "시작하기" 버튼이 있는
+//          AgreeScreen() 을 만들어 보세요. 시작하기를 누르면 "환영합니다!" 가 나타나요. 힌트: enabled = agreed

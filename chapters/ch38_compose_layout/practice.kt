@@ -18,6 +18,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -58,6 +60,12 @@ class MainActivity : ComponentActivity() {
                         // LayoutDemo()
                         // ModifierDemo()
                         // ProfileCard(name = "민수", job = "안드로이드 개발자")
+
+
+                        // ----- [따라 쓰기 11] weight, 테두리, modifier 받기 화면에 놓기 -----
+                        // WeightDemo()
+                        // TagRow()
+                        // TileRow()
 
 
                         // ===== 연습 문제: 만든 Composable 을 여기서 호출해 보세요 =====
@@ -171,6 +179,62 @@ class MainActivity : ComponentActivity() {
 // }
 
 
+// ----- [따라 쓰기 8] weight -----
+// @Composable
+// fun WeightDemo() {
+//     Column {
+//         Row(modifier = Modifier.fillMaxWidth()) {
+//             Box(modifier = Modifier.weight(1f).height(60.dp).background(Color.Red))
+//             Box(modifier = Modifier.weight(2f).height(60.dp).background(Color.Blue))
+//         }
+//         Row(
+//             modifier = Modifier.fillMaxWidth().padding(8.dp),
+//             verticalAlignment = Alignment.CenterVertically
+//         ) {
+//             Text(text = "알림 받기", modifier = Modifier.weight(1f))
+//             Text(text = "켜짐", color = Color.Blue)
+//         }
+//     }
+// }
+
+
+// ----- [따라 쓰기 9] 테두리와 둥근 모서리 -----
+// @Composable
+// fun TagChip(label: String) {
+//     Text(
+//         text = label,
+//         modifier = Modifier
+//             .border(1.dp, Color.Gray, RoundedCornerShape(50))
+//             .padding(horizontal = 12.dp, vertical = 4.dp)
+//     )
+// }
+//
+// @Composable
+// fun TagRow() {
+//     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+//         TagChip("코틀린")
+//         TagChip("안드로이드")
+//         TagChip("Compose")
+//     }
+// }
+
+
+// ----- [따라 쓰기 10] modifier 를 받는 Composable -----
+// @Composable
+// fun ColorTile(color: Color, modifier: Modifier = Modifier) {
+//     Box(modifier = modifier.height(40.dp).background(color))
+// }
+//
+// @Composable
+// fun TileRow() {
+//     Row(modifier = Modifier.fillMaxWidth()) {
+//         ColorTile(Color.Red, Modifier.weight(1f))
+//         ColorTile(Color.Green, Modifier.weight(1f))
+//         ColorTile(Color.Blue, Modifier.weight(2f))
+//     }
+// }
+
+
 // ==================== 연습 문제: Composable 만드는 곳 ====================
 
 // [연습 1] 화면 한가운데에 "환영합니다!"(크고 굵게)와 회색 안내 문구를 세로로 보여 주는
@@ -190,3 +254,15 @@ class MainActivity : ComponentActivity() {
 
 
 // [연습 5] (도전) ProfileCard 를 세 번 써서 팀원 목록 TeamList() 를 만들어 보세요.
+
+
+// [연습 6] 왼쪽에 제목(weight(1f)), 오른쪽 끝에 회색 값을 보여 주는 SettingRow(title, value) 를 만들고,
+//          세 줄을 쌓은 SettingsScreen() 을 만들어 보세요. ("알림 - 켜짐", "글자 크기 - 보통", "버전 - 1.0.0")
+
+
+// [연습 7] 모서리가 12dp 둥근 보라색(Color(0xFF6200EE)) 상자 가운데에 흰색 굵은 "구매하기" 를 넣은
+//          BuyButtonBox() 를 만들어 보세요. 힌트: clip 을 background 보다 먼저!
+
+
+// [연습 8] (도전) title, body, modifier 를 받는 InfoCard 를 만들고,
+//          InfoRow() 에서 Modifier.weight(1f) 를 넘겨 카드 두 개가 반반씩 나란히 보이게 해 보세요.

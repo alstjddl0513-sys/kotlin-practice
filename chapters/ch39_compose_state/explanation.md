@@ -6,6 +6,9 @@
 - 바뀌면 화면이 저절로 다시 그려지는 **상태** (`mutableStateOf`)
 - 상태를 기억해 두는 `remember`
 - 상태에 따라 다른 화면 보여 주기
+- 상태를 부모에게 맡기는 **상태 끌어올리기**
+- 상태로 **계산한 값**은 따로 상태로 만들지 않기
+- 조건에 따라 버튼을 못 누르게 막는 **`enabled`**
 
 ## 1. `Button`
 
@@ -153,6 +156,87 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 }
 ```
 
+## 6. 상태 끌어올리기: 상태는 부모가 가지고 있기
+
+수량을 고르는 `-`, `+` 버튼 묶음을 만들어서 여러 곳에서 쓰고 싶다고 해 볼게요.
+이때 **상태는 부모가 가지고**, 버튼 묶음은 "보여 주기"와 "눌렸다고 알리기"만 하게 만들어요.
+
+```kotlin
+@Composable
+fun QuantityStepper(quantity: Int, onMinus: () -> Unit, onPlus: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        OutlinedButton(onClick = onMinus) { Text("-") }
+        Text(text = "$quantity", fontSize = 20.sp, modifier = Modifier.padding(horizontal = 16.dp))
+        OutlinedButton(onClick = onPlus) { Text("+") }
+    }
+}
+
+@Composable
+fun CoffeeOrder() {
+    var quantity by remember { mutableStateOf(1) }
+    val price = 4500
+    val total = price * quantity
+
+    Column {
+        Text("아메리카노 ${price}원")
+        QuantityStepper(
+            quantity = quantity,
+            onMinus = { if (quantity > 1) quantity-- },
+            onPlus = { quantity++ }
+        )
+        Text("합계: ${total}원", fontSize = 20.sp)
+    }
+}
+```
+
+### 해석
+
+| 조각 | 뜻 |
+| --- | --- |
+| `quantity: Int` | 보여 줄 값을 **받기만** 해요. `QuantityStepper` 안에는 상태가 없어요. |
+| `onMinus: () -> Unit` | "눌렸어요"라고 **알릴 함수**를 받아요. (26장 함수 자료형) |
+| `onClick = onMinus` | 버튼이 눌리면 받은 함수를 그대로 실행해요. |
+| `CoffeeOrder`의 `quantity` | 진짜 상태는 **부모**에 있어요. 바꾸는 규칙(`1` 아래로 안 내려감)도 부모가 정해요. |
+
+이렇게 상태를 위(부모)로 올리는 것을 **상태 끌어올리기**라고 해요.
+
+- 상태가 부모에 있으니까, 부모가 그 값으로 **합계**도 바로 보여 줄 수 있어요.
+- `QuantityStepper`는 커피든 케이크든 **어디서나 다시 쓸 수 있어요.** 규칙은 쓰는 쪽이 정하니까요.
+- 43~44장의 ViewModel도 같은 생각이에요. 화면은 보여 주고 알리기만, 데이터와 규칙은 다른 곳에서.
+
+## 7. 계산할 수 있는 값은 상태로 만들지 않아요
+
+위 예제의 `total`은 `remember { mutableStateOf(...) }`가 아니라 그냥 `val`이에요.
+
+```kotlin
+val total = price * quantity
+```
+
+- `quantity`가 바뀌면 Compose가 `CoffeeOrder()`를 다시 실행해요. 그때 `total`도 **새로 계산**돼요.
+- 그래서 `total`을 따로 상태로 만들 필요가 없어요. 오히려 따로 만들면 `quantity`를 바꿀 때마다 `total`도 **같이 바꿔 줘야 해서** 깜빡하기 쉬워요.
+
+> 💡 규칙: **바뀌는 원래 값만 상태로**, 그 값으로 계산할 수 있는 건 그냥 `val`로.
+
+## 8. `enabled`: 버튼 못 누르게 막기
+
+```kotlin
+@Composable
+fun VoteBox() {
+    var votesLeft by remember { mutableStateOf(3) }
+
+    Column {
+        Text("남은 투표권: $votesLeft")
+        Button(onClick = { votesLeft-- }, enabled = votesLeft > 0) {
+            Text(if (votesLeft > 0) "투표하기" else "투표 끝")
+        }
+    }
+}
+```
+
+- `enabled = votesLeft > 0` → 투표권이 남아 있을 때만 누를 수 있어요.
+- `false`가 되면 버튼이 **흐릿해지고** 눌러도 아무 일도 일어나지 않아요.
+- "누르면 안내 문구 띄우기"보다, 처음부터 **못 누르게** 막는 게 사용자에게 더 친절할 때가 많아요.
+
 ## 실행해 보면
 
 처음 화면과, 버튼을 몇 번 눌러 본 뒤의 화면이에요.
@@ -182,6 +266,9 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 2. 화면을 바꾸는 값은 `var 이름 by remember { mutableStateOf(처음값) }`
 3. 상태가 바뀌면 Compose가 화면을 **저절로 다시 그려요**.
 4. `@Composable` 안에서 `if`로 상태에 따라 다른 화면을 보여 줄 수 있어요.
+5. 상태 끌어올리기: 상태는 부모가, 자식은 값(`Int`)과 알림 함수(`() -> Unit`)만 받아요.
+6. 상태로 계산할 수 있는 값은 상태로 만들지 말고 그냥 `val`로 계산해요.
+7. `Button(onClick = { }, enabled = 조건)` → 조건이 `false`면 못 눌러요.
 
 ## 자주 하는 실수
 
@@ -192,6 +279,9 @@ Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 | `by`에 빨간 줄 (`getValue`...) | `Alt + Enter`로 `getValue`, `setValue`를 import 하세요. |
 | `val count by remember { ... }` | 값을 바꿔야 하니 `var`예요. |
 | `Button(onClick = count++)` | `onClick`에는 람다를 넘겨요. → `onClick = { count++ }` |
+| 자식 Composable 안에서 `quantity++` | 받은 값(`Int`)은 `val`이라 못 바꿔요. 부모에게 알리는 함수(`onPlus()`)를 부르세요. |
+| `onClick = onPlus()` | 괄호를 붙이면 지금 바로 실행돼요. 함수 자체를 넘기려면 `onClick = onPlus` |
+| 합계를 따로 `var total by remember { ... }`로 만듦 | `quantity`를 바꿀 때마다 같이 바꿔야 해서 틀리기 쉬워요. `val total = price * quantity` |
 
 ## 연습 문제 정답
 
@@ -300,3 +390,74 @@ fun TrafficLightScreen() {
 ```
 
 `(step + 1) % 3` → 0 → 1 → 2 → 0 → ... 으로 돌아가요. (05장 나머지 연산)
+
+### 연습 5. 상태를 끌어올린 좋아요 버튼
+
+```kotlin
+@Composable
+fun LikeToggle(liked: Boolean, onToggle: () -> Unit) {
+    OutlinedButton(onClick = onToggle) {
+        Text(if (liked) "♥ 좋아요 취소" else "♡ 좋아요")
+    }
+}
+
+@Composable
+fun PostScreen() {
+    var liked by remember { mutableStateOf(false) }
+
+    Column {
+        Text("오늘의 코틀린 글")
+        LikeToggle(liked = liked, onToggle = { liked = !liked })
+        Text(if (liked) "이 글을 좋아해요" else "아직 좋아요를 누르지 않았어요", color = Color.Gray)
+    }
+}
+```
+
+`liked` 상태가 부모(`PostScreen`)에 있어서, 버튼 글자와 아래 안내 문구가 **같은 값**을 보고 함께 바뀌어요.
+
+### 연습 6. `QuantityStepper` 두 번 쓰기
+
+```kotlin
+@Composable
+fun TicketScreen() {
+    var adults by remember { mutableStateOf(1) }
+    var kids by remember { mutableStateOf(0) }
+    val total = adults * 10000 + kids * 5000
+
+    Column {
+        Text("어른 (10000원)")
+        QuantityStepper(quantity = adults, onMinus = { if (adults > 0) adults-- }, onPlus = { adults++ })
+        Text("어린이 (5000원)")
+        QuantityStepper(quantity = kids, onMinus = { if (kids > 0) kids-- }, onPlus = { kids++ })
+        Text("합계: ${total}원", fontSize = 20.sp)
+    }
+}
+```
+
+같은 `QuantityStepper`를 두 번 썼지만 각자 **다른 상태**와 연결돼 있어요. 합계는 두 상태로 계산한 `val`이에요.
+
+> 연습장에서는 따라 쓰기 8에서 이미 `QuantityStepper`를 만들었으니 `TicketScreen`만 만드세요.
+
+### 연습 7. 동의해야 누를 수 있는 버튼
+
+```kotlin
+@Composable
+fun AgreeScreen() {
+    var agreed by remember { mutableStateOf(false) }
+    var started by remember { mutableStateOf(false) }
+
+    Column {
+        TextButton(onClick = { agreed = !agreed }) {
+            Text(if (agreed) "☑ 약관에 동의합니다" else "☐ 약관에 동의합니다")
+        }
+        Button(onClick = { started = true }, enabled = agreed) {
+            Text("시작하기")
+        }
+        if (started) {
+            Text("환영합니다!")
+        }
+    }
+}
+```
+
+동의하기 전에는 `시작하기` 버튼이 흐릿해서 눌러도 반응이 없어요.

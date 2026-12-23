@@ -23,11 +23,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +64,12 @@ class MainActivity : ComponentActivity() {
 
                         // ----- [따라 쓰기 5] 화면에 놓기 (하나씩 바꿔 가며 실행해 보세요) -----
                         // ContactList()
+
+
+                        // ----- [따라 쓰기 9] 새 화면 놓기 (위의 ContactList() 를 다시 주석 처리하고, 한 번에 하나씩!) -----
+                        // RankingList()
+                        // MemoBoard()
+                        // CategoryRow()
 
 
                         // ===== 연습 문제: 만든 화면을 여기서 하나씩 호출해 보세요 =====
@@ -170,6 +179,75 @@ class MainActivity : ComponentActivity() {
 // }
 
 
+// ----- [따라 쓰기 6] itemsIndexed -----
+// @Composable
+// fun RankingList() {
+//     val players = listOf("민수", "영희", "철수", "지수")
+//
+//     LazyColumn {
+//         itemsIndexed(players) { index, player ->
+//             Text(
+//                 text = "${index + 1}위  $player",
+//                 fontSize = 20.sp,
+//                 modifier = Modifier.padding(12.dp)
+//             )
+//         }
+//     }
+// }
+
+
+// ----- [따라 쓰기 7] 빈 목록 안내와 간격 -----
+// @Composable
+// fun MemoBoard() {
+//     val memos = remember { mutableStateListOf<String>() }
+//
+//     Column {
+//         Button(onClick = { memos.add("메모 ${memos.size + 1}") }) {
+//             Text("메모 추가")
+//         }
+//         if (memos.isEmpty()) {
+//             Text(
+//                 text = "아직 메모가 없어요. 위 버튼을 눌러 보세요!",
+//                 color = Color.Gray,
+//                 modifier = Modifier.padding(16.dp)
+//             )
+//         } else {
+//             LazyColumn(
+//                 contentPadding = PaddingValues(16.dp),
+//                 verticalArrangement = Arrangement.spacedBy(8.dp)
+//             ) {
+//                 items(memos) { memo ->
+//                     Card(modifier = Modifier.fillMaxWidth()) {
+//                         Text(text = memo, modifier = Modifier.padding(16.dp))
+//                     }
+//                 }
+//             }
+//         }
+//     }
+// }
+
+
+// ----- [따라 쓰기 8] LazyRow -----
+// @Composable
+// fun CategoryRow() {
+//     val categories = listOf("전체", "한식", "중식", "일식", "양식", "분식", "카페", "디저트")
+//
+//     LazyRow(
+//         contentPadding = PaddingValues(horizontal = 16.dp),
+//         horizontalArrangement = Arrangement.spacedBy(8.dp)
+//     ) {
+//         items(categories) { category ->
+//             Card {
+//                 Text(
+//                     text = category,
+//                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+//                 )
+//             }
+//         }
+//     }
+// }
+
+
 // ==================== 연습 문제: Composable 만드는 곳 ====================
 
 // [연습 1] 1부터 100까지 "1번째 줄" 처럼 보여 주는 NumberList() 를 만드세요. 짝수 줄은 파란 글씨로.
@@ -187,3 +265,17 @@ class MainActivity : ComponentActivity() {
 // [연습 4] (도전) 이름과 개수를 가진 data class CartItem 으로 장바구니 Cart() 를 만들어 보세요.
 //          각 줄의 "+1" 버튼을 누르면 개수가 늘고, 맨 위에 총 개수를 보여 줘요.
 //          힌트: cart[index] = item.copy(count = item.count + 1)
+
+
+// [연습 5] 할 일 5개를 itemsIndexed 로 "1. 코틀린 41장 읽기" 처럼 번호를 붙여 보여 주는 NumberedTodos() 를 만드세요.
+//          짝수 번째(index % 2 == 0) 줄은 연한 회색(Color(0xFFF5F5F5)) 배경으로 줄무늬를 넣어 보세요.
+
+
+// [연습 6] "서울", "부산", "제주" 버튼으로 즐겨찾기에 담고, "모두 지우기" 로 비우는 Favorites() 를 만드세요.
+//          비었으면 "즐겨찾기한 도시가 없어요." 를, 아니면 LazyColumn 으로 "★ 서울" 처럼 보여 줘요.
+//          이미 담은 도시는 버튼을 못 누르게(enabled) 해 보세요.
+
+
+// [연습 7] (도전) "12월 1일" ~ "12월 14일" 을 LazyRow 로 보여 주고, 누른 날짜만 보라색 배경에 흰 글씨가 되는
+//          DayPicker() 를 만들어 보세요. 아래에 "선택한 날: 12월 3일" 도 보여 줘요.
+//          힌트: val days = (1..14).map { "12월 ${it}일" }
