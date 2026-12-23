@@ -231,6 +231,18 @@ npm run dev        # 화면에 나오는 주소(http://localhost:5173/kotlin-pra
 
 코드 실행·채점까지 쓰려면 **다른 터미널**에서 `npm run runner` 도 함께 켜 두세요. `main` 브랜치에 푸시하면 온라인 사이트에도 자동으로 반영돼요.
 
+## 📄 라이선스
+
+이 교재(설명서, 연습장, 웹사이트 코드)는 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ko) 라이선스를 따라요. 전문은 [LICENSE](LICENSE) 파일에 있어요.
+
+| | |
+| --- | --- |
+| ✅ 할 수 있어요 | 공부하기, 다른 사람에게 공유하기, 스터디·수업 자료로 쓰기, 고쳐서 새 자료 만들기 |
+| ☝️ 꼭 지켜 주세요 | 쓸 때 **출처를 표시**해 주세요. 예: `원본: 코틀린 왕초보 교재 (https://github.com/alstjddl0513-sys/kotlin-practice), CC BY-NC 4.0` |
+| 🚫 안 돼요 | 돈을 받고 팔기, 유료 강의 자료로 쓰기 같은 **상업적 이용** |
+
+`libs/` 폴더의 코루틴 라이브러리는 이 교재의 일부가 아니라 JetBrains가 만든 것이고, [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)을 따라요.
+
 ## 📁 폴더 구성
 
 ```
@@ -240,5 +252,6 @@ kotlin-practice/
 ├── web/             ← 🌐 교재 웹사이트 (React + Vite) + 내 PC 실행기(web/runner)
 ├── main.kt          ← 기초 문법 한눈에 보기 (요약본)
 ├── .editorconfig    ← 코드 스타일 설정 (들여쓰기 4칸 등)
-└── .gitignore       ← 깃에 올리지 않을 파일 목록 (컴파일한 *.jar)
+├── .gitignore       ← 깃에 올리지 않을 파일 목록 (컴파일한 *.jar)
+└── LICENSE          ← 라이선스 전문 (CC BY-NC 4.0)
 ```
