@@ -2000,3 +2000,28 @@ pre.code.lang-output {
 .prose h3 {
   scroll-margin-top: calc(var(--topbar-h) + 80px);
 }
+
+/* ---------- 사이트 이용법 ---------- */
+.topbar-link {
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.topbar-link:hover { background: var(--accent-soft); }
+.site-guide { max-width: 860px; }
+.site-guide .prose table { margin: 16px 0 24px; }
+.site-guide-toc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 4px 16px;
+  margin: 16px 0 32px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.site-guide-toc a { text-decoration: none; padding: 2px 0; }
+.site-guide [id] { scroll-margin-top: calc(var(--topbar-h) + 24px); }
+.site-guide-start { margin-top: 40px; }

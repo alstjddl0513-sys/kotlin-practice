@@ -105,6 +105,7 @@ fun main() {
 교재를 백준·프로그래머스처럼 웹 화면에서 볼 수 있어요. 장마다 **설명 / 따라 쓰기 / 연습 문제 / 연습장 파일** 탭이 있고, 체크한 진도는 브라우저에 저장돼요.
 
 - 온라인: https://alstjddl0513-sys.github.io/kotlin-practice/ (GitHub Pages)
+- 처음이라면 사이트의 [사이트 이용법](https://alstjddl0513-sys.github.io/kotlin-practice/#/guide)부터 읽어 보세요. 탭이 각각 뭔지, 어떤 순서로 공부하면 되는지 정리되어 있어요.
 - 실행·채점·내 PC에서 띄우는 방법은 아래 [🚀 실행 방법](#-실행-방법)에 정리되어 있어요.
 
 ### ▶ 코드 실행 (내 PC 실행기)

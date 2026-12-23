@@ -259,6 +259,8 @@ fun main() {
 
 > 💡 VS Code에서 `explanation.md` 를 열고 **`Ctrl + Shift + V`** 를 누르면 표와 글씨가 예쁘게 보여요.
 
+> 🌐 **웹사이트로 공부한다면** 두 파일이 탭으로 나뉘어 있어요. `explanation.md` 는 **설명** 탭, `practice.kt` 는 **따라 쓰기 · 연습 문제** 탭이고, 정답은 연습 문제마다 **정답 보기**로 열어요. 코드는 **코드 실행** 탭에서 바로 실행할 수 있어요. 자세한 내용은 [사이트 이용법](https://alstjddl0513-sys.github.io/kotlin-practice/#/guide)을 보세요.
+
 ### 하루 공부 순서
 
 1. `explanation.md` 를 처음부터 끝까지 읽어요.

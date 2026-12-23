@@ -44,6 +44,9 @@ export default function Home({ index, progress, onReset }) {
               0장부터 시작하기
             </a>
           )}
+          <a className="button" href="#/guide">
+            처음이라면 · 사이트 이용법
+          </a>
           {firstUndone && last && firstUndone.n !== last.n && (
             <a className="button" href={chapterHref(firstUndone.n)}>
               아직 안 끝낸 첫 장 · {firstUndone.n}장
@@ -106,6 +109,9 @@ export default function Home({ index, progress, onReset }) {
             </li>
           ))}
         </ol>
+        <p className="muted">
+          탭이 각각 뭔지, 코드 실행·채점은 어떻게 준비하는지는 <a href="#/guide">사이트 이용법</a>에 자세히 정리해 뒀어요.
+        </p>
       </section>
 
       <section className="home-section">

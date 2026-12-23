@@ -7,6 +7,7 @@ import Home from "./components/Home.jsx";
 import ChapterPage from "./components/ChapterPage.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import SettingsMenu from "./components/SettingsMenu.jsx";
+import Guide from "./components/Guide.jsx";
 
 export default function App() {
   const route = useRoute();
@@ -36,6 +37,11 @@ export default function App() {
   // 다른 화면으로 가면 모바일 메뉴는 닫아요
   useEffect(() => setMenuOpen(false), [route.page, route.n]);
 
+  // 이용법 페이지로 오면 맨 위부터 보여 줘요
+  useEffect(() => {
+    if (route.page === "guide") window.scrollTo(0, 0);
+  }, [route.page]);
+
   const doneCount = index ? index.chapters.filter((c) => progress.chapters[c.n]).length : 0;
   const total = index ? index.chapters.length : 0;
   const percent = total ? Math.round((doneCount / total) * 100) : 0;
@@ -61,6 +67,7 @@ export default function App() {
             <span className="bar-fill" style={{ width: `${percent}%` }} />
           </span>
         </div>
+        <a className="topbar-link" href="#/guide">이용법</a>
         <SettingsMenu onImportProgress={replace} />
         <ThemeToggle />
       </header>
@@ -79,6 +86,7 @@ export default function App() {
           {index && route.page === "home" && (
             <Home index={index} progress={progress} onReset={reset} />
           )}
+          {route.page === "guide" && <Guide />}
           {index && route.page === "chapter" && (
             <ChapterPage
               key={route.n}

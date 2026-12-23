@@ -26,6 +26,8 @@ java -cp "out.jar;libs/kotlinx-coroutines-core-jvm-1.9.0.jar" PracticeKt
 - `PracticeKt`는 `practice.kt` 파일의 `main`을 가리키는 이름이에요. (파일 이름 첫 글자를 대문자로 + `Kt`)
 - VS Code 기본 터미널(PowerShell) 기준이에요. Git Bash에서는 경로 구분자 때문에 동작하지 않을 수 있어요.
 
+> 🌐 웹사이트의 **코드 실행** 탭과 채점에서는 실행기가 `libs/`의 라이브러리를 알아서 함께 써요. 이 준비 없이 바로 실행하면 돼요.
+
 > 📱 안드로이드 프로젝트에는 코루틴이 이미 들어 있어서, 37장부터는 이런 준비가 필요 없어요.
 
 ## 코루틴이 왜 필요할까?
