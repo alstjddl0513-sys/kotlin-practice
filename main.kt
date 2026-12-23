@@ -149,7 +149,7 @@ fun part4Collections() {
     // 바꿀 수 있는 리스트 → 23장
     val numbers = mutableListOf(1, 2, 3)
     numbers.add(4)
-    numbers.remove(1)
+    numbers.remove(1)       // 값 1을 지워요 (번호로 지우려면 removeAt)
     println("numbers: $numbers")
 
     // Set(중복 없음), Map(키-값) → 24장
@@ -170,14 +170,15 @@ fun part4Collections() {
 
 // ==================== 5부. 한 단계 더 (26~30장) ====================
 
-// 클래스 → 28장
+// 클래스와 private → 28장
 class Counter {
-    var value = 0
-        private set   // 바깥에서는 읽기만 가능
+    private var value = 0   // 클래스 안에서만 쓸 수 있어요
 
     fun increase() {
         value++
     }
+
+    fun current() = value
 }
 
 // data class → 29장
@@ -212,7 +213,7 @@ fun part5Classes() {
     // 클래스와 객체 → 28장
     val counter = Counter()
     repeat(3) { counter.increase() }
-    println("카운터 값: ${counter.value}")
+    println("카운터 값: ${counter.current()}")
 
     // data class와 copy → 29장
     val person = Person("철수", 20)
@@ -232,17 +233,17 @@ fun part5Classes() {
 // enum class → 32장
 enum class Direction { UP, DOWN, LEFT, RIGHT }
 
-// sealed class: 화면 상태 나타내기 → 32장
-sealed class Result {
-    data class Success(val data: String) : Result()
-    data class Error(val message: String) : Result()
-    object Loading : Result()
+// sealed: 화면 상태 나타내기 → 32장
+sealed interface UiState {
+    data class Success(val data: String) : UiState
+    data class Error(val message: String) : UiState
+    data object Loading : UiState
 }
 
-fun describe(result: Result) = when (result) {
-    is Result.Success -> "성공: ${result.data}"
-    is Result.Error -> "실패: ${result.message}"
-    Result.Loading -> "불러오는 중..."
+fun describe(state: UiState) = when (state) {
+    is UiState.Success -> "성공: ${state.data}"
+    is UiState.Error -> "실패: ${state.message}"
+    UiState.Loading -> "불러오는 중..."
 }
 
 // 확장 함수 → 33장
@@ -266,8 +267,8 @@ fun part6Advanced() {
 
     // enum, sealed → 32장
     println("방향: ${Direction.UP}, 전체: ${Direction.entries}")
-    println(describe(Result.Success("날씨 맑음")))
-    println(describe(Result.Loading))
+    println(describe(UiState.Success("날씨 맑음")))
+    println(describe(UiState.Loading))
 
     // 확장 함수와 스코프 함수 → 33장
     println("안녕".addExclamation())
