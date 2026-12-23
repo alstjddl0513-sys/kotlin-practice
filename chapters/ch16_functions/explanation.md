@@ -4,6 +4,8 @@
 
 - **함수**가 무엇이고 왜 필요한지
 - 함수를 만드는 법(정의)과 쓰는 법(호출)
+- 함수를 쓰면 **고칠 곳이 한 곳**으로 줄어드는 것
+- 함수에서 자주 만나는 에러 메시지
 
 ## 함수란?
 
@@ -120,11 +122,93 @@ fun main() {
 
 `main` → `printTitle` → `printLine` 순서로 들어갔다가, 끝나면 차례로 돌아와요.
 
+```
+main 시작
+ └─ printTitle() 호출
+     ├─ printLine() 호출 → "==========" → 돌아옴
+     ├─ "   내 프로그램"
+     └─ printLine() 호출 → "==========" → 돌아옴
+    printTitle 끝 → main 으로 돌아옴
+main 끝
+```
+
+## 고칠 곳이 한 곳으로 줄어요 ⭐
+
+맨 앞에서 본 메뉴판의 구분선을 `==========`에서 `~~~~~~~~~~`로 바꾸고 싶다고 해 볼게요.
+
+- 함수 없이 썼다면 → `println("==========")` **세 줄을 모두** 찾아 고쳐야 해요. 하나라도 빼먹으면 모양이 들쭉날쭉해져요.
+- `printLine()`으로 썼다면 → **함수 안의 한 줄만** 고치면 세 곳이 한꺼번에 바뀌어요.
+
+```kotlin
+fun printLine() {
+    println("~~~~~~~~~~")   // 여기 한 줄만 고쳤어요.
+}
+```
+
+이게 함수를 쓰는 가장 큰 이유예요. 프로그램이 커질수록 "같은 코드가 여기저기 흩어져 있는 것"이 실수의 원인이 돼요.
+
+## 반복문 안에서 함수 호출하기
+
+함수 호출도 그냥 한 줄의 코드라서, 반복문이나 `if` 안 어디서든 쓸 수 있어요.
+
+```kotlin
+fun cheer() {
+    println("화이팅!")
+}
+
+fun main() {
+    for (i in 1..3) {
+        print("${i}번째: ")
+        cheer()
+    }
+}
+```
+
+실행 결과:
+
+```
+1번째: 화이팅!
+2번째: 화이팅!
+3번째: 화이팅!
+```
+
+## 함수에서 자주 만나는 에러
+
+### 1) 없는 함수를 호출했을 때
+
+```kotlin
+fun main() {
+    sayHi()   // sayHi 함수를 만든 적이 없어요.
+}
+```
+
+```
+error: unresolved reference 'sayHi'.
+```
+
+해석: "`sayHi`가 뭔지 못 찾겠어요." → 함수 이름의 오타, 대소문자를 확인하거나 함수를 만들었는지 확인하세요.
+
+### 2) 같은 이름의 함수를 두 번 만들었을 때
+
+```kotlin
+fun hello() { println("a") }
+fun hello() { println("b") }
+```
+
+```
+error: conflicting overloads:
+fun hello(): Unit
+```
+
+해석: "같은 모양의 `hello` 함수가 겹쳐요(conflicting)." → 둘 중 하나를 지우거나 이름을 바꾸세요.
+(`Unit`은 "돌려주는 값이 없음"이라는 뜻이에요. 17장에서 나와요.)
+
 ## 꼭 기억할 것
 
 1. 만들기(정의): `fun 이름() { 할 일 }` — `main` 바깥에
 2. 쓰기(호출): `이름()`
 3. 만들기만 하면 실행 안 돼요. **호출해야** 실행돼요.
+4. 같은 코드가 여러 번 나오면 함수로 묶어요. 고칠 곳이 한 곳이 돼요.
 
 ## 자주 하는 실수
 
@@ -134,6 +218,8 @@ fun main() {
 | `printLine` (괄호 없이 호출) | 호출하려면 괄호가 꼭 필요해요. → `printLine()` |
 | 함수를 만들고 호출을 안 함 | 실행해도 아무것도 안 나와요. |
 | `fun printline()` 만들고 `printLine()` 호출 | 대소문자가 달라서 다른 이름이에요. |
+| 같은 이름의 함수를 두 번 만듦 | `conflicting overloads` 에러예요. 하나만 남기세요. |
+| `fun printLine` (괄호 없이 정의) | 함수를 만들 때도 괄호가 필요해요. → `fun printLine()` |
 
 ## 연습 문제 정답
 
@@ -207,3 +293,89 @@ fun main() {
 ```
 
 반복문 안에서도 함수를 호출할 수 있어요!
+
+### 연습 5. 카운트다운 함수
+
+```kotlin
+fun countdown() {
+    for (i in 3 downTo 1) {
+        println(i)
+    }
+    println("발사!")
+}
+
+fun main() {
+    println("1번 로켓")
+    countdown()
+    println("2번 로켓")
+    countdown()
+}
+```
+
+### 연습 6. 실행 순서 예측하기
+
+```kotlin
+fun stepB() {
+    println("B")
+}
+
+fun stepA() {
+    println("A 시작")
+    stepB()
+    println("A 끝")
+}
+
+fun main() {
+    println("main 시작")
+    stepA()
+    stepB()
+    println("main 끝")
+}
+```
+
+실행 결과:
+
+```
+main 시작
+A 시작
+B
+A 끝
+B
+main 끝
+```
+
+해석: `stepA()` 안에서 `stepB()`를 부르면 B를 출력하고 **`stepA`로 돌아와서** "A 끝"을 출력해요. 그다음 `main`으로 돌아와서 `stepB()`를 한 번 더 불러요.
+
+### 연습 7. 에러 고치기
+
+```kotlin
+// ❌ 틀린 코드
+fun showTitle {
+    println("== 제목 ==")
+}
+
+fun showTitle() {
+    println("** 제목 **")
+}
+
+fun main() {
+    showtitle()
+}
+```
+
+```kotlin
+// ✅ 고친 코드
+fun showTitle() {
+    println("== 제목 ==")
+}
+
+fun main() {
+    showTitle()
+}
+```
+
+| 틀린 곳 | 이유 | 고친 방법 |
+| --- | --- | --- |
+| `fun showTitle {` | 함수를 만들 때 괄호가 빠졌어요. | `fun showTitle() {` |
+| `showTitle`을 두 번 만듦 | `conflicting overloads` | 하나만 남겨요. |
+| `showtitle()` | 대소문자가 달라요. `unresolved reference` | `showTitle()` |

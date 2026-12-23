@@ -177,6 +177,66 @@ fun main() {
 }
 ```
 
+## 더 다듬기 1. 결과를 깔끔하게 보여 주기
+
+지금 계산기는 `12 * 3`의 결과를 `36.0`으로 보여 줘요. 정수로 딱 떨어지면 `36`, 소수면 `3.33`처럼 보여 주면 더 자연스럽겠죠?
+
+```kotlin
+fun formatResult(x: Double): String {
+    return if (x % 1.0 == 0.0) {
+        x.toInt().toString()     // 36.0 → "36"
+    } else {
+        "%.2f".format(x)         // 3.3333... → "3.33"
+    }
+}
+```
+
+| 조각 | 뜻 |
+| --- | --- |
+| `x % 1.0` | 1로 나눈 나머지 = **소수점 아래 부분**이에요. `36.0 % 1.0`은 `0.0`, `3.5 % 1.0`은 `0.5` |
+| `x.toInt().toString()` | 08장: 정수로 바꾼 뒤 문자열로 |
+| `"%.2f".format(x)` | 05장: 소수점 둘째 자리까지 |
+
+`main`의 출력 줄을 이렇게 바꾸면 돼요.
+
+```kotlin
+println("결과: ${formatResult(a)} $op ${formatResult(b)} = ${formatResult(result)}")
+// 결과: 12 * 3 = 36
+// 결과: 10 / 3 = 3.33
+```
+
+이렇게 **보여 주는 일만 하는 함수**를 따로 두면, 나중에 표시 방식을 바꿀 때 이 함수만 고치면 돼요. (16장: 고칠 곳은 한 곳)
+
+## 더 다듬기 2. `y/n` 을 너그럽게 받기
+
+사용자가 `N`(대문자)이나 ` n `(띄어쓰기 포함)을 입력하면 지금 계산기는 종료되지 않아요. 07장의 `trim()`과 06장의 `lowercase()`를 이어 붙이면 해결돼요.
+
+```kotlin
+print("계속할까요? (y/n): ")
+val answer = readln().trim().lowercase()
+if (answer == "n") {
+    println("계산기를 종료합니다.")
+    break
+}
+```
+
+`" N "` → `trim()` → `"N"` → `lowercase()` → `"n"` 이 돼서 종료돼요.
+
+## 더 다듬기 3. 직접 테스트해 보기
+
+프로그램을 다 만들었으면 **일부러 이상한 값을 넣어 보는 것**이 중요해요. 아래 표를 하나씩 해 보고 결과를 확인하세요.
+
+| 입력 | 기대하는 결과 |
+| --- | --- |
+| `12`, `*`, `3` | `36` (또는 `36.0`) |
+| `10`, `/`, `4` | `2.5` (또는 `2.50`) |
+| `10`, `/`, `0` | 0으로 나눌 수 없어요! |
+| `5`, `^`, `2` | 지원하지 않는 연산자예요! |
+| 계속할까요?에 `N` | (다듬기 2를 했다면) 종료 |
+| 숫자 자리에 `abc` | `NumberFormatException`으로 멈춰요. (25장 `toDoubleOrNull()`로 해결해요) |
+
+> 💡 실무 개발자도 이렇게 "정상 입력, 경계 입력(0), 잘못된 입력"을 나눠서 확인해요. 이걸 **테스트**라고 해요.
+
 ## 1~20장 졸업 체크리스트
 
 이 계산기를 **보지 않고** 처음부터 혼자 만들 수 있다면 2부·3부를 완전히 이해한 거예요!
@@ -307,3 +367,69 @@ fun main() {
 연산자 (+, -, *, /, 끝내려면 q): q
 최종 결과: 30.0
 ```
+
+### 연습 5. 결과를 깔끔하게 보여 주기
+
+```kotlin
+fun formatResult(x: Double): String {
+    return if (x % 1.0 == 0.0) {
+        x.toInt().toString()
+    } else {
+        "%.2f".format(x)
+    }
+}
+
+fun main() {
+    println(formatResult(36.0))       // 36
+    println(formatResult(10.0 / 3))   // 3.33
+    println(formatResult(2.5))        // 2.50
+}
+```
+
+계산기의 `main`에서는 결과 출력 줄을 `println("결과: ${formatResult(a)} $op ${formatResult(b)} = ${formatResult(result)}")`로 바꾸면 돼요.
+
+### 연습 6. 거듭제곱 `^` 추가하기
+
+```kotlin
+fun power(base: Double, exponent: Int): Double {
+    var result = 1.0
+    for (i in 1..exponent) {
+        result *= base
+    }
+    return result
+}
+
+fun calculate(a: Double, op: String, b: Double): Double {
+    return when (op) {
+        "+" -> a + b
+        "-" -> a - b
+        "*" -> a * b
+        "/" -> a / b
+        "^" -> power(a, b.toInt())   // 새로 추가
+        else -> 0.0
+    }
+}
+
+fun main() {
+    println(calculate(2.0, "^", 10.0))   // 1024.0
+    println(calculate(3.0, "^", 2.0))    // 9.0
+}
+```
+
+18장 연습 2의 `power`를 `Double`용으로 바꿔서 재사용했어요. `b`는 `Double`이라 `toInt()`로 바꿔서 넘겨요. (08장)
+`readOperator`의 안내 문구와 연산자 검사에도 `^`를 추가하는 걸 잊지 마세요.
+
+### 연습 7. 종료 입력을 너그럽게
+
+```kotlin
+fun wantsToQuit(answer: String) = answer.trim().lowercase() == "n"
+
+fun main() {
+    println(wantsToQuit("n"))     // true
+    println(wantsToQuit(" N "))   // true
+    println(wantsToQuit("y"))     // false
+}
+```
+
+계산기의 `main`에서는 `if (readln() == "n")`을 `if (wantsToQuit(readln()))`으로 바꾸면 돼요.
+`is...`처럼 질문 모양의 이름(`wantsToQuit`, 그만두고 싶은가?)을 지으면 `if`문이 문장처럼 읽혀요.

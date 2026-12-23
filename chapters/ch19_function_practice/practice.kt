@@ -32,6 +32,11 @@
 // }
 
 
+// ----- [따라 쓰기 5] 오버로딩 (main 바깥) -----
+// fun area(side: Int) = side * side
+// fun area(width: Int, height: Int) = width * height
+
+
 // ==================== 연습 문제: 함수 만드는 곳 ====================
 
 
@@ -51,6 +56,11 @@ fun main() {
     // val avg = average(korean, english, math)
     // println("평균: $avg")
     // println("학점: ${grade(avg)}")
+
+
+    // ----- [따라 쓰기 6] 오버로딩된 함수 호출하기 (main 안) -----
+    // println(area(4))
+    // println(area(3, 5))
 
 
     // ==================== 연습 문제: 함수 호출하는 곳 ====================
@@ -77,6 +87,19 @@ fun main() {
     //          - totalPrice(price, count): 합계를 돌려줌
     //          - discount(total): 합계가 50000원 이상이면 10% 할인 금액, 아니면 0
     //          - printReceipt(total, discountAmount): 합계, 할인, 결제 금액 출력
+
+
+    // [연습 5] 따라 쓰기 1의 isEven, square 를 재사용해서 두 함수를 한 줄 함수로 만드세요.
+    //          isOdd(n): 홀수인지 (isEven 을 뒤집기) / sumOfSquares(a, b): a 의 제곱 + b 의 제곱
+    //          isOdd(7) → true, sumOfSquares(3, 4) → 25
+
+
+    // [연습 6] 따라 쓰기 5의 area 두 개에 더해서, 반지름(Double)을 받아 원의 넓이를 돌려주는
+    //          area(radius: Double) 를 하나 더 만들고 area(2.0) 을 출력해 보세요. (정답: 12.56)
+
+
+    // [연습 7] 한 단을 출력하는 printDan(dan) 함수와, from 단부터 to 단까지 printDan 을 부르는
+    //          printTable(from, to) 함수를 만들고, printTable(2, 3) 을 호출해 보세요.
 
 
 }
