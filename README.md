@@ -255,7 +255,7 @@ kotlin-practice/
 ├── libs/            ← 코루틴 라이브러리 (35~36장에서 사용)
 ├── web/             ← 🌐 교재 웹사이트 (React + Vite) + 내 PC 실행기(web/runner). 자세한 건 web/README.md
 ├── main.kt          ← 기초 문법 한눈에 보기 (요약본)
-├── .editorconfig    ← 코드 스타일 설정 (들여쓰기 4칸 등)
-├── .gitignore       ← 깃에 올리지 않을 파일 목록 (컴파일한 *.jar)
+├── .editorconfig    ← 편집기 저장 방식 설정 (UTF-8, 들여쓰기 칸 수 등)
+├── .gitignore       ← 깃에 올리지 않을 파일 목록 (컴파일한 *.jar, 운영체제·편집기 파일)
 └── LICENSE          ← 라이선스 전문 (CC BY-NC 4.0)
 ```
