@@ -34,6 +34,7 @@ web/
 ├── runner/             ← 내 PC 실행기 (Node.js 기본 기능만 써요)
 │   ├── server.mjs      ← 127.0.0.1:8787 에서 요청을 받아요
 │   └── kotlin.mjs      ← kotlinc 로 컴파일하고 java 로 실행해요
+├── public/og.png       ← 링크 미리보기 이미지 (1200×630)
 └── public/content/     ← 빌드할 때 만들어져요 (git 에는 안 올라가요)
 ```
 
@@ -172,6 +173,7 @@ Mac 내용...
    - `scripts/build-content.mjs` 의 `REPO_URL` (설명서 안 링크가 여는 GitHub 주소)
    - `runner/server.mjs` 의 `ALLOWED_ORIGINS` (실행기가 허용하는 사이트 주소. 고치지 않고 `RUNNER_ORIGINS` 로 더해도 돼요)
    - `src/App.jsx` 아래 라이선스 표시, `src/components/Guide.jsx` 의 저장소 링크
+   - `index.html` 의 `og:image` (링크 미리보기 이미지 주소. 이미지는 `public/og.png`)
 5. `main` 에 푸시하면 **Actions** 탭에서 배포가 돌아요. 끝나면 `https://내아이디.github.io/저장소-이름/` 에서 열려요.
 
 교재와 사이트 코드는 [CC BY-NC 4.0](../LICENSE) 을 따라요. 포크해서 쓸 때도 원본 출처를 밝혀 주세요.
