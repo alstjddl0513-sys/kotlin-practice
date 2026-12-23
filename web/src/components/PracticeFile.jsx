@@ -23,7 +23,7 @@ export default function PracticeFile({ chapter }) {
     a.href = url;
     a.download = "practice.kt";
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000); // 내려받기가 시작된 뒤에 해제해요
   };
 
   return (

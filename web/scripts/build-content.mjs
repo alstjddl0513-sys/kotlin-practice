@@ -23,6 +23,8 @@ const testsPath = path.resolve(here, "../problems/tests.json");
 // 채점 데이터 (npm run tests 로 만들어요). 없으면 채점 없이 보기만 해요.
 const judgeData = fs.existsSync(testsPath) ? JSON.parse(fs.readFileSync(testsPath, "utf8")) : {};
 
+const REPO_URL = "https://github.com/alstjddl0513-sys/kotlin-practice";
+
 const PARTS = [
   { id: 0, name: "0부. 준비", range: [0, 0], tool: "—" },
   { id: 1, name: "1부. 첫걸음", range: [1, 10], tool: "VS Code" },
@@ -96,6 +98,16 @@ function makeMarkdown() {
     const m = href.match(/(?:^|\/)ch(\d\d)_[a-z_]+\/explanation\.md/);
     if (m) {
       token.attrSet("href", `#/ch/${Number(m[1])}`);
+    } else if (href.startsWith("#")) {
+      // 같은 문서 안의 제목으로 가는 링크: 주소(#/ch/N)는 그대로 두고 그 제목으로 스크롤해요 (App.jsx)
+      token.attrSet("href", `#/ch/${env.n}`);
+      token.attrSet("data-anchor", decodeURIComponent(href.slice(1)));
+    } else if (!/^[a-z]+:/i.test(href)) {
+      // 교재 폴더 안의 다른 파일(예: ../../libs/README.md)은 GitHub 에서 열어요
+      const file = path.posix.normalize(path.posix.join("chapters", env.dir, href));
+      token.attrSet("href", `${REPO_URL}/blob/main/${file}`);
+      token.attrSet("target", "_blank");
+      token.attrSet("rel", "noopener noreferrer");
     } else if (/^https?:/.test(href)) {
       token.attrSet("target", "_blank");
       token.attrSet("rel", "noopener noreferrer");
@@ -112,8 +124,9 @@ function makeMarkdown() {
 
 const md = makeMarkdown();
 
-function renderMarkdown(src) {
-  const env = {};
+// env: { n, dir } 어느 장의 글인지 (링크 바꿀 때 써요)
+function renderMarkdown(src, ctx) {
+  const env = { ...ctx };
   let html = md.render(src, env);
   // 💡, ⚠️, 📱 로 시작하는 인용문은 알림 상자로 꾸며요
   html = html.replace(/<blockquote>\s*<p>(💡|⚠️|📱)/g, (_, icon) => {
@@ -142,7 +155,7 @@ for (const dir of dirs) {
   const { titleLine, explanation, answers } = splitExplanation(explanationSrc);
   const fullTitle = titleLine.replace(/^#\s*/, "").trim();
   const title = fullTitle.replace(/^Chapter\s*\d+\.\s*/, "").replace(/`/g, "").trim();
-  const { html, toc } = renderMarkdown(explanation);
+  const { html, toc } = renderMarkdown(explanation, { n, dir });
   const parsed = parsePractice(practiceSrc);
   const follows = parsed.follows.map((f) => ({ ...f, codeHtml: highlight(f.code, "kotlin") }));
   const exercises = parsed.exercises;
@@ -155,7 +168,7 @@ for (const dir of dirs) {
       challenge: ex.text.includes("(도전)"),
       experiment: ex.text.includes("(실험)"),
       answerTitle: answer ? answer.heading : null,
-      answerHtml: answer ? renderMarkdown(answer.src).html : null,
+      answerHtml: answer ? renderMarkdown(answer.src, { n, dir }).html : null,
       judge: judgeData[`${n}-${ex.n}`] || null,
     };
   });

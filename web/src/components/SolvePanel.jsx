@@ -76,7 +76,8 @@ export default function SolvePanel({ chapter, k, progress, mark }) {
       editor.current.showDiagnostics([]);
       try {
         const data = await judgeCode({ code: text, inputs: tests.map((t) => t.input), label: `${id}${mode === "sample" ? " 예제" : " 제출"}` });
-        editor.current.showDiagnostics(data.compile?.diagnostics || []);
+        // 채점 중에 다른 화면으로 가도 결과는 저장되게, 편집기는 있을 때만 건드려요.
+        editor.current?.showDiagnostics(data.compile?.diagnostics || []);
         if (data.status !== "ok") {
           setReport({ mode, status: data.status, compile: data.compile, rows: [] });
           if (mode === "submit" && progress.judge?.[id] !== "ac") mark("judge", id, "tried");

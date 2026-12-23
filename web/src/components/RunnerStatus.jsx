@@ -47,6 +47,21 @@ export function RunnerStatus({ runner, onRetry }) {
       </div>
     );
   }
+  if (runner.state === "forbidden") {
+    return (
+      <div className="runner-help">
+        <h3>실행기는 켜졌는데, 이 사이트 주소를 허용하지 않았어요</h3>
+        <p>
+          실행기는 정해진 주소(교재 사이트, localhost:5173·4173)에서 온 요청만 받아요. 지금 주소는{" "}
+          <code>{runner.origin}</code> 이에요. 이 주소에서 쓰려면 실행기를 닫고(Ctrl + C) 아래처럼 다시 켜 주세요.
+        </p>
+        <pre className="code lang-shell">
+          <code>{`# PowerShell\n$env:RUNNER_ORIGINS="${runner.origin}"; npm run runner\n# macOS·Linux\nRUNNER_ORIGINS="${runner.origin}" npm run runner`}</code>
+        </pre>
+        <button className="button small" onClick={onRetry}>다시 확인</button>
+      </div>
+    );
+  }
   return (
     <div className="runner-help">
       <h3>내 PC 실행기를 켜 주세요</h3>

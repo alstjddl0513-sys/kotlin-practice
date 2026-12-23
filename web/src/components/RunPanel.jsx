@@ -55,7 +55,7 @@ export default function RunPanel({ chapter }) {
     try {
       const data = await runCode({ code: text, stdin, label: `${n}장` });
       setResult(data);
-      editor.current.showDiagnostics(data.compile?.diagnostics || []);
+      editor.current?.showDiagnostics(data.compile?.diagnostics || []);
       if (runner.state !== "online") recheck();
     } catch (e) {
       setResult(null);

@@ -17,7 +17,12 @@ function indentAfter(target, pos) {
 }
 
 export default function TypingPractice({ target, best, onFinish, onClose }) {
-  const goal = target.replace(/\s+$/, "");
+  // 줄 끝 빈칸은 눈에 안 보여서 따라 칠 수 없으니 지워 둬요.
+  const goal = target
+    .split("\n")
+    .map((l) => l.replace(/\s+$/, ""))
+    .join("\n")
+    .replace(/\s+$/, "");
   const [typed, setTyped] = useState("");
   const [errors, setErrors] = useState(0);
   const [startedAt, setStartedAt] = useState(null);
@@ -25,27 +30,35 @@ export default function TypingPractice({ target, best, onFinish, onClose }) {
   const [notice, setNotice] = useState(null);
   const [composing, setComposing] = useState(false);
   const input = useRef(null);
+  // 오타를 이미 검사한 글자 수. 한글은 조합이 끝난 뒤에 검사해요.
+  const checked = useRef(0);
+  const errorCount = useRef(0);
 
   useEffect(() => {
     input.current?.focus();
   }, []);
 
-  // 새로 들어온 글자 중 틀린 것을 세요. (한글 조합 중에는 세지 않아요)
-  const countErrors = (prev, next) => {
-    let wrong = 0;
-    for (let i = prev.length; i < next.length; i++) if (next[i] !== goal[i]) wrong++;
-    return wrong;
-  };
-
-  const update = (next, { isComposing = composing } = {}) => {
+  const update = (raw, { isComposing = composing } = {}) => {
     if (result) return;
+    let next = raw;
+    // 한글 조합 중에 Enter 를 쳐서 줄이 바뀐 경우에도 들여쓰기를 넣어 줘요.
+    if (next.length === typed.length + 1 && next.endsWith("\n") && next.startsWith(typed)) {
+      next += indentAfter(goal, typed.length);
+    }
     if (!startedAt && next) setStartedAt(Date.now());
-    if (!isComposing && next.length > typed.length) setErrors((e) => e + countErrors(typed, next));
+
+    // 지운 만큼은 다시 검사해요.
+    if (next.length < checked.current) checked.current = next.length;
+    // 조합 중인 마지막 글자는 빼고, 새로 확정된 글자만 검사해요.
+    const settled = isComposing ? next.length - 1 : next.length;
+    for (let i = checked.current; i < settled; i++) if (next[i] !== goal[i]) errorCount.current++;
+    if (settled > checked.current) checked.current = settled;
+    setErrors(errorCount.current);
     setTyped(next);
+
     if (!isComposing && next.replace(/\s+$/, "") === goal) {
       const ms = Date.now() - (startedAt || Date.now());
-      const errs = errors + (next.length > typed.length ? countErrors(typed, next) : 0);
-      const r = { ms, errors: errs };
+      const r = { ms, errors: errorCount.current };
       setResult({ ...r, record: !best || ms < best.ms });
       onFinish(r);
     }
@@ -63,6 +76,8 @@ export default function TypingPractice({ target, best, onFinish, onClose }) {
   };
 
   const restart = () => {
+    checked.current = 0;
+    errorCount.current = 0;
     setTyped("");
     setErrors(0);
     setStartedAt(null);

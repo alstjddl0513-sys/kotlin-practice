@@ -19,6 +19,20 @@ export default function App() {
     loadIndex().then(setIndex, (e) => setError(e.message));
   }, []);
 
+  // 설명서 안의 "같은 문서 안 제목" 링크(data-anchor)는 주소를 바꾸지 않고 그 제목으로 스크롤해요
+  useEffect(() => {
+    const onClick = (e) => {
+      const link = e.target.closest?.("a[data-anchor]");
+      if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const target = document.getElementById(link.dataset.anchor);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   // 다른 화면으로 가면 모바일 메뉴는 닫아요
   useEffect(() => setMenuOpen(false), [route.page, route.n]);
 

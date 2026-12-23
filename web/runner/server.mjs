@@ -95,13 +95,19 @@ const server = http.createServer(async (req, res) => {
 
   const origin = req.headers.origin;
   const allowed = origin && ALLOWED_ORIGINS.has(origin) ? origin : null;
+  const url = new URL(req.url, `http://${host}`);
+
   if (origin && !allowed) {
     log(`거절: 허용되지 않은 사이트(${origin})에서 온 요청`);
-    send(res, 403, { error: "origin_not_allowed" });
+    if (req.method === "GET" && url.pathname === "/health") {
+      // 상태 확인에만 "허용되지 않았다"는 사실을 알려 줘서, 사이트가 "꺼짐" 대신 정확한 안내를 보여 주게 해요.
+      // 코드 실행(/run, /judge)은 여전히 막혀 있어요.
+      send(res, 200, { ok: false, allowed: false, version: VERSION }, origin);
+    } else {
+      send(res, 403, { error: "origin_not_allowed" });
+    }
     return;
   }
-
-  const url = new URL(req.url, `http://${host}`);
 
   if (req.method === "OPTIONS") {
     res.writeHead(204, {

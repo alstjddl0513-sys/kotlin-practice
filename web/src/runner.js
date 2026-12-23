@@ -9,6 +9,7 @@ export async function checkRunner() {
     const res = await fetch(`${runnerUrl()}/health`, { cache: "no-store" });
     if (!res.ok) return { state: "error", message: `실행기가 ${res.status} 응답을 보냈어요.` };
     const info = await res.json();
+    if (info.allowed === false) return { state: "forbidden", origin: location.origin };
     if (!info.ok) return { state: "no-kotlin", info };
     return { state: "online", info };
   } catch {

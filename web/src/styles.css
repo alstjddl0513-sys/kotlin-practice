@@ -1994,3 +1994,9 @@ pre.code.lang-output {
     scroll-behavior: auto !important;
   }
 }
+
+/* 제목으로 이동할 때 위쪽 고정 막대(주소줄 + 탭)에 가리지 않게 */
+.prose h2,
+.prose h3 {
+  scroll-margin-top: calc(var(--topbar-h) + 80px);
+}

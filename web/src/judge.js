@@ -3,7 +3,7 @@
 //
 // 판정
 //   ac        맞았습니다          출력이 똑같아요 (줄 끝 빈칸, 마지막 빈 줄은 무시)
-//   ac_loose  맞았습니다          입력 안내 문구("이름: ")나 띄어쓰기만 달라요
+//   ac_loose  맞았습니다          입력 안내 문구("이름: "), 줄 안의 띄어쓰기, 빈 줄만 달라요
 //   numbers   거의 맞았어요        숫자는 모두 같은데 문장 표현이 달라요
 //   wa        틀렸습니다
 
@@ -97,7 +97,14 @@ function stripPrompts(output, prompts) {
   return out;
 }
 
-const squash = (s) => s.replace(/\s+/g, "");
+// 줄 나눔은 그대로 보고, 줄 안의 띄어쓰기와 빈 줄만 무시해요.
+// (2-2 "두 줄로 출력" 같은 문제는 한 줄로 쓰면 틀려야 하니까요)
+const looseLines = (s) =>
+  s
+    .split("\n")
+    .map((l) => l.replace(/\s+/g, ""))
+    .filter(Boolean)
+    .join("\n");
 const numbersOf = (s) => (s.match(/-?\d+(?:\.\d+)?/g) || []).join(" ");
 
 export function compareOutput(expected, actual, { expectedPrompts = [], userPrompts = [] } = {}) {
@@ -107,7 +114,7 @@ export function compareOutput(expected, actual, { expectedPrompts = [], userProm
   // 내 코드의 문구 중 ${...} 가 들어간 건 너무 넓게 지울 수 있어서 빼요. (정답 쪽 문구는 미리 확인해 뒀어요)
   const safeUser = userPrompts.filter((p) => !/\$[{A-Za-z_]/.test(p));
   const prompts = [...new Set([...expectedPrompts, ...safeUser])];
-  if (squash(stripPrompts(e, prompts)) === squash(stripPrompts(a, prompts))) return "ac_loose";
+  if (looseLines(stripPrompts(e, prompts)) === looseLines(stripPrompts(a, prompts))) return "ac_loose";
   const en = numbersOf(stripPrompts(e, prompts));
   if (en && en === numbersOf(stripPrompts(a, prompts))) return "numbers";
   return "wa";
