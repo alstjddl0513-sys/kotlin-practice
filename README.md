@@ -7,6 +7,7 @@ Kotlin 문법을 공부하고 연습하는 저장소입니다.
 ```
 kotlin-practice/
 ├── chapters/        ← 📘 왕초보 따라쓰기 교재 (챕터별 설명서 + 연습장)
+├── libs/            ← 코루틴 라이브러리 (35~36장에서 사용)
 ├── main.kt          ← 기초 문법 한눈에 보기 (요약본)
 ├── .editorconfig    ← 코드 스타일 설정 (들여쓰기 4칸 등)
 └── .gitignore       ← 깃에 올리지 않을 파일 목록 (*.jar)
@@ -15,6 +16,10 @@ kotlin-practice/
 ## 📘 왕초보 따라쓰기 교재
 
 [chapters/](chapters/README.md) 폴더에 챕터별 교재가 있어요. 챕터마다 설명서(`explanation.md`)와 연습장(`practice.kt`)이 짝을 이뤄요.
+
+- **기초편 (1~30장)**: 프로그래밍을 처음 하는 사람을 위한 코틀린 기초
+- **안드로이드 심화편 (31~44장)**: 안드로이드에 필요한 코틀린 심화 + Jetpack Compose 앱 만들기
+
 공부 방법과 전체 목차는 [chapters/README.md](chapters/README.md)를 보세요.
 
 ## 실행 방법

@@ -1,0 +1,268 @@
+# Chapter 37. Android Studio와 첫 앱
+
+> 📱 드디어 **진짜 안드로이드 앱**을 만들어요! 37장부터는 VS Code가 아니라 **Android Studio**에서 실습해요.
+
+## 이번 장에서 배울 것
+
+- Android Studio로 프로젝트 만들고 실행하기
+- 안드로이드 프로젝트의 구조
+- 화면을 코드로 그리는 **Jetpack Compose**의 기본: `@Composable`, `Text`, `@Preview`
+
+## 1. 준비물: Android Studio
+
+**Android Studio**는 구글이 만든 안드로이드 앱 개발 프로그램이에요.
+아직 없다면 [developer.android.com/studio](https://developer.android.com/studio)에서 내려받아 설치하세요. (설치할 때 나오는 옵션은 모두 기본값으로 두면 돼요)
+
+## 2. 새 프로젝트 만들기 ⭐ 이 설정 그대로 해 주세요
+
+1. Android Studio를 열고 **New Project**를 눌러요.
+2. **Phone and Tablet** → **Empty Activity**를 고르고 **Next**
+   (Empty **Views** Activity가 아니라, 그냥 **Empty Activity**예요. 아이콘에 Compose 로고가 있어요)
+3. 아래처럼 입력해요.
+
+| 항목 | 입력할 값 | 설명 |
+| --- | --- | --- |
+| Name | `KotlinPractice` | 앱 이름 |
+| Package name | `com.example.kotlinpractice` | 앱의 고유 주소. **연습장 파일과 똑같아야 해요!** |
+| Save location | 원하는 폴더 | 이 저장소 폴더 **바깥**에 만드는 걸 추천해요 |
+| Minimum SDK | API 24 | 이 버전 이상의 안드로이드 폰에서 돌아가요 |
+| Build configuration language | Kotlin DSL | 기본값 그대로 |
+
+4. **Finish**를 누르면 프로젝트가 만들어져요.
+   처음에는 필요한 파일을 내려받느라 **몇 분** 걸려요. 화면 아래 진행 막대가 사라질 때까지 기다리세요.
+
+> 37~44장은 모두 이 **KotlinPractice 프로젝트 하나**로 실습해요. 챕터마다 `MainActivity.kt` 내용을 바꿔 가며 공부해요.
+
+## 3. 앱 실행하기
+
+### 에뮬레이터(가상 폰) 만들기
+
+1. 오른쪽 세로 메뉴에서 **Device Manager** (폰 모양 아이콘)를 열어요.
+2. **+** → **Create Virtual Device** → **Pixel** 아무거나 고르고 **Next**
+3. 시스템 이미지(안드로이드 버전)는 맨 위의 추천 버전을 내려받고 **Finish**
+
+### 실행
+
+화면 위쪽의 초록색 **▶ (Run)** 버튼을 눌러요. 가상 폰이 켜지고 앱이 실행돼요.
+
+```
+Hello Android!
+```
+
+이 글자가 보이면 성공이에요! 🎉
+
+> 💡 진짜 폰으로 실행하려면 폰의 **개발자 옵션 → USB 디버깅**을 켜고 USB로 연결하면 돼요.
+
+## 4. 프로젝트 구조
+
+왼쪽 Project 창에서 이 파일들을 찾아보세요. (창 위쪽이 **Android** 보기로 되어 있어야 보기 편해요)
+
+```
+app
+├── manifests
+│   └── AndroidManifest.xml      ← 앱의 신분증 (이름, 아이콘, 첫 화면)
+├── kotlin+java
+│   └── com.example.kotlinpractice
+│       ├── MainActivity.kt      ← ⭐ 우리가 코드를 쓸 곳
+│       └── ui.theme             ← 색상, 글꼴 같은 디자인 설정
+└── res                          ← 그림, 아이콘, 문자열 같은 자원
+Gradle Scripts
+└── build.gradle.kts (Module :app)  ← 앱 설정과 사용하는 라이브러리 목록
+```
+
+지금은 **`MainActivity.kt`만** 알면 돼요.
+
+## 5. `MainActivity.kt` 읽어 보기
+
+프로젝트를 만들면 생기는 코드를 조금 단순하게 정리하면 이래요.
+
+```kotlin
+package com.example.kotlinpractice
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+// ... import 여러 줄 ...
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            MaterialTheme {
+                Scaffold { innerPadding ->
+                    Greeting(
+                        name = "Android",
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Text(text = "Hello $name!", modifier = modifier)
+}
+```
+
+처음 보면 복잡하지만, **지금까지 배운 문법**으로 하나씩 읽을 수 있어요!
+
+| 코드 | 뜻 | 배운 곳 |
+| --- | --- | --- |
+| `package com.example.kotlinpractice` | 이 파일이 속한 **주소**예요. 프로젝트의 Package name과 같아야 해요. | 새로 배움 |
+| `import ...` | 다른 곳의 기능을 가져와요. | 35장 |
+| `class MainActivity : ComponentActivity()` | `ComponentActivity`(안드로이드 화면의 기본 틀)를 **상속**받아요. | 29장 |
+| `override fun onCreate(...)` | 화면이 **처음 만들어질 때** 안드로이드가 불러 주는 함수를 재정의해요. 앱의 `main` 같은 곳이에요. | 29장 |
+| `savedInstanceState: Bundle?` | null일 수도 있는 매개변수예요. | 25장 |
+| `setContent { ... }` | 중괄호 안에 **화면에 그릴 내용**을 써요. 뒤에 붙이는 람다예요. | 26장 |
+| `MaterialTheme { }` | 구글의 디자인 규칙(Material Design)을 적용해요. | 새로 배움 |
+| `Scaffold { innerPadding -> }` | 화면의 기본 뼈대예요. `innerPadding`은 상태 표시줄과 겹치지 않게 띄울 **여백**이에요. | 26장 람다 |
+| `Greeting(name = "Android", ...)` | 이름 붙인 인자로 함수를 호출해요. | 18장 |
+| `modifier: Modifier = Modifier` | 기본값이 있는 매개변수예요. (Modifier는 38장에서) | 18장 |
+
+## 6. Jetpack Compose: 화면도 함수로 그려요
+
+**Jetpack Compose**는 화면을 **코틀린 함수**로 그리는 방법이에요.
+
+```kotlin
+@Composable
+fun Greeting(name: String) {
+    Text(text = "Hello $name!")
+}
+```
+
+| 조각 | 뜻 |
+| --- | --- |
+| `@Composable` | "이 함수는 **화면 조각**을 그려요"라는 표시예요. 화면을 그리는 함수에는 꼭 붙여요. |
+| `fun Greeting` | 화면 조각 함수는 **대문자로 시작**하는 게 약속이에요. (클래스처럼) |
+| `Text(text = "...")` | 화면에 **글자**를 그려요. 안드로이드가 미리 만들어 둔 Composable 함수예요. |
+
+**`@Composable` 함수 안에서는 다른 `@Composable` 함수를 부를 수 있어요.** 작은 조각을 모아 큰 화면을 만들어요.
+
+```kotlin
+@Composable
+fun MyScreen() {
+    Greeting("민수")
+    Greeting("영희")
+}
+```
+
+## 7. `Text` 꾸미기
+
+```kotlin
+Text(
+    text = "큰 글자",
+    fontSize = 30.sp,
+    color = Color.Blue,
+    fontWeight = FontWeight.Bold
+)
+```
+
+| 매개변수 | 뜻 | 예 |
+| --- | --- | --- |
+| `text` | 표시할 글자 | `"안녕"` |
+| `fontSize` | 글자 크기. 숫자 뒤에 `.sp`를 붙여요. | `24.sp` |
+| `color` | 글자 색 | `Color.Red`, `Color.Gray` |
+| `fontWeight` | 글자 굵기 | `FontWeight.Bold` |
+
+> `30.sp`는 33장에서 배운 **확장 함수**예요! `Int`에 `sp`라는 기능을 붙여 둔 거예요.
+
+## 8. `@Preview`: 실행하지 않고 미리 보기
+
+```kotlin
+@Preview(showBackground = true)
+@Composable
+fun GreetingPreview() {
+    Greeting("미리보기")
+}
+```
+
+`@Preview`를 붙인 함수는 앱을 실행하지 않아도 **오른쪽 Design 창**(또는 Split 창)에서 바로 모습을 볼 수 있어요.
+코드를 고치면 미리보기도 바로 바뀌어요. (가끔 위쪽의 **Build & Refresh**를 눌러야 해요)
+
+## 연습장 사용법 (37~44장 공통)
+
+1. 이 챕터의 `practice.kt` 내용을 **전부 복사**해요.
+2. Android Studio의 `MainActivity.kt` 내용을 **전부 지우고 붙여 넣어요.**
+3. 따라 쓰기 부분을 **직접 타자로** 입력해요. (이번에는 `practice.kt`를 붙여 넣는 것만 복사예요!)
+4. **▶ Run**으로 실행하거나, `@Preview`로 확인해요.
+
+> ⚠️ 붙여 넣었는데 빨간 줄이 생기면, 프로젝트를 만들 때 Package name을 `com.example.kotlinpractice`로 했는지 확인하세요.
+> 다르게 만들었다면 `practice.kt`의 첫 줄 `package ...`만 내 프로젝트 것으로 바꾸면 돼요.
+
+## 꼭 기억할 것
+
+1. 앱의 시작은 `MainActivity`의 `onCreate`, 화면은 `setContent { }` 안에 그려요.
+2. 화면 조각 함수에는 `@Composable`, 이름은 대문자로 시작
+3. 글자는 `Text(text = "...")`, 크기 `fontSize = 20.sp`, 색 `color = Color.Red`
+4. `@Preview`로 실행하지 않고 미리 볼 수 있어요.
+
+## 자주 하는 실수
+
+| 실수 | 해결 |
+| --- | --- |
+| `@Composable`을 빼먹음 | `@Composable invocations can only happen from the context of a @Composable function` 에러가 나요. 화면 함수에는 꼭 붙이세요. |
+| `fontSize = 30` | 단위가 필요해요. → `30.sp` |
+| 빨간 글씨로 `Unresolved reference: sp` | import가 빠졌어요. 빨간 글자에 커서를 두고 `Alt + Enter` → Import를 누르면 자동으로 추가돼요. |
+| 프로젝트를 만들자마자 빨간 줄이 가득 | 아직 Gradle이 준비 중이에요. 아래 진행 막대가 끝날 때까지 기다리세요. |
+| 미리보기가 안 보임 | 오른쪽 위 **Split** 또는 **Design** 버튼을 누르고, **Build & Refresh** |
+
+> 💡 **`Alt + Enter`는 안드로이드 스튜디오의 만능 키**예요. 빨간 줄이 생기면 일단 눌러 보세요. 대부분 해결 방법을 알려 줘요.
+
+## 연습 문제 정답
+
+### 연습 1. 자기소개 화면
+
+```kotlin
+@Composable
+fun Introduce() {
+    Text(text = "안녕하세요!")
+    Text(text = "저는 김코틀이에요.")
+    Text(text = "안드로이드 개발자가 될 거예요.")
+}
+```
+
+`setContent`의 `Column { }` 안에서 `Introduce()`를 호출해요. (`Column`은 위에서 아래로 쌓아 주는 상자예요. 38장에서 배워요)
+
+### 연습 2. 꾸민 글자
+
+```kotlin
+@Composable
+fun Title() {
+    Text(
+        text = "코틀린 연습장",
+        fontSize = 32.sp,
+        color = Color.Blue,
+        fontWeight = FontWeight.Bold
+    )
+}
+```
+
+### 연습 3. 매개변수가 있는 Composable
+
+```kotlin
+@Composable
+fun ProfileLine(name: String, job: String) {
+    Text(text = "$name - $job", fontSize = 20.sp)
+}
+
+@Composable
+fun Team() {
+    ProfileLine(name = "민수", job = "안드로이드 개발자")
+    ProfileLine(name = "영희", job = "디자이너")
+    ProfileLine(name = "철수", job = "기획자")
+}
+```
+
+### 연습 4. 미리보기 만들기
+
+```kotlin
+@Preview(showBackground = true)
+@Composable
+fun TeamPreview() {
+    Team()
+}
+```
+
+> 미리보기에서 글자가 겹쳐 보이면 정상이에요. `Column`으로 감싸지 않으면 같은 자리에 겹쳐 그려지거든요. 다음 장에서 해결해요!

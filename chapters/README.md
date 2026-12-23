@@ -86,3 +86,34 @@ java -jar out.jar
 | 30 | [최종 프로젝트: 숫자 맞추기 게임](ch30_project_number_game/explanation.md) | ✅ |
 
 🎓 30장까지 끝냈다면 코틀린 기초 졸업이에요! 다음에 공부할 것은 [30장 끝부분](ch30_project_number_game/explanation.md#다음엔-무엇을-공부할까)을 참고하세요.
+
+---
+
+## 📱 안드로이드 심화편
+
+30장까지 마친 다음, 안드로이드 앱 개발자를 목표로 하는 사람을 위한 과정이에요.
+
+- **31~36장**: 지금까지처럼 VS Code에서 실습해요. 35~36장(코루틴)은 실행 명령이 조금 달라요. (각 챕터 안내 참고)
+- **37~44장**: **Android Studio**에서 실습해요. 연습장(`practice.kt`) 내용을 Android Studio 프로젝트의 `MainActivity.kt`에 붙여 넣어서 써요. 자세한 방법은 37장에 있어요.
+
+### 6부. 안드로이드를 위한 코틀린 심화
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 31 | [예외 처리 (`try-catch`, `throw`, `require`)](ch31_exception/explanation.md) | ✅ |
+| 32 | [`enum class`와 `sealed` (화면 상태 나타내기)](ch32_enum_sealed/explanation.md) | ✅ |
+| 33 | [확장 함수와 스코프 함수 (`let`, `apply`, `also`, `run`)](ch33_extension_scope/explanation.md) | ✅ |
+| 34 | [`object`와 `companion object`](ch34_object_companion/explanation.md) | ✅ |
+| 35 | [코루틴 기초 (`launch`, `delay`, `suspend`)](ch35_coroutine_basics/explanation.md) | ✅ |
+| 36 | [코루틴 활용 (`async`, `withContext`, 취소)](ch36_coroutine_advanced/explanation.md) | ✅ |
+
+### 7부. Jetpack Compose로 앱 만들기
+| 챕터 | 주제 | |
+| --- | --- | --- |
+| 37 | [Android Studio와 첫 앱 (`@Composable`, `Text`, `@Preview`)](ch37_android_first_app/explanation.md) | ✅ |
+| 38 | 레이아웃 (`Column`, `Row`, `Box`, `Modifier`) | |
+| 39 | 상태와 버튼 (`remember`, `mutableStateOf`) | |
+| 40 | 입력받기 (`TextField`) | |
+| 41 | 리스트 화면 (`LazyColumn`) | |
+| 42 | 화면 이동 (Navigation) | |
+| 43 | `ViewModel`로 상태 관리하기 | |
+| 44 | 최종 프로젝트: 할 일 앱 | |
