@@ -1,0 +1,376 @@
+# Chapter 30. 최종 프로젝트: 숫자 맞추기 게임
+
+## 이번 장에서 할 것
+
+드디어 마지막 장이에요! 지금까지 배운 것을 모두 써서 **숫자 맞추기 게임**을 만들어요.
+
+| 쓰는 것 | 배운 장 |
+| --- | --- |
+| `when`, `if` | 10~12장 |
+| `while (true)`, `continue`, `break` | 14~15장 |
+| 함수, 반환값 | 16~19장 |
+| `MutableList`, `joinToString` | 22~23장 |
+| `toIntOrNull()`, `Int?` | 25장 |
+| 범위 `in 1..100` | 13장 |
+
+## 게임 규칙
+
+1. 컴퓨터가 1~100 사이의 숫자 하나를 몰래 정해요.
+2. 사용자가 숫자를 입력하면 컴퓨터가 **UP**(더 큰 수) 또는 **DOWN**(더 작은 수)으로 힌트를 줘요.
+3. 맞힐 때까지 반복하고, 몇 번 만에 맞혔는지 알려 줘요.
+4. 여러 판을 할 수 있고, **최고 기록**(가장 적은 시도 횟수)을 기억해요.
+
+## 완성하면 이렇게 동작해요
+
+```
+===== 숫자 맞추기 게임 =====
+1~100 사이 숫자를 맞혀 보세요: 50
+UP!
+1~100 사이 숫자를 맞혀 보세요: 오십
+숫자를 입력해 주세요!
+1~100 사이 숫자를 맞혀 보세요: 75
+DOWN!
+1~100 사이 숫자를 맞혀 보세요: 200
+1부터 100 사이로 입력해 주세요!
+1~100 사이 숫자를 맞혀 보세요: 63
+정답! 3번 만에 맞혔어요.
+입력한 숫자들: 50 → 75 → 63
+최고 기록 달성!
+최고 기록: 3번
+한 판 더? (y/n): n
+게임을 종료합니다. 고마워요!
+```
+
+## 새로 배우는 것: 랜덤 숫자
+
+```kotlin
+val answer = (1..100).random()
+```
+
+`(1..100).random()`은 1부터 100 사이의 숫자 **하나를 무작위로** 골라 줘요. 실행할 때마다 달라져요.
+
+## 프로그램 설계하기
+
+| 함수 | 하는 일 |
+| --- | --- |
+| `readGuess()` | 올바른 숫자(1~100)를 입력할 때까지 묻고, 그 숫자를 돌려줘요. |
+| `playOneGame()` | 한 판을 진행하고, **몇 번 만에 맞혔는지** 돌려줘요. |
+| `main()` | 여러 판을 반복하고, 최고 기록을 관리해요. |
+
+## 단계 1. 안전하게 숫자 입력받기
+
+```kotlin
+fun readGuess(): Int {
+    while (true) {
+        print("1~100 사이 숫자를 맞혀 보세요: ")
+        val guess = readln().toIntOrNull()
+
+        if (guess == null) {
+            println("숫자를 입력해 주세요!")
+            continue
+        }
+        if (guess !in 1..100) {
+            println("1부터 100 사이로 입력해 주세요!")
+            continue
+        }
+        return guess
+    }
+}
+```
+
+### 해석
+
+- `readln().toIntOrNull()` → 숫자가 아니면 `null` (25장)
+- `guess == null`이면 안내하고 `continue`로 **다시 물어봐요.**
+- `guess !in 1..100` → `!in`은 "범위 **안에 없으면**"이에요. (`in`의 반대)
+- 두 검사를 모두 통과해야 `return guess`로 숫자를 돌려주고 함수가 끝나요.
+
+> 💡 첫 번째 `if`를 통과한 뒤에는 코틀린이 `guess`가 null이 아니라는 걸 알아요. 그래서 `guess !in 1..100`을 그냥 쓸 수 있어요. (25장의 스마트 캐스트)
+
+## 단계 2. 한 판 진행하기
+
+```kotlin
+fun playOneGame(): Int {
+    val answer = (1..100).random()
+    val guesses = mutableListOf<Int>()
+
+    while (true) {
+        val guess = readGuess()
+        guesses.add(guess)
+
+        when {
+            guess < answer -> println("UP!")
+            guess > answer -> println("DOWN!")
+            else -> {
+                println("정답! ${guesses.size}번 만에 맞혔어요.")
+                println("입력한 숫자들: ${guesses.joinToString(" → ")}")
+                return guesses.size
+            }
+        }
+    }
+}
+```
+
+### 해석
+
+- `answer` → 이번 판의 정답을 무작위로 정해요.
+- `guesses` → 입력한 숫자를 모두 기록해요. 시도 횟수는 `guesses.size`로 알 수 있어요.
+- `when { }` → 괄호 없는 `when`(12장)으로 크다/작다/같다를 나눠요.
+- 정답이면 `return guesses.size`로 **시도 횟수를 돌려주면서** 함수가 끝나요. `return`은 `while (true)`도 함께 끝내요.
+
+## 단계 3. 여러 판 반복과 최고 기록
+
+```kotlin
+fun main() {
+    println("===== 숫자 맞추기 게임 =====")
+    var bestRecord: Int? = null
+
+    while (true) {
+        val attempts = playOneGame()
+
+        if (bestRecord == null || attempts < bestRecord) {
+            bestRecord = attempts
+            println("최고 기록 달성!")
+        }
+        println("최고 기록: ${bestRecord}번")
+
+        print("한 판 더? (y/n): ")
+        if (readln() != "y") {
+            println("게임을 종료합니다. 고마워요!")
+            break
+        }
+    }
+}
+```
+
+### 해석
+
+- `var bestRecord: Int? = null` → 처음에는 기록이 **없으니까** `null`로 시작해요. 그래서 `Int?`예요.
+- `bestRecord == null || attempts < bestRecord`
+  - 첫 판이면(`null`) → 무조건 최고 기록
+  - 아니면 → 이번 시도 횟수가 더 적을 때만 최고 기록
+  - `||`는 왼쪽이 `true`면 오른쪽을 **검사하지 않아요.** 그래서 null과 비교하는 일이 생기지 않아요.
+- `y`가 아닌 걸 입력하면 `break`로 게임을 끝내요.
+
+## 전체 코드
+
+```kotlin
+fun readGuess(): Int {
+    while (true) {
+        print("1~100 사이 숫자를 맞혀 보세요: ")
+        val guess = readln().toIntOrNull()
+
+        if (guess == null) {
+            println("숫자를 입력해 주세요!")
+            continue
+        }
+        if (guess !in 1..100) {
+            println("1부터 100 사이로 입력해 주세요!")
+            continue
+        }
+        return guess
+    }
+}
+
+fun playOneGame(): Int {
+    val answer = (1..100).random()
+    val guesses = mutableListOf<Int>()
+
+    while (true) {
+        val guess = readGuess()
+        guesses.add(guess)
+
+        when {
+            guess < answer -> println("UP!")
+            guess > answer -> println("DOWN!")
+            else -> {
+                println("정답! ${guesses.size}번 만에 맞혔어요.")
+                println("입력한 숫자들: ${guesses.joinToString(" → ")}")
+                return guesses.size
+            }
+        }
+    }
+}
+
+fun main() {
+    println("===== 숫자 맞추기 게임 =====")
+    var bestRecord: Int? = null
+
+    while (true) {
+        val attempts = playOneGame()
+
+        if (bestRecord == null || attempts < bestRecord) {
+            bestRecord = attempts
+            println("최고 기록 달성!")
+        }
+        println("최고 기록: ${bestRecord}번")
+
+        print("한 판 더? (y/n): ")
+        if (readln() != "y") {
+            println("게임을 종료합니다. 고마워요!")
+            break
+        }
+    }
+}
+```
+
+> 💡 **필승 전략**: 항상 남은 범위의 가운데를 고르면(50 → 25 또는 75 → ...) **최대 7번** 안에 반드시 맞힐 수 있어요.
+> 매번 후보가 절반으로 줄어들기 때문이에요. 이 방법을 **이진 탐색**이라고 하고, 프로그래밍에서 아주 유명한 기법이에요.
+
+## 🎓 졸업 체크리스트
+
+이 게임을 **보지 않고** 혼자 만들 수 있다면 코틀린 기초를 뗀 거예요!
+
+- [ ] 잘못된 입력에도 멈추지 않는 입력 함수를 만들 수 있다. (`toIntOrNull`, `while`, `continue`)
+- [ ] `when`으로 여러 경우를 나눌 수 있다.
+- [ ] 리스트에 값을 모으고 출력할 수 있다.
+- [ ] 값을 돌려주는 함수를 만들고, 그 값을 받아 쓸 수 있다.
+- [ ] `null`로 "아직 값이 없음"을 표현하고 안전하게 다룰 수 있다.
+
+## 다음엔 무엇을 공부할까?
+
+30장까지 끝낸 걸 축하해요! 목표에 따라 다음 단계를 골라 보세요.
+
+| 목표 | 다음에 배울 것 |
+| --- | --- |
+| 안드로이드 앱 개발 | 예외 처리(`try-catch`), 코루틴, Jetpack Compose |
+| 백엔드(서버) 개발 | 예외 처리, 제네릭, 파일 다루기, Spring Boot |
+| 코딩 테스트 | 문자열·리스트 활용, 정렬, 완전 탐색, 이진 탐색 |
+
+## 연습 문제 정답
+
+### 연습 1. 난이도 선택하기
+
+`readGuess`와 `playOneGame`이 최댓값 `max`를 매개변수로 받게 바꿔요.
+
+```kotlin
+fun readGuess(max: Int): Int {
+    while (true) {
+        print("1~$max 사이 숫자를 맞혀 보세요: ")
+        val guess = readln().toIntOrNull()
+        if (guess == null) {
+            println("숫자를 입력해 주세요!")
+            continue
+        }
+        if (guess !in 1..max) {
+            println("1부터 $max 사이로 입력해 주세요!")
+            continue
+        }
+        return guess
+    }
+}
+
+fun playOneGame(max: Int): Int {
+    val answer = (1..max).random()
+    var count = 0
+    while (true) {
+        val guess = readGuess(max)
+        count++
+        when {
+            guess < answer -> println("UP!")
+            guess > answer -> println("DOWN!")
+            else -> {
+                println("정답! ${count}번 만에 맞혔어요.")
+                return count
+            }
+        }
+    }
+}
+
+fun main() {
+    print("난이도 (1: 쉬움, 2: 보통, 3: 어려움): ")
+    val max = when (readln()) {
+        "1" -> 50
+        "3" -> 1000
+        else -> 100
+    }
+    playOneGame(max)
+}
+```
+
+### 연습 2. 기회는 10번까지
+
+```kotlin
+fun playOneGame(): Int? {
+    val answer = (1..100).random()
+    val maxTries = 10
+
+    for (tryNumber in 1..maxTries) {
+        println("[${tryNumber}/${maxTries}번째 기회]")
+        val guess = readGuess()
+        when {
+            guess < answer -> println("UP!")
+            guess > answer -> println("DOWN!")
+            else -> {
+                println("정답! ${tryNumber}번 만에 맞혔어요.")
+                return tryNumber
+            }
+        }
+    }
+
+    println("게임 오버! 정답은 ${answer}였어요.")
+    return null
+}
+
+fun main() {
+    val result = playOneGame()
+    if (result == null) {
+        println("다음엔 꼭 맞혀 봐요!")
+    }
+}
+```
+
+해석 포인트:
+- 횟수가 정해져 있으니 `while` 대신 `for (tryNumber in 1..10)`을 썼어요.
+- 실패하면 시도 횟수가 없으니 `null`을 돌려줘요. 그래서 반환 자료형이 `Int?`예요.
+
+### 연습 3. 가까우면 힌트 주기
+
+```kotlin
+fun hint(guess: Int, answer: Int): String {
+    val diff = if (guess > answer) guess - answer else answer - guess
+    val direction = if (guess < answer) "UP!" else "DOWN!"
+    return if (diff <= 5) "$direction (거의 다 왔어요!)" else direction
+}
+
+fun main() {
+    println(hint(48, 50))   // UP! (거의 다 왔어요!)
+    println(hint(20, 50))   // UP!
+    println(hint(90, 50))   // DOWN!
+}
+```
+
+`playOneGame`의 `when`에서 `println("UP!")`, `println("DOWN!")` 대신 `println(hint(guess, answer))`를 쓰면 돼요.
+
+### 연습 4. (도전) 이름별 기록과 순위표
+
+```kotlin
+data class GameRecord(val name: String, val attempts: Int)
+
+fun printRanking(records: List<GameRecord>) {
+    println("===== 순위표 =====")
+    val sorted = records.sortedBy { it.attempts }
+    for (i in sorted.indices) {
+        println("${i + 1}위: ${sorted[i].name} - ${sorted[i].attempts}번")
+    }
+}
+
+fun main() {
+    val records = mutableListOf<GameRecord>()
+
+    while (true) {
+        print("플레이어 이름: ")
+        val name = readln()
+        val attempts = playOneGame()
+        records.add(GameRecord(name, attempts))
+        printRanking(records)
+
+        print("다른 사람도 할까요? (y/n): ")
+        if (readln() != "y") {
+            break
+        }
+    }
+}
+```
+
+29장의 `data class`와 27장의 `sortedBy`를 함께 썼어요. `playOneGame()`은 본문의 함수를 그대로 써요.

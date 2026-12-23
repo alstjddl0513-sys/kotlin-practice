@@ -33,7 +33,7 @@ java -jar out.jar
 
 ## 전체 목차
 
-✅ 표시는 지금 만들어져 있는 챕터예요.
+제목을 누르면 그 챕터의 설명서가 열려요.
 
 ### 1부. 첫걸음
 | 챕터 | 주제 | |
@@ -70,17 +70,19 @@ java -jar out.jar
 ### 4부. 여러 값 다루기
 | 챕터 | 주제 | |
 | --- | --- | --- |
-| 21 | 배열 (`Array`) | |
-| 22 | 리스트 (`List`) | |
-| 23 | 바꿀 수 있는 리스트 (`MutableList`) | |
-| 24 | `Set`과 `Map` | |
-| 25 | null 안전성 (`?`, `?.`, `?:`) | |
+| 21 | [배열 (`Array`)](ch21_array/explanation.md) | ✅ |
+| 22 | [리스트 (`List`)](ch22_list/explanation.md) | ✅ |
+| 23 | [바꿀 수 있는 리스트 (`MutableList`)](ch23_mutable_list/explanation.md) | ✅ |
+| 24 | [`Set`과 `Map`](ch24_set_map/explanation.md) | ✅ |
+| 25 | [null 안전성 (`?`, `?.`, `?:`, `toIntOrNull`)](ch25_null_safety/explanation.md) | ✅ |
 
 ### 5부. 한 단계 더
 | 챕터 | 주제 | |
 | --- | --- | --- |
-| 26 | 람다 | |
-| 27 | 컬렉션 함수 (`filter`, `map`, `forEach`) | |
-| 28 | 클래스와 객체 | |
-| 29 | `data class`, 상속, 인터페이스 | |
-| 30 | 최종 프로젝트: 숫자 맞추기 게임 | |
+| 26 | [람다](ch26_lambda/explanation.md) | ✅ |
+| 27 | [컬렉션 함수 (`filter`, `map`, `forEach`)](ch27_collection_functions/explanation.md) | ✅ |
+| 28 | [클래스와 객체](ch28_class/explanation.md) | ✅ |
+| 29 | [`data class`, 상속, 인터페이스](ch29_data_class_inheritance/explanation.md) | ✅ |
+| 30 | [최종 프로젝트: 숫자 맞추기 게임](ch30_project_number_game/explanation.md) | ✅ |
+
+🎓 30장까지 끝냈다면 코틀린 기초 졸업이에요! 다음에 공부할 것은 [30장 끝부분](ch30_project_number_game/explanation.md#다음엔-무엇을-공부할까)을 참고하세요.
