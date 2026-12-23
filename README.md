@@ -8,7 +8,7 @@ Kotlin 문법을 공부하고 연습하는 저장소입니다.
 kotlin-practice/
 ├── chapters/        ← 📘 왕초보 따라쓰기 교재 (챕터별 설명서 + 연습장)
 ├── libs/            ← 코루틴 라이브러리 (35~36장에서 사용)
-├── web/             ← 🌐 교재를 웹사이트로 보는 화면 (React + Vite)
+├── web/             ← 🌐 교재 웹사이트 (React + Vite) + 내 PC 실행기(web/runner)
 ├── main.kt          ← 기초 문법 한눈에 보기 (요약본)
 ├── .editorconfig    ← 코드 스타일 설정 (들여쓰기 4칸 등)
 └── .gitignore       ← 깃에 올리지 않을 파일 목록 (*.jar)
@@ -112,6 +112,20 @@ cd web
 npm install
 npm run dev      # 화면에 나오는 주소(http://localhost:5173/kotlin-practice/)를 브라우저로 열기
 ```
+
+### ▶ 코드 실행 (내 PC 실행기)
+
+0~36장에는 **코드 실행** 탭이 있어요. 웹에서 코드를 쓰고 ▶ 실행(Ctrl+Enter)을 누르면 **내 컴퓨터의 kotlinc** 로 컴파일·실행해서 결과를 보여 줘요. 컴파일 에러는 줄 위에 물결 밑줄과 한국어 힌트로 알려 줘요.
+
+```bash
+cd web
+npm install        # 처음 한 번만
+npm run runner     # 실행기 켜기 (창은 켜 둔 채로)
+```
+
+- 실행기는 이 컴퓨터 안(127.0.0.1:8787)에서만, 교재 사이트에서 온 요청만 받아요.
+- 실행 시간은 10초, 출력은 64KB까지예요. `libs/` 의 코루틴 라이브러리도 자동으로 함께 써요.
+- 37~44장(Android)은 Android Studio 에서 실행하세요.
 
 사이트 내용은 `chapters/` 의 `explanation.md`, `practice.kt` 에서 자동으로 만들어져요. 교재를 고치면 사이트도 따라 바뀌어요.
 

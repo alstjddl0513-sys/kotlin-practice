@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { loadChapter } from "../data.js";
 import { chapterHref } from "../router.js";
 import Explanation from "./Explanation.jsx";
 import FollowList from "./FollowList.jsx";
 import ExerciseList from "./ExerciseList.jsx";
 import PracticeFile from "./PracticeFile.jsx";
+
+// 편집기는 무거워서 "코드 실행" 탭을 열 때만 불러와요.
+const RunPanel = lazy(() => import("./RunPanel.jsx"));
 
 export default function ChapterPage({ index, n, tab, progress, toggle, visit }) {
   const [chapter, setChapter] = useState(null);
@@ -45,11 +48,13 @@ export default function ChapterPage({ index, n, tab, progress, toggle, visit }) 
   const followDone = chapter.follows.filter((f) => progress.follows[`${n}-${f.n}`]).length;
   const exerciseDone = chapter.exercises.filter((e) => progress.exercises[`${n}-${e.n}`]).length;
   const isDone = !!progress.chapters[n];
+  const runnable = chapter.tool !== "Android Studio" && /fun\s+main\s*\(/.test(chapter.practice);
 
   const tabs = [
     { id: "explain", label: "설명" },
     { id: "follow", label: "따라 쓰기", count: `${followDone}/${chapter.follows.length}` },
     { id: "exercise", label: "연습 문제", count: `${exerciseDone}/${chapter.exercises.length}` },
+    ...(runnable ? [{ id: "run", label: "코드 실행" }] : []),
     { id: "file", label: "연습장 파일" },
   ];
 
@@ -88,6 +93,17 @@ export default function ChapterPage({ index, n, tab, progress, toggle, visit }) 
         {tab === "exercise" && (
           <ExerciseList chapter={chapter} progress={progress} toggle={toggle} />
         )}
+        {tab === "run" &&
+          (runnable ? (
+            <Suspense fallback={<p className="loading">편집기 불러오는 중...</p>}>
+              <RunPanel chapter={chapter} />
+            </Suspense>
+          ) : (
+            <p className="guide">
+              이 장의 코드는 Android 앱이라 웹에서 실행할 수 없어요. <a href={chapterHref(n, "file")}>연습장 파일</a>을
+              Android Studio 에 붙여 넣어 실행하세요.
+            </p>
+          ))}
         {tab === "file" && <PracticeFile chapter={chapter} />}
       </div>
 
