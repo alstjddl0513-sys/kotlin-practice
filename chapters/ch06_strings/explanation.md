@@ -185,7 +185,7 @@ println("가격: \$5")   // 가격: $5
 val name = "김코틀"
 val age = 20
 val hobby = "게임"
-println("안녕하세요. 저는 ${name}입니다. ${age}살이고, 취미는 ${hobby}예요.")
+println("안녕하세요. 저는 ${name}입니다. ${age}살이고, 취미는 ${hobby}이에요.")
 ```
 
 ### 연습 2. 계산 결과를 템플릿으로 출력

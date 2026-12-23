@@ -344,7 +344,7 @@ class Character(val name: String, var hp: Int) {
         if (hp < 0) {
             hp = 0
         }
-        println("$name 이(가) ${damage}의 피해를 입었다! 남은 HP: $hp")
+        println("${name}이(가) ${damage}의 피해를 입었다! 남은 HP: $hp")
     }
 
     fun isAlive(): Boolean {

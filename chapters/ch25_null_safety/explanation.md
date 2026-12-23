@@ -250,7 +250,7 @@ print("메뉴: ")
 val menu = readln()
 val price = prices[menu]
 if (price != null) {
-    println("${menu}는 ${price}원이에요.")
+    println("${menu}은(는) ${price}원이에요.")
 } else {
     println("없는 메뉴예요.")
 }

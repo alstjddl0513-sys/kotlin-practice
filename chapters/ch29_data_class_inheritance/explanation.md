@@ -367,7 +367,7 @@ open class Shape(val name: String) {
     }
 
     fun describe() {
-        println("$name 의 넓이: ${area()}")
+        println("${name}의 넓이: ${area()}")
     }
 }
 
@@ -394,8 +394,8 @@ fun main() {
 실행 결과:
 
 ```
-원 의 넓이: 12.56
-정사각형 의 넓이: 9.0
+원의 넓이: 12.56
+정사각형의 넓이: 9.0
 ```
 
 `describe()`는 부모에만 있지만, 그 안에서 부르는 `area()`는 **각 자식이 바꾼 버전**으로 실행돼요.

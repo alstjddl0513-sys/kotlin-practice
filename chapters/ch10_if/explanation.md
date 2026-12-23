@@ -339,8 +339,8 @@ if (number % 5 == 0) {
 
 ```kotlin
 // ❌ 틀린 코드
-val score = 75
-if (score >= 60) {
+val myScore = 75
+if (myScore >= 60) {
     val result = "합격"
 } else {
     val result = "불합격"
@@ -350,9 +350,9 @@ println(result)
 
 ```kotlin
 // ✅ 고친 코드
-val score = 75
+val myScore = 75
 var result = "불합격"
-if (score >= 60) {
+if (myScore >= 60) {
     result = "합격"
 }
 println(result)   // 합격

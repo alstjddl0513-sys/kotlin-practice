@@ -271,17 +271,18 @@ fun calculate(a: Double, op: String, b: Double): Double {
 }
 ```
 
-`main`의 검사 부분:
+`main` 안의 검사 부분 (나머지 줄은 그대로예요):
 
 ```kotlin
-fun checkOperator(op: String) {
-    if (op != "+" && op != "-" && op != "*" && op != "/" && op != "%") {   // ③ 허용 목록에 추가
-        println("지원하지 않는 연산자예요!")
-    }
+if (op != "+" && op != "-" && op != "*" && op != "/" && op != "%") {   // ③ 허용 목록에 % 추가
+    println("지원하지 않는 연산자예요!")
+} else if ((op == "/" || op == "%") && b == 0.0) {                      // 0 검사에도 % 추가
+    println("0으로 나눌 수 없어요!")
+} else {
+    val result = calculate(a, op, b)
+    println("결과: $a $op $b = $result")
 }
 ```
-
-0으로 나누기 검사도 `%`에 적용해요: `(op == "/" || op == "%") && b == 0.0`
 
 ### 연습 2. 계산 횟수 세기
 

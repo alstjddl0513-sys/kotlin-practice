@@ -219,6 +219,16 @@ val average = (korean + math).toDouble() / 2
 println("평균: $average")
 ```
 
+### 연습 5. (실험) 숫자 대신 "abc" 입력하기
+
+`abc`를 입력하면 프로그램이 멈추고 이런 에러가 나와요.
+
+```
+Exception in thread "main" java.lang.NumberFormatException: For input string: "abc"
+```
+
+해석: "`abc`라는 입력은 숫자 모양(Number Format)이 아니에요." `toInt()`는 숫자로 바꿀 수 없는 글자를 받으면 이렇게 멈춰요. 25장에서 배우는 `toIntOrNull()`을 쓰면 멈추지 않게 만들 수 있어요.
+
 ### 연습 6. 버리기와 반올림 비교하기
 
 ```kotlin
