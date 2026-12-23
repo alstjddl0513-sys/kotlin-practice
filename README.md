@@ -105,23 +105,13 @@ fun main() {
 교재를 백준·프로그래머스처럼 웹 화면에서 볼 수 있어요. 장마다 **설명 / 따라 쓰기 / 연습 문제 / 연습장 파일** 탭이 있고, 체크한 진도는 브라우저에 저장돼요.
 
 - 온라인: https://alstjddl0513-sys.github.io/kotlin-practice/ (GitHub Pages)
-- 내 PC에서 띄우기 ([Node.js](https://nodejs.org) 필요):
-
-```bash
-cd web
-npm install
-npm run dev      # 화면에 나오는 주소(http://localhost:5173/kotlin-practice/)를 브라우저로 열기
-```
+- 실행·채점·내 PC에서 띄우는 방법은 아래 [🚀 실행 방법](#-실행-방법)에 정리되어 있어요.
 
 ### ▶ 코드 실행 (내 PC 실행기)
 
 0~36장에는 **코드 실행** 탭이 있어요. 웹에서 코드를 쓰고 ▶ 실행(Ctrl+Enter)을 누르면 **내 컴퓨터의 kotlinc** 로 컴파일·실행해서 결과를 보여 줘요. 컴파일 에러는 줄 위에 물결 밑줄과 한국어 힌트로 알려 줘요.
 
-```bash
-cd web
-npm install        # 처음 한 번만
-npm run runner     # 실행기 켜기 (창은 켜 둔 채로)
-```
+실행기를 켜는 방법은 [🚀 실행 방법 2번](#2-웹에서-코드-실행채점-내-pc-실행기)을 보세요.
 
 - 실행기는 이 컴퓨터 안(127.0.0.1:8787)에서만, 교재 사이트에서 온 요청만 받아요.
 - 실행 시간은 10초, 출력은 64KB까지예요. `libs/` 의 코루틴 라이브러리도 자동으로 함께 써요.
@@ -152,9 +142,53 @@ npm run tests      # 정답 코드로 기대 출력 다시 만들기 (교재 정
 
 사이트 내용은 `chapters/` 의 `explanation.md`, `practice.kt` 에서 자동으로 만들어져요. 교재를 고치면 사이트도 따라 바뀌어요.
 
-## 실행 방법
+## 🚀 실행 방법
 
-[Kotlin 컴파일러](https://kotlinlang.org/docs/command-line.html)(`kotlinc`)가 설치되어 있어야 합니다.
+하고 싶은 것에 따라 필요한 준비가 달라요.
+
+| 하고 싶은 것 | 필요한 것 |
+|---|---|
+| 교재 읽기, 진도 체크, 타자 연습 | 브라우저만 있으면 돼요 → [1번](#1-교재-읽기) |
+| 웹에서 코드 실행·채점 | Kotlin + Java + Node.js, 실행기 켜기 → [2번](#2-웹에서-코드-실행채점-내-pc-실행기) |
+| 터미널에서 직접 컴파일·실행 | Kotlin + Java → [3번](#3-터미널에서-직접-실행) |
+| 사이트를 내 PC에서 띄우기 (교재 수정 확인용) | Node.js → [4번](#4-사이트를-내-pc에서-띄우기) |
+
+Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/explanation.md)에 처음부터 정리되어 있어요. Node.js는 [nodejs.org](https://nodejs.org)에서 LTS 버전을 설치하세요.
+
+### 1. 교재 읽기
+
+브라우저에서 **https://alstjddl0513-sys.github.io/kotlin-practice/** 를 열면 바로 읽을 수 있어요. 설치는 필요 없어요.
+
+### 2. 웹에서 코드 실행·채점 (내 PC 실행기)
+
+웹사이트의 코드는 **내 컴퓨터의 Kotlin**으로 실행돼요. 그래서 실행기를 먼저 켜 두어야 해요.
+
+1. VS Code에서 `kotlin-practice` 폴더를 열어요.
+2. 터미널을 열어요 (``Ctrl + ` ``).
+3. 아래 명령어를 입력해요.
+
+   ```bash
+   cd web
+   npm install        # 처음 한 번만
+   npm run runner     # 실행기 켜기
+   ```
+
+4. 터미널에 **"실행기가 켜졌어요"** 가 보이면 사이트로 돌아가요. 저절로 **"내 PC 실행기 연결됨"** 으로 바뀌어요.
+5. 각 장의 **코드 실행** 탭에서 실행하고, **연습 문제 → 풀기 · 채점** 에서 채점해요.
+6. 다 쓰면 터미널에서 `Ctrl + C` 를 눌러 실행기를 꺼요.
+
+**잘 안 될 때**
+
+| 화면에 보이는 것 | 해결 방법 |
+|---|---|
+| "내 PC 실행기를 켜 주세요" | 터미널에서 `npm run runner` 가 켜져 있는지 확인해요. 창을 닫으면 꺼져요. |
+| 브라우저가 "로컬 네트워크(기기) 접근"을 물어봐요 | **허용**을 눌러요. Chrome·Edge를 권장해요. |
+| "Kotlin(kotlinc) 이나 Java 를 찾지 못했어요" | 0장대로 설치한 뒤, 실행기를 껐다가(`Ctrl + C`) 다시 켜요. |
+| "이 사이트 주소를 허용하지 않았어요" | 화면에 나온 명령어로 실행기를 다시 켜요. 예: `$env:RUNNER_ORIGINS="http://localhost:3000"; npm run runner` (PowerShell) |
+
+### 3. 터미널에서 직접 실행
+
+웹 없이 `.kt` 파일을 바로 실행할 수도 있어요.
 
 ```bash
 # 컴파일 (실행 파일 out.jar 생성)
@@ -164,4 +198,18 @@ kotlinc main.kt -include-runtime -d out.jar
 java -jar out.jar
 ```
 
+챕터 연습장도 같은 방법으로 실행해요. 예: `kotlinc chapters/ch01_first_program/practice.kt -include-runtime -d out.jar`
+
 컴파일하면 생기는 `.jar` 파일은 `.gitignore`에 등록되어 있어서 깃에 올라가지 않아요.
+
+### 4. 사이트를 내 PC에서 띄우기
+
+`chapters/` 의 교재를 고친 뒤 사이트에서 어떻게 보이는지 확인할 때만 필요해요.
+
+```bash
+cd web
+npm install        # 처음 한 번만
+npm run dev        # 화면에 나오는 주소(http://localhost:5173/kotlin-practice/)를 브라우저로 열기
+```
+
+코드 실행·채점까지 쓰려면 **다른 터미널**에서 `npm run runner` 도 함께 켜 두세요. `main` 브랜치에 푸시하면 온라인 사이트에도 자동으로 반영돼요.
