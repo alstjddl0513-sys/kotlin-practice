@@ -165,6 +165,7 @@ for (const dir of dirs) {
     return {
       n: ex.n,
       text: ex.text,
+      codeHtml: ex.code ? highlight(ex.code, "kotlin") : null,
       challenge: ex.text.includes("(도전)"),
       experiment: ex.text.includes("(실험)"),
       answerTitle: answer ? answer.heading : null,

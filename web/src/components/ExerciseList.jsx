@@ -20,6 +20,11 @@ function Exercise({ chapterN, exercise, done, judged, onToggle }) {
         {judged === "tried" && <span className="tag">시도함</span>}
       </header>
       <p className="problem">{exercise.text.replace(/^\((도전|실험)\)\s*/, "")}</p>
+      {exercise.codeHtml && (
+        <pre className="code lang-kotlin">
+          <code dangerouslySetInnerHTML={{ __html: exercise.codeHtml }} />
+        </pre>
+      )}
 
       <div className="card-actions">
         <label className="check">

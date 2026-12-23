@@ -139,7 +139,7 @@ class MainActivity : ComponentActivity() {
 // ==================== 연습 문제: Composable 만드는 곳 ====================
 
 // [연습 1] 자기소개 세 줄을 Text 로 보여 주는 Introduce() Composable 을 만들고
-//          위의 setContent 안에서 호출해 보세요.
+//          MainActivity 의 setContent { } 안에서 호출해 보세요.
 
 
 // [연습 2] 32.sp 크기, 파란색, 굵은 글씨로 "코틀린 연습장" 을 보여 주는 Title() 을 만들어 보세요.

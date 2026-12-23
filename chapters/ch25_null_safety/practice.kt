@@ -113,7 +113,7 @@ fun main() {
     //          결과가 null 이면 "나눌 수 없어요" 를 출력해 보세요.
 
 
-    // [연습 8] 키를 Double 로 입력받는 readHeight 함수를 만드세요. (함수는 위쪽 "함수 만드는 곳"에)
+    // [연습 8] 키를 Double 로 입력받는 readHeight 함수를 만드세요. (함수는 main 바깥, 위쪽 "함수 만드는 곳"에)
     //          숫자가 아니거나 0 이하면 "0보다 큰 숫자를 입력해 주세요!" 를 출력하고 다시 물어봐요.
     //          힌트: toDoubleOrNull(), if (height != null && height > 0)
 

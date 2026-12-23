@@ -80,7 +80,7 @@ fun main() {
     //          힌트: price * (100 - rate) / 100
 
 
-    // [연습 7] 아래 코드는 에러가 나요. 주석을 풀고(함수는 위쪽 "함수 만드는 곳"으로 옮기고) 이유를 찾은 뒤,
+    // [연습 7] 아래 코드는 에러가 나요. 주석을 풀고(함수는 main 바깥, 위쪽 "함수 만드는 곳"으로 옮기고) 이유를 찾은 뒤,
     //          매개변수 순서를 바꿔서 makeSandwich("햄") 이 동작하게 고쳐 보세요.
     // fun makeSandwich(bread: String = "식빵", filling: String) {
     //     println("$bread + $filling 샌드위치")

@@ -73,7 +73,7 @@ fun main() {
 
 
     // [연습 6] val height = 172.6 을 toInt() 로 바꾼 값과 roundToInt() 로 바꾼 값을 비교해 보세요.
-    //          ※ roundToInt() 를 쓰려면 이 파일 맨 위(fun main() 보다 위)에
+    //          ※ roundToInt() 를 쓰려면 코드 맨 위(fun main() 보다 위)에
     //            import kotlin.math.roundToInt 를 써야 해요.
 
 

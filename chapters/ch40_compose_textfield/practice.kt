@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
 
 
                         // ----- [따라 쓰기 8] 걸러 내기와 안내 문구 화면에 놓기 -----
-                        // ※ verticalScroll 은 이 바로 바깥 Column 에 이미 들어 있어요. (본문 8번)
+                        // ※ 칸이 많아져 화면이 길어져도 괜찮아요. 이 줄들을 감싼 Column 에 스크롤(verticalScroll)이 이미 들어 있어요. (본문 8번)
                         // NicknameField()
                         // PhoneField()
                         // EmailField()

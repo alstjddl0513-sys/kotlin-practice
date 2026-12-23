@@ -91,7 +91,13 @@ export function parsePractice(src) {
         text.push(uncomment(lines[j]).trim());
         j++;
       }
-      exercises.push({ n: Number(e[1]), text: text.join("\n") });
+      // 문제 바로 아래에 주석으로 적힌 코드("아래 코드는 에러가 나요" 같은 문제)도 함께 가져와요.
+      const code = [];
+      while (j < lines.length && isComment(lines[j]) && !/\[연습 \d+\]|={3,}/.test(lines[j])) {
+        code.push(uncomment(lines[j]));
+        j++;
+      }
+      exercises.push({ n: Number(e[1]), text: text.join("\n"), code: code.join("\n").trim() || null });
       i = j - 1;
     }
   }
