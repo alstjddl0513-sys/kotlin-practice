@@ -13,9 +13,9 @@ const STATUS = {
   compile_error: { label: "컴파일 에러", tone: "bad" },
   compile_timeout: { label: "컴파일 시간 초과", tone: "bad" },
   no_main: { label: "main 함수 없음", tone: "bad" },
-  runtime_error: { label: "실행 중 에러", tone: "bad" },
-  timeout: { label: "시간 초과 (10초)", tone: "bad" },
-  output_limit: { label: "출력이 너무 많아요", tone: "bad" },
+  runtime_error: { label: "런타임 에러", tone: "bad" },
+  timeout: { label: "시간 초과", tone: "bad" },
+  output_limit: { label: "출력 초과", tone: "bad" },
 };
 
 const BLANK = "fun main() {\n    \n}\n";
