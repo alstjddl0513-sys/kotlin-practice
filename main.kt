@@ -243,7 +243,7 @@ sealed interface UiState {
 fun describe(state: UiState) = when (state) {
     is UiState.Success -> "성공: ${state.data}"
     is UiState.Error -> "실패: ${state.message}"
-    UiState.Loading -> "불러오는 중..."
+    is UiState.Loading -> "불러오는 중..."
 }
 
 // 확장 함수 → 33장
@@ -276,9 +276,9 @@ fun part6Advanced() {
         add(1)
         add(2)
     }
+    println("apply로 만든 리스트: $list")
     val name: String? = "코틀린"
     name?.let { println("let 안에서: $it (길이 ${it.length})") }
-    println("apply로 만든 리스트: $list")
 
     // object → 34장
     println("앱 버전: ${AppConfig.VERSION}")
