@@ -12,6 +12,7 @@ const URL = "http://127.0.0.1:8787";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const child = spawn(exe, [], { stdio: ["ignore", "inherit", "inherit"] });
+child.on("error", (e) => console.error(`✗ 실행 파일을 켜지 못했어요: ${e.message}`));
 let failed = false;
 const fail = (msg) => {
   console.error(`✗ ${msg}`);
@@ -49,8 +50,10 @@ try {
   fail(e.message);
 } finally {
   // 실행기가 완전히 꺼질 때까지 기다린 뒤 끝내요. (바로 process.exit 하면 Windows 에서 Node.js 가 비정상 종료돼요)
-  const exited = new Promise((r) => child.once("exit", r));
-  child.kill();
-  await exited;
+  if (child.exitCode === null && child.signalCode === null) {
+    const exited = new Promise((r) => child.once("exit", r));
+    child.kill();
+    await exited;
+  }
 }
 process.exitCode = failed ? 1 : 0;

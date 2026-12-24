@@ -36,7 +36,16 @@ jobs:
           path: web/build/kotlin-practice-runner-windows-x64.exe
 
   mac:
-    runs-on: macos-latest
+    # Apple 칩용과 Intel 용을 각각 그 칩의 Mac 에서 만들고 점검해요.
+    # (Apple 칩 Mac 의 Rosetta 로는 Node.js 24 Intel 용 실행 파일이 켜지지 않아서 점검할 수 없어요)
+    strategy:
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
     defaults:
       run:
         working-directory: web
@@ -50,27 +59,18 @@ jobs:
       - run: npm ci
       - name: Kotlin 설치 (점검용)
         run: command -v kotlinc || brew install kotlin
-      - name: Apple 칩용 만들기
-        run: npm run build-runner -- --target mac-arm64
-      - run: node scripts/test-runner.mjs build/kotlin-practice-runner-mac-arm64
-      - name: Intel 용 만들기
-        run: npm run build-runner -- --target mac-x64
-      - name: Intel 용 점검 (Rosetta 로 실행)
-        run: |
-          /usr/sbin/softwareupdate --install-rosetta --agree-to-license || true
-          node scripts/test-runner.mjs build/kotlin-practice-runner-mac-x64
+      - run: npm run build-runner -- --target mac-${{ matrix.arch }}
+      - run: node scripts/test-runner.mjs build/kotlin-practice-runner-mac-${{ matrix.arch }}
       - name: 압축하기 (실행 권한과 서명을 지키려고 zip 으로 묶어요)
         run: |
           cd build
-          for arch in arm64 x64; do
-            mkdir -p "zip-$arch"
-            cp "kotlin-practice-runner-mac-$arch" "zip-$arch/kotlin-practice-runner"
-            ditto -c -k "zip-$arch" "kotlin-practice-runner-mac-$arch.zip"
-          done
+          mkdir -p zip
+          cp "kotlin-practice-runner-mac-${{ matrix.arch }}" zip/kotlin-practice-runner
+          ditto -c -k zip "kotlin-practice-runner-mac-${{ matrix.arch }}.zip"
       - uses: actions/upload-artifact@v7
         with:
-          name: mac
-          path: web/build/kotlin-practice-runner-mac-*.zip
+          name: mac-${{ matrix.arch }}
+          path: web/build/kotlin-practice-runner-mac-${{ matrix.arch }}.zip
 
   release:
     if: startsWith(github.ref, 'refs/tags/runner-v')
