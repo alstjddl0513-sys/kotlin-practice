@@ -7,10 +7,11 @@
 // [실행 방법] 코루틴 라이브러리가 필요해서 명령이 조금 길어요. (libs 폴더 확인!)
 //   kotlinc -cp libs/kotlinx-coroutines-core-jvm-1.9.0.jar chapters/ch35_coroutine_basics/practice.kt -include-runtime -d out.jar
 //   java -cp "out.jar;libs/kotlinx-coroutines-core-jvm-1.9.0.jar" PracticeKt
-//   (VS Code 기본 터미널인 PowerShell 기준이에요.)
+//   (위 두 줄은 Windows PowerShell 기준이에요. Mac 터미널에서는 둘째 줄 대신 아래 줄을 써요. ; 가 : 로 바뀌어요.)
+//   Mac:  java -cp "out.jar:libs/kotlinx-coroutines-core-jvm-1.9.0.jar" PracticeKt
 //
 // ※ 코루틴은 동시에 실행돼서, 따라 쓰기를 한꺼번에 실행하면 출력이 섞여요.
-//   하나를 따라 쓰고 실행해 본 뒤, 다음 것을 하기 전에 앞의 것을 주석 처리(Ctrl + /)하세요.
+//   하나를 따라 쓰고 실행해 본 뒤, 다음 것을 하기 전에 앞의 것을 주석 처리(Windows: Ctrl + /, Mac: ⌘ + /)하세요.
 // ==========================================================
 
 // ※ 아래 import 줄은 지우지 마세요. 코루틴 기능을 가져오는 줄이에요.
