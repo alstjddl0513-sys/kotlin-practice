@@ -67,7 +67,7 @@ import kotlin.system.measureTimeMillis
 
 
 
-fun main() = runBlocking {
+fun main(): Unit = runBlocking {
 
     // ----- [따라 쓰기 4] async / await (main 안) -----
     // val weather = async { getWeather() }

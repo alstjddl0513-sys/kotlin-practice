@@ -76,6 +76,7 @@ export function compileHint(message) {
 }
 
 const RUNTIME_HINTS = [
+  [/기본 메소드를 찾을 수 없습니다|Main method not found/, "main 을 프로그램 시작점으로 찾지 못했어요. fun main() = runBlocking { } 의 마지막 줄이 launch { } 라면 fun main(): Unit = runBlocking { } 처럼 : Unit 을 붙이세요. (35장)"],
   [/NumberFormatException/, "숫자로 바꿀 수 없는 글자를 toInt()/toDouble() 했어요. 입력값(stdin)에 숫자를 넣었는지 확인하세요."],
   [/IndexOutOfBoundsException|ArrayIndexOutOfBounds/, "없는 번호(인덱스)의 칸을 꺼내려 했어요. 번호는 0부터 (크기 - 1) 까지예요."],
   [/NullPointerException/, "null 인 값을 쓰려고 했어요. !! 를 썼다면 그 값이 정말 null 이 아닌지 확인하세요."],

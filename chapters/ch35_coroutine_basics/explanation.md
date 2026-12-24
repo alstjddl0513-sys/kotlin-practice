@@ -98,6 +98,10 @@ fun main() = runBlocking {
 3. 라면 코루틴은 `delay(1000)`으로 1초 기다린 뒤 `println("1초 뒤: 라면 완성!")` 출력
 4. `runBlocking`은 안의 코루틴이 다 끝나야 끝나요. 그래서 라면이 출력된 뒤 프로그램 종료
 
+> ⚠️ `runBlocking { }` 안의 **마지막 줄이 `launch { }`**면 실행이 안 돼요. 컴파일은 되는데, 실행하면 `main`을 찾을 수 없다는 에러(`기본 메소드를 찾을 수 없습니다` 또는 `Main method not found`)가 나요.
+> `fun main() = runBlocking { }`에서는 마지막 줄의 값이 `main`이 돌려주는 값이 되는데, `launch`는 값(`Job`)을 돌려주거든요. 그러면 코틀린이 이 `main`을 프로그램 시작점으로 보지 않아요.
+> 그럴 땐 **`fun main(): Unit = runBlocking {`**처럼 `: Unit`(돌려주는 값 없음, 16장)을 붙이면 돼요. 연습장 파일은 처음부터 이렇게 써 뒀어요.
+
 ## 2. 여러 코루틴을 동시에
 
 ```kotlin
@@ -321,6 +325,7 @@ fun main() = runBlocking {
 | `import` 줄을 빼먹음 | `launch`, `delay`를 찾을 수 없다는 에러가 나요. |
 | 일반 `fun` 안에서 `delay` | `suspend fun`이어야 해요. |
 | `runBlocking` 없이 `main`에서 `launch` | 코루틴을 시작할 곳이 없어요. `fun main() = runBlocking { }` |
+| `fun main() = runBlocking { }`의 마지막 줄이 `launch { }` | `main`이 `Job`을 돌려주게 돼서 실행할 때 `main`을 못 찾아요. `fun main(): Unit = runBlocking { }` |
 | `kotlinc` 할 때 `-cp` 빼먹음 | `unresolved reference 'kotlinx'.` 에러가 나요. |
 | 실행할 때 `java -jar out.jar` | 라이브러리를 못 찾아요. `java -cp "out.jar;libs/..." PracticeKt` (Mac은 `;` 대신 `:`) |
 | `launch` 다음 줄이 코루틴이 끝난 뒤에 실행될 거라 기대 | `launch`는 출발만 시키고 바로 다음 줄로 가요. 기다리려면 `join()` |
@@ -354,7 +359,7 @@ suspend fun download(file: String, seconds: Int) {
     println("$file 다운로드 완료 (${seconds}초)")
 }
 
-fun main() = runBlocking {
+fun main(): Unit = runBlocking {   // 마지막 줄이 launch 라서 : Unit 을 붙여요
     launch { download("사진.jpg", 2) }
     launch { download("음악.mp3", 3) }
     launch { download("문서.pdf", 1) }
@@ -382,7 +387,7 @@ suspend fun task(name: String) {
     println("$name 끝")
 }
 
-fun main() = runBlocking {
+fun main(): Unit = runBlocking {   // 마지막 줄이 launch 라서 : Unit 을 붙여요
     println("--- 차례대로 (3초) ---")
     task("A")
     task("B")

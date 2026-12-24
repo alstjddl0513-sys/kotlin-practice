@@ -37,8 +37,9 @@ import kotlinx.coroutines.*
 
 
 
-// ※ 이번 장부터 main 은 "fun main() = runBlocking {" 으로 시작해요.
-fun main() = runBlocking {
+// ※ 이번 장부터 main 은 "fun main(): Unit = runBlocking {" 으로 시작해요.
+//   (: Unit 이 없으면 마지막 줄이 launch 일 때 실행이 안 돼요. 설명서 "1. 첫 코루틴" 참고)
+fun main(): Unit = runBlocking {
 
     // ----- [따라 쓰기 3] 첫 코루틴 (main 안) -----
     // launch {
