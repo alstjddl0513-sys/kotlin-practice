@@ -57,7 +57,8 @@ export default function SettingsMenu({ onImportProgress }) {
   }, [open]);
 
   const exportBackup = () => {
-    const date = new Date().toISOString().slice(0, 10);
+    const d = new Date(); // 내 컴퓨터 날짜로 (toISOString 은 세계 표준시라 아침 9시 전엔 하루 전 날짜가 돼요)
+    const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     download(`kotlin-practice-backup-${date}.json`, JSON.stringify(collectBackup(), null, 2));
     setMessage("백업 파일을 내려받았어요.");
   };
@@ -126,7 +127,7 @@ export default function SettingsMenu({ onImportProgress }) {
             />
             <span>
               <b>정답 잠금</b>
-              <small>채점이 있는 문제는 한 번 이상 제출해야 정답이 열려요. 바로 정답을 보고 싶은 마음을 막아 줘요.</small>
+              <small>채점이 있는 문제는 한 번 이상 제출해야 정답이 열려요. 제출 전에 정답을 누르면 정말 볼지 한 번 더 물어봐요.</small>
             </span>
           </label>
 

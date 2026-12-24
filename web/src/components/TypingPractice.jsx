@@ -174,7 +174,7 @@ export default function TypingPractice({ target, best, onFinish, onClose }) {
           <b>다 썼어요! 🎉</b> {formatTime(result.ms)} · 오타 {result.errors}번 · 1분에{" "}
           {Math.round(goal.replace(/\s/g, "").length / Math.max(result.ms / 60000, 1 / 60))}자
           {result.record && " · 최고 기록이에요!"}
-          <p className="muted">이제 연습장(practice.kt)에도 직접 써서 실행해 보세요. 체크는 자동으로 해 뒀어요.</p>
+          <p className="muted">이제 연습장에도 직접 써서 실행해 보세요. 체크는 자동으로 해 뒀어요.</p>
           <button className="button small" onClick={restart}>
             한 번 더
           </button>

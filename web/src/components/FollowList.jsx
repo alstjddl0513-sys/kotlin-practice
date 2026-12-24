@@ -10,8 +10,13 @@ export default function FollowList({ chapter, progress, toggle, mark }) {
   return (
     <div className="card-list">
       <p className="guide">
-        예제를 <strong>복사하지 말고</strong> 연습장(<code>practice.kt</code>)의 바로 아래 빈 줄에
-        직접 입력하세요. 다 쓰고 실행해 봤으면 체크해 두세요. <b>⌨ 타자 연습</b>으로 이 화면에서 먼저
+        예제를 <strong>복사하지 말고</strong>{" "}
+        {chapter.tool === "Android Studio" ? (
+          <>Android Studio에 붙여 넣은 연습장 파일(<code>MainActivity.kt</code>)에서</>
+        ) : (
+          <><b>코드 실행</b> 탭이나 VS Code의 연습장(<code>practice.kt</code>)에서</>
+        )}{" "}
+        예제 주석 바로 아래 빈 줄에 직접 입력하세요. 다 쓰고 실행해 봤으면 체크해 두세요. <b>⌨ 타자 연습</b>으로 이 화면에서 먼저
         손을 풀어 봐도 좋아요.
       </p>
       {chapter.follows.map((f) => {
