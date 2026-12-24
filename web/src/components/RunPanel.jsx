@@ -147,7 +147,7 @@ export default function RunPanel({ chapter }) {
 
 export function Result({ result, failure, running, onGoTo }) {
   if (running) return <p className="muted result-empty">컴파일하고 실행하는 중이에요... (보통 2~5초)</p>;
-  if (failure) return <p className="error-box">실행기와 연결이 끊겼어요: {failure}</p>;
+  if (failure) return <p className="error-box">{failure}</p>;
   if (!result) return <p className="muted result-empty">▶ 실행을 누르면 여기에 결과가 나와요.</p>;
 
   const s = STATUS[result.status] || { label: result.status, tone: "bad" };

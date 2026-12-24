@@ -150,6 +150,7 @@ export default function SolvePanel({ chapter, k, progress, mark }) {
           <header className="card-head">
             <h2 className="solve-title">연습 {k}</h2>
             {exercise.challenge && <span className="tag challenge">도전</span>}
+            {exercise.experiment && <span className="tag experiment">실험</span>}
             {state === "ac" && <span className="tag solved">맞았습니다</span>}
             {state === "tried" && <span className="tag">시도함</span>}
           </header>
@@ -203,8 +204,14 @@ export default function SolvePanel({ chapter, k, progress, mark }) {
                   setShowAnswer((o) => !o);
                 }}
               >
-                {isAnswerLocked(settings, exercise, state) ? "🔒 " : ""}정답 보기{" "}
-                {state !== "ac" && <span className="muted">(먼저 스스로 풀어 보세요)</span>}
+                {showAnswer ? (
+                  "정답 숨기기"
+                ) : (
+                  <>
+                    {isAnswerLocked(settings, exercise, state) ? "🔒 " : ""}정답 보기{" "}
+                    {state !== "ac" && <span className="muted">(먼저 스스로 풀어 보세요)</span>}
+                  </>
+                )}
               </summary>
               <div className="prose" dangerouslySetInnerHTML={{ __html: exercise.answerHtml }} />
             </details>
@@ -273,7 +280,7 @@ function Report({ report, failure, busy, total, onGoTo, next }) {
       </p>
     );
   }
-  if (failure) return <p className="error-box">실행기와 연결이 끊겼어요: {failure}</p>;
+  if (failure) return <p className="error-box">{failure}</p>;
   if (!report) {
     return <p className="muted result-empty">"예제 실행"으로 먼저 확인하고, 자신 있으면 "제출"을 누르세요.</p>;
   }

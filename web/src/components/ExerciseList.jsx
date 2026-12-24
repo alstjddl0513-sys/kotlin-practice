@@ -17,7 +17,7 @@ function Exercise({ chapterN, exercise, done, judged, onToggle }) {
         ) : (
           done && <span className="tag solved">풀었어요</span>
         )}
-        {judged === "tried" && <span className="tag">시도함</span>}
+        {judged === "tried" && !done && <span className="tag">시도함</span>}
       </header>
       <p className="problem">{exercise.text.replace(/^\((도전|실험)\)\s*/, "")}</p>
       {exercise.codeHtml && (

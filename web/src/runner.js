@@ -42,10 +42,18 @@ async function post(path, body, signal) {
   }
 }
 
+// 실행기가 거절한 이유(영어 코드)를 한국어로 바꿔요.
+const ERROR_TEXT = {
+  bad_request: "코드가 비어 있거나 너무 길어요. 코드를 확인해 주세요.",
+  kotlin_not_found: "실행기가 Kotlin(kotlinc) 이나 Java 를 찾지 못했어요. 0장대로 설치한 뒤 실행기 창을 닫고 다시 켜 주세요.",
+  origin_not_allowed: "실행기가 이 사이트 주소를 허용하지 않았어요. 실행기 창을 닫고 다시 켜 주세요.",
+};
+const errorText = (code, status) => ERROR_TEXT[code] || `실행기가 요청을 처리하지 못했어요. (${code || status})`;
+
 export async function runCode({ code, stdin, label, signal }) {
   const res = await post("/run", { code, stdin, label }, signal);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `실행기 응답 ${res.status}`);
+  if (!res.ok) throw new Error(errorText(data.error, res.status));
   return data;
 }
 
@@ -105,6 +113,6 @@ export async function judgeCode({ code, inputs, label, signal }) {
   const res = await post("/judge", { code, inputs, label }, signal);
   if (res.status === 404) throw new Error("old_runner");
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `실행기 응답 ${res.status}`);
+  if (!res.ok) throw new Error(errorText(data.error, res.status));
   return data;
 }
