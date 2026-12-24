@@ -26,16 +26,20 @@ web/
 ├── scripts/            ← 교재 → 사이트 데이터 만들기
 │   ├── parse.mjs       ← explanation.md / practice.kt 나누기
 │   ├── build-content.mjs  ← public/content/*.json 만들기
-│   └── make-tests.mjs  ← 채점 데이터(problems/tests.json) 만들기
+│   ├── make-tests.mjs  ← 채점 데이터(problems/tests.json) 만들기
+│   ├── build-runner.mjs   ← 실행기를 실행 파일 하나로 묶기
+│   └── test-runner.mjs    ← 만든 실행 파일이 제대로 켜지는지 확인
 ├── problems/           ← 채점 데이터
 │   ├── tests.json      ← 자동으로 만들어져요. 손으로 고치지 마세요
 │   ├── inputs.json     ← 입력(readln)이 필요한 문제의 입력값
 │   └── free.json       ← 정답이 정해지지 않은 문제 (에러 없이 실행되면 통과)
 ├── runner/             ← 내 PC 실행기 (Node.js 기본 기능만 써요)
 │   ├── server.mjs      ← 127.0.0.1:8787 에서 요청을 받아요
-│   └── kotlin.mjs      ← kotlinc 로 컴파일하고 java 로 실행해요
+│   ├── kotlin.mjs      ← kotlinc 로 컴파일하고 java 로 실행해요
+│   └── sea-entry.mjs   ← 실행 파일로 켤 때의 시작 파일 (코루틴 jar 꺼내기)
 ├── public/og.png       ← 링크 미리보기 이미지 (1200×630)
-└── public/content/     ← 빌드할 때 만들어져요 (git 에는 안 올라가요)
+├── public/content/     ← 빌드할 때 만들어져요 (git 에는 안 올라가요)
+└── build/              ← build-runner 결과물 (git 에는 안 올라가요)
 ```
 
 ## npm 명령
@@ -48,7 +52,8 @@ web/
 | `npm run build` | 교재를 데이터로 바꾼 뒤 배포용 파일을 `dist/` 에 만들어요. |
 | `npm run preview` | `build` 로 만든 결과를 http://localhost:4173/kotlin-practice/ 에서 미리 봐요. |
 | `npm run content` | 교재 → `public/content/*.json` 만 다시 만들어요. (`dev`, `build` 가 알아서 불러요) |
-| `npm run runner` | 내 PC 실행기를 켜요. 코드 실행·채점에 필요해요. |
+| `npm run runner` | 내 PC 실행기를 켜요. 코드 실행·채점에 필요해요. (사용자는 보통 실행 파일을 받아 켜요) |
+| `npm run build-runner` | 실행기를 지금 컴퓨터용 실행 파일 하나로 만들어 `build/` 에 넣어요. ([아래](#실행-파일로-나눠-주기) 참고) |
 | `npm run tests` | 정답 코드를 실제로 실행해서 `problems/tests.json` 을 다시 만들어요. kotlinc 가 필요하고 몇 분 걸려요. |
 
 ## 교재를 고쳤을 때
@@ -133,6 +138,7 @@ Mac 내용...
 - 정해진 주소(교재 사이트, `localhost:5173`·`4173`, `127.0.0.1:5173`·`4173`)에서 온 요청만 실행해요. 다른 웹사이트가 몰래 코드를 실행하지 못하게 막아요.
 - 한 번에 하나씩 실행해요. 컴파일은 90초, 실행은 10초, 출력은 64KB까지예요.
 - `libs/` 의 `.jar` 파일(코루틴)을 알아서 함께 써요.
+- 사용자는 Node.js 없이 쓸 수 있게 [실행 파일](#실행-파일로-나눠-주기)로 받아요. 개발할 때는 `npm run runner` 로 켜요.
 
 | 주소 | 하는 일 |
 | --- | --- |
@@ -160,6 +166,17 @@ Mac 내용...
 
 ⚙ 설정의 **내보내기·가져오기**는 이 중 진도, 설정, 쓴 코드를 파일 하나로 옮겨요.
 
+### 실행 파일로 나눠 주기
+
+Node.js 의 [단일 실행 파일(SEA)](https://nodejs.org/api/single-executable-applications.html) 기능으로 실행기 코드와 Node.js 를 파일 하나로 묶어요. 사용자는 받아서 더블클릭만 하면 돼요. (Kotlin·Java 는 0장대로 따로 설치해요)
+
+- `scripts/build-runner.mjs`: esbuild 로 `runner/sea-entry.mjs` 부터 파일 하나로 합치고, `libs/*.jar` 와 함께 Node.js 실행 파일에 끼워 넣어요. Mac 용은 임시 서명(ad-hoc)까지 해요.
+- `runner/sea-entry.mjs`: 처음 켤 때 jar 를 `~/.kotlin-practice/libs` 에 꺼내고 실행기를 켜요. 에러가 나면 창이 바로 닫히지 않게 엔터를 기다려요.
+- `.github/workflows/runner.yml`: `runner-v1` 처럼 `runner-v` 로 시작하는 태그를 푸시하면 Windows(x64)·Mac(Apple 칩, Intel) 실행 파일을 만들고, `scripts/test-runner.mjs` 로 켜지는지와 코루틴 코드 실행까지 확인한 뒤 GitHub Releases 에 올려요. Actions 탭에서 직접 돌리면 만들고 확인만 해요.
+- 사이트는 `releases/latest/download/<파일 이름>` 주소로 받게 해서, 새 버전을 올리면 버튼이 저절로 새 파일을 가리켜요. (`src/runner.js` 의 `RUNNER_RELEASES`)
+
+실행기 코드(`runner/`)를 고쳤다면 새 태그(`runner-v2` …)를 푸시해서 실행 파일을 다시 만들어요. 서명하지 않은 파일이라 처음 열 때 Windows·Mac 이 경고를 띄워요. 넘기는 방법은 사이트 이용법 5번에 안내되어 있어요.
+
 ## 배포 (GitHub Pages)
 
 `.github/workflows/pages.yml` 이 `main` 브랜치에 `chapters/`, `web/`, 워크플로 파일이 바뀌면 `npm ci` → `npm run build` 를 하고 `web/dist` 를 GitHub Pages 에 올려요. 저장소 맨 위 `README.md` 처럼 이 세 곳 밖의 파일만 바꾼 커밋은 배포하지 않아요. **Actions** 탭에서 직접 돌릴 수도 있어요.
@@ -174,6 +191,8 @@ Mac 내용...
    - `runner/server.mjs` 의 `ALLOWED_ORIGINS` (실행기가 허용하는 사이트 주소. 고치지 않고 `RUNNER_ORIGINS` 로 더해도 돼요)
    - `src/App.jsx` 아래 라이선스 표시, `src/components/Guide.jsx` 의 저장소 링크
    - `index.html` 의 `og:image` (링크 미리보기 이미지 주소. 이미지는 `public/og.png`)
+   - `src/runner.js` 의 `RUNNER_RELEASES` (실행기 받는 주소)
 5. `main` 에 푸시하면 **Actions** 탭에서 배포가 돌아요. 끝나면 `https://내아이디.github.io/저장소-이름/` 에서 열려요.
+6. `runner-v1` 태그를 푸시해서 내 사이트 주소를 허용하는 실행기 실행 파일을 Releases 에 올려요.
 
 교재와 사이트 코드는 [CC BY-NC 4.0](../LICENSE) 을 따라요. 포크해서 쓸 때도 원본 출처를 밝혀 주세요.

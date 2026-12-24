@@ -2,6 +2,16 @@
 
 const DEFAULT_URL = "http://127.0.0.1:8787";
 
+// 실행기 실행 파일을 받는 주소. .github/workflows/runner.yml 이 GitHub Releases 에 올려요.
+// latest/download 주소는 늘 가장 최근 실행기를 가리켜요.
+export const RUNNER_RELEASES = "https://github.com/alstjddl0513-sys/kotlin-practice/releases/latest";
+export const runnerDownload = (file) => `${RUNNER_RELEASES}/download/${file}`;
+export const RUNNER_FILES = {
+  windows: "kotlin-practice-runner-windows-x64.exe",
+  macArm: "kotlin-practice-runner-mac-arm64.zip",
+  macIntel: "kotlin-practice-runner-mac-x64.zip",
+};
+
 export const runnerUrl = () => localStorage.getItem("kotlin-practice:runner-url") || DEFAULT_URL;
 
 export async function checkRunner() {

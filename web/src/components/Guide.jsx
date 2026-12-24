@@ -1,6 +1,8 @@
 // 사이트 이용법: 탭이 각각 뭔지, 어떤 순서로 공부하면 되는지, 실행기는 어떻게 켜는지 한곳에 모아 둔 페이지예요.
 import { chapterHref } from "../router.js";
 import { modKey, useOs } from "../os.js";
+import { RUNNER_RELEASES } from "../runner.js";
+import { RunnerDownload } from "./RunnerDownload.jsx";
 
 const SECTIONS = [
   ["what", "이 사이트로 할 수 있는 것"],
@@ -43,7 +45,7 @@ export default function Guide() {
           </thead>
           <tbody>
             <tr><td>설명 읽기, 진도 체크, 타자 연습, 정답 보기</td><td>없어요. 지금 바로 돼요.</td></tr>
-            <tr><td>웹에서 코드 실행, 연습 문제 채점 (0~36장)</td><td>내 PC에 Kotlin·Java·Node.js 설치 + <b>실행기</b> 켜기 (<a href="#/guide" data-anchor="runner">5번</a>)</td></tr>
+            <tr><td>웹에서 코드 실행, 연습 문제 채점 (0~36장)</td><td>내 PC에 Kotlin·Java 설치 + <b>실행기</b> 받아서 켜기 (<a href="#/guide" data-anchor="runner">5번</a>)</td></tr>
             <tr><td>안드로이드 앱 실행 (37~44장)</td><td>Android Studio (<a href="#/guide" data-anchor="android">10번</a>)</td></tr>
           </tbody>
         </table>
@@ -111,33 +113,36 @@ export default function Guide() {
           이 사이트의 코드는 인터넷 서버가 아니라 <b>내 컴퓨터의 Kotlin</b>으로 실행돼요. 그래서 웹과 내 컴퓨터를 이어 주는 <b>실행기</b>를 켜 두어야 해요.
         </p>
         <p>
-          <b>처음 한 번만: 교재 폴더 받기.</b> 실행기는 교재 저장소 안에 들어 있어요.{" "}
-          <a href="https://github.com/alstjddl0513-sys/kotlin-practice" target="_blank" rel="noreferrer">저장소 페이지</a>에서 초록색 <b>Code</b> 버튼 → <b>Download ZIP</b>을 누르고 압축을 풀어요.
-          git을 쓴다면 <code>git clone https://github.com/alstjddl0513-sys/kotlin-practice.git</code>으로 받아도 돼요.
-          35·36장(코루틴)에 필요한 라이브러리도 <code>libs</code> 폴더에 함께 들어 있어요.
+          Kotlin과 Java는 <a href={chapterHref(0)}>0장</a>대로 먼저 설치해 두세요. 실행기는 아래 버튼으로 받아요. 지금 컴퓨터({mac ? "Mac" : "Windows"})에 맞는 파일이 보여요.
+          다른 컴퓨터용은 ⚙ 설정의 <b>내 컴퓨터</b>에서 바꾸거나{" "}
+          <a href={RUNNER_RELEASES} target="_blank" rel="noreferrer">받기 페이지</a>에서 고르면 돼요.
         </p>
-        <ol>
-          <li>VS Code에서 받은 <code>kotlin-practice</code> 폴더를 열어요.</li>
-          <li>터미널을 열어요 (<kbd>Ctrl</kbd> + <kbd>`</kbd>, {mac ? "숫자 1 왼쪽 키. Mac에서도 ⌘가 아니라 Ctrl이에요" : "숫자 1 왼쪽 키"}).</li>
-          <li>
-            아래를 입력해요.
-            <pre className="code lang-shell"><code>{"cd web\nnpm install      # 처음 한 번만\nnpm run runner   # 실행기 켜기"}</code></pre>
-          </li>
-          <li>터미널에 <b>"실행기가 켜졌어요"</b>가 보이면 사이트로 돌아와요. 저절로 <b>"내 PC 실행기 연결됨"</b>으로 바뀌어요.</li>
-          <li>다 썼으면 터미널에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 눌러 꺼요.{mac && " (Mac에서도 Ctrl + C예요)"}</li>
-        </ol>
+        <RunnerDownload />
+        <p>
+          다음부터는 받아 둔 파일을 더블클릭만 하면 돼요. 실행기가 새로 나오면 같은 버튼으로 다시 받으세요.
+        </p>
         <table>
           <thead>
             <tr><th>화면에 보이는 것</th><th>해결 방법</th></tr>
           </thead>
           <tbody>
-            <tr><td>"내 PC 실행기를 켜 주세요"</td><td>터미널에서 <code>npm run runner</code>가 켜져 있는지 확인해요. 터미널 창을 닫으면 꺼져요.</td></tr>
+            <tr><td>"내 PC 실행기를 켜 주세요"</td><td>실행기 창이 켜져 있는지 확인해요. 창을 닫으면 꺼져요.</td></tr>
             <tr><td>브라우저가 "로컬 네트워크(기기) 접근"을 물어봐요</td><td><b>허용</b>을 눌러요. Chrome·Edge를 권장해요.</td></tr>
-            <tr><td>"Kotlin(kotlinc) 이나 Java 를 찾지 못했어요"</td><td>0장대로 설치한 뒤, 실행기를 껐다가 다시 켜요.</td></tr>
-            <tr><td>"이 사이트 주소를 허용하지 않았어요"</td><td>화면에 나온 명령어로 실행기를 다시 켜요.</td></tr>
-            <tr><td><code>npm</code>을 찾을 수 없다고 나와요</td><td><a href="https://nodejs.org" target="_blank" rel="noreferrer">nodejs.org</a>에서 Node.js LTS 버전을 설치하고 VS Code를 다시 열어요.</td></tr>
+            <tr><td>"Kotlin(kotlinc) 이나 Java 를 찾지 못했어요"</td><td>0장대로 설치한 뒤, 실행기 창을 닫고 다시 켜요.</td></tr>
+            <tr><td>실행기 창에 "포트를 이미 쓰고 있어요"</td><td>실행기가 벌써 다른 창에서 켜져 있어요. 그 창을 쓰거나 닫고 다시 켜요.</td></tr>
+            <tr><td>백신 프로그램이 파일을 막아요</td><td>처음 보는 실행 파일이라 그럴 수 있어요. 이 사이트의 받기 버튼으로 받은 파일인지 확인하고 허용해요.</td></tr>
           </tbody>
         </table>
+        <details>
+          <summary>개발자라면: 터미널에서 켜기</summary>
+          <p>
+            교재 저장소를 받아 두었고 Node.js가 있다면, 실행 파일 대신 터미널에서 켤 수도 있어요. 사이트 코드를 고치면서 쓸 때 편해요.
+          </p>
+          <pre className="code lang-shell"><code>{"cd web\nnpm install      # 처음 한 번만\nnpm run runner   # 실행기 켜기"}</code></pre>
+          <p>
+            다른 주소에서 띄운 사이트로 쓰려면 화면에 나오는 명령어처럼 <code>RUNNER_ORIGINS</code>로 그 주소를 알려 줘요.
+          </p>
+        </details>
 
         <h2 id="input">6. 입력을 받는 프로그램 (<code>readln()</code>)</h2>
         <p>

@@ -11,9 +11,6 @@ export const COMPILE_TIMEOUT_MS = 90_000;
 export const RUN_TIMEOUT_MS = 10_000;
 export const MAX_OUTPUT = 64_000;
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(here, "..", "..");
-
 // ---------- kotlinc / java 찾기 ----------
 
 function which(cmd) {
@@ -51,7 +48,13 @@ function findJava() {
 export const kotlinHome = findKotlinHome();
 export const java = findJava();
 const sep = path.delimiter;
-const libDir = path.join(repoRoot, "libs");
+// 35·36장 코루틴 라이브러리(libs/*.jar) 폴더.
+// 실행 파일로 켰을 때는 sea-entry.mjs 가 꺼내 둔 폴더를 KOTLIN_PRACTICE_LIBS 로 알려 줘요.
+function findLibDir() {
+  if (process.env.KOTLIN_PRACTICE_LIBS) return process.env.KOTLIN_PRACTICE_LIBS;
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "libs");
+}
+const libDir = findLibDir();
 export const extraLibs = fs.existsSync(libDir)
   ? fs.readdirSync(libDir).filter((f) => f.endsWith(".jar")).map((f) => path.join(libDir, f))
   : [];

@@ -1,6 +1,7 @@
 // 내 PC 실행기가 켜져 있는지 확인하고, 꺼져 있으면 켜는 방법을 보여 줘요.
 import { useCallback, useEffect, useState } from "react";
 import { checkRunner } from "../runner.js";
+import { RunnerDownload } from "./RunnerDownload.jsx";
 
 export function useRunner() {
   const [runner, setRunner] = useState({ state: "checking" });
@@ -42,7 +43,7 @@ export function RunnerStatus({ runner, onRetry }) {
     return (
       <div className="runner-help">
         <h3>실행기는 켜졌는데 Kotlin(kotlinc) 이나 Java 를 찾지 못했어요</h3>
-        <p>0장의 설치 방법을 따라 설치한 뒤, 실행기 창을 닫고(Ctrl + C) 다시 켜 주세요.</p>
+        <p>0장의 설치 방법을 따라 설치한 뒤, 실행기 창을 닫고 다시 켜 주세요.</p>
         <button className="button small" onClick={onRetry}>다시 확인</button>
       </div>
     );
@@ -66,20 +67,13 @@ export function RunnerStatus({ runner, onRetry }) {
     <div className="runner-help">
       <h3>내 PC 실행기를 켜 주세요</h3>
       <p>
-        코드는 이 웹사이트가 아니라 <b>내 컴퓨터</b>의 kotlinc 로 실행돼요. 터미널(VS Code 에서는 Ctrl + `)을 열고
-        교재 폴더에서 아래를 입력하세요. 교재 폴더가 아직 없다면 <a href="#/guide">사이트 이용법</a> 5번을 먼저 보세요.
+        코드는 이 웹사이트가 아니라 <b>내 컴퓨터</b>의 Kotlin 으로 실행돼요. 웹과 내 컴퓨터를 이어 주는 <b>실행기</b>를 받아서 켜 주세요.
+        Kotlin 과 Java 는 <a href="#/ch/0">0장</a>대로 먼저 설치해 두어야 해요. 이미 받았다면 받은 파일을 다시 더블클릭하면 돼요.
       </p>
-      <pre className="code lang-shell">
-        <code>
-          {"cd web\nnpm install      "}
-          <span className="hljs-comment"># 처음 한 번만</span>
-          {"\nnpm run runner"}
-        </code>
-      </pre>
+      <RunnerDownload />
       <ul className="muted">
-        <li>"실행기가 켜졌어요" 가 보이면 이 화면이 저절로 연결돼요. 터미널 창은 켜 둔 채로 두세요.</li>
-        <li>Node.js 가 없다면 nodejs.org 에서 LTS 버전을 설치하세요.</li>
         <li>브라우저가 "로컬 네트워크(기기) 접근" 허용을 물으면 허용을 눌러 주세요. Chrome·Edge 를 권장해요.</li>
+        <li>자세한 설명과 문제 해결은 <a href="#/guide" data-anchor="runner">사이트 이용법 5번</a>에 있어요.</li>
       </ul>
       {runner.state === "error" && <p className="error-box">{runner.message}</p>}
       <button className="button small" onClick={onRetry}>다시 확인</button>

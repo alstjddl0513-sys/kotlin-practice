@@ -19,8 +19,8 @@
 | 하고 싶은 것 | 방법 |
 | --- | --- |
 | 읽고 진도만 체크하기 | 위 사이트 링크를 열면 끝이에요. 진도는 내 브라우저에 저장돼요. |
-| 웹에서 코드 실행·채점까지 | Kotlin·Java·Node.js를 설치하고, 교재 폴더를 받아 실행기를 켜요 → [실행 방법 2번](#2-웹에서-코드-실행채점-내-pc-실행기) |
-| VS Code로 공부하기 | [교재 폴더를 받아서](#2-웹에서-코드-실행채점-내-pc-실행기) [0장. 시작하기 전에](chapters/ch00_getting_started/explanation.md)부터 따라 해요. |
+| 웹에서 코드 실행·채점까지 | Kotlin·Java를 설치하고, 실행기 파일을 받아 더블클릭해요 → [실행 방법 2번](#2-웹에서-코드-실행채점-내-pc-실행기) |
+| VS Code로 공부하기 | [교재 폴더를 받아서](#3-터미널에서-직접-실행) [0장. 시작하기 전에](chapters/ch00_getting_started/explanation.md)부터 따라 해요. |
 
 ## 📘 왕초보 따라쓰기 교재
 
@@ -155,11 +155,11 @@ npm run tests      # 정답 코드로 기대 출력 다시 만들기 (교재 정
 | 하고 싶은 것 | 필요한 것 |
 |---|---|
 | 교재 읽기, 진도 체크, 타자 연습 | 브라우저만 있으면 돼요 → [1번](#1-교재-읽기) |
-| 웹에서 코드 실행·채점 | Kotlin + Java + Node.js, 실행기 켜기 → [2번](#2-웹에서-코드-실행채점-내-pc-실행기) |
+| 웹에서 코드 실행·채점 | Kotlin + Java, 실행기 받아서 켜기 → [2번](#2-웹에서-코드-실행채점-내-pc-실행기) |
 | 터미널에서 직접 컴파일·실행 | Kotlin + Java → [3번](#3-터미널에서-직접-실행) |
 | 사이트를 내 PC에서 띄우기 (교재 수정 확인용) | Node.js → [4번](#4-사이트를-내-pc에서-띄우기) |
 
-Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/explanation.md)에 **Windows·Mac** 둘 다 처음부터 정리되어 있어요. Node.js는 [nodejs.org](https://nodejs.org)에서 LTS 버전을 설치하세요.
+Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/explanation.md)에 **Windows·Mac** 둘 다 처음부터 정리되어 있어요. Node.js는 4번에만 필요해요. [nodejs.org](https://nodejs.org)에서 LTS 버전을 설치하세요.
 
 ### 1. 교재 읽기
 
@@ -167,45 +167,59 @@ Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/exp
 
 ### 2. 웹에서 코드 실행·채점 (내 PC 실행기)
 
-웹사이트의 코드는 **내 컴퓨터의 Kotlin**으로 실행돼요. 그래서 실행기를 먼저 켜 두어야 해요.
+웹사이트의 코드는 **내 컴퓨터의 Kotlin**으로 실행돼요. 그래서 웹과 내 컴퓨터를 이어 주는 실행기를 켜 두어야 해요. Kotlin·Java는 [0장](chapters/ch00_getting_started/explanation.md)대로 먼저 설치하세요.
 
-**처음 한 번만: 교재 폴더 받기**
+**실행기 받기**
 
-실행기는 이 저장소 안에 들어 있어서, 내 컴퓨터에 교재 폴더가 있어야 해요. 둘 중 편한 방법으로 받으세요.
+사이트의 **코드 실행** 탭이나 [사이트 이용법 5번](https://alstjddl0513-sys.github.io/kotlin-practice/#/guide)에 내 컴퓨터에 맞는 받기 버튼이 있어요. [받기 페이지(GitHub Releases)](https://github.com/alstjddl0513-sys/kotlin-practice/releases/latest)에서 직접 받아도 돼요.
 
-- **ZIP으로 받기:** [저장소 페이지](https://github.com/alstjddl0513-sys/kotlin-practice)에서 초록색 **Code** 버튼 → **Download ZIP** → 압축을 풀어요.
-- **git으로 받기:** `git clone https://github.com/alstjddl0513-sys/kotlin-practice.git`
-
-35·36장(코루틴)에 필요한 라이브러리도 `libs` 폴더에 함께 들어 있어요.
+| 컴퓨터 | 파일 |
+|---|---|
+| Windows | `kotlin-practice-runner-windows-x64.exe` |
+| Mac (Apple 칩: M1 이후) | `kotlin-practice-runner-mac-arm64.zip` |
+| Mac (Intel) | `kotlin-practice-runner-mac-x64.zip` |
 
 **실행기 켜기**
 
-1. VS Code에서 `kotlin-practice` 폴더를 열어요.
-2. 터미널을 열어요 (``Ctrl + ` ``, Mac도 `Ctrl`이에요).
-3. 아래 명령어를 입력해요.
+<!-- os:windows -->
 
-   ```bash
-   cd web
-   npm install        # 처음 한 번만
-   npm run runner     # 실행기 켜기
-   ```
+**🪟 Windows**
 
-4. 터미널에 **"실행기가 켜졌어요"** 가 보이면 사이트로 돌아가요. 저절로 **"내 PC 실행기 연결됨"** 으로 바뀌어요.
-5. 각 장의 **코드 실행** 탭에서 실행하고, **연습 문제 → 풀기 · 채점** 에서 채점해요.
-6. 다 쓰면 터미널에서 `Ctrl + C` 를 눌러 실행기를 꺼요.
+1. 받은 `.exe` 파일을 더블클릭해요.
+2. 처음 한 번은 "Windows의 PC 보호" 창이 떠요. 서명하지 않은 파일이라 그래요. **추가 정보 → 실행**을 눌러요.
+
+<!-- os:mac -->
+
+**🍎 Mac**
+
+1. 받은 zip 파일을 더블클릭해서 풀고, 나온 `kotlin-practice-runner`를 더블클릭해요. 터미널 창이 열리면서 켜져요.
+2. 처음 한 번은 "확인할 수 없어서 열 수 없음" 경고가 떠요. **완료**를 누르고 **시스템 설정 → 개인정보 보호 및 보안** 맨 아래의 **그래도 열기**를 누른 뒤, 다시 더블클릭해서 **열기**를 눌러요.
+
+<!-- /os -->
+
+창에 **"실행기가 켜졌어요"** 가 보이면 사이트로 돌아가요. 저절로 **"내 PC 실행기 연결됨"** 으로 바뀌어요. 각 장의 **코드 실행** 탭에서 실행하고, **연습 문제 → 풀기 · 채점** 에서 채점해요. 다 쓰면 실행기 창을 닫아요.
 
 **잘 안 될 때**
 
 | 화면에 보이는 것 | 해결 방법 |
 |---|---|
-| "내 PC 실행기를 켜 주세요" | 터미널에서 `npm run runner` 가 켜져 있는지 확인해요. 창을 닫으면 꺼져요. |
+| "내 PC 실행기를 켜 주세요" | 실행기 창이 켜져 있는지 확인해요. 창을 닫으면 꺼져요. |
 | 브라우저가 "로컬 네트워크(기기) 접근"을 물어봐요 | **허용**을 눌러요. Chrome·Edge를 권장해요. |
-| "Kotlin(kotlinc) 이나 Java 를 찾지 못했어요" | 0장대로 설치한 뒤, 실행기를 껐다가(`Ctrl + C`) 다시 켜요. |
-| "이 사이트 주소를 허용하지 않았어요" | 화면에 나온 명령어로 실행기를 다시 켜요. 예: `$env:RUNNER_ORIGINS="http://localhost:3000"; npm run runner` (Windows PowerShell), `RUNNER_ORIGINS="http://localhost:3000" npm run runner` (Mac) |
+| "Kotlin(kotlinc) 이나 Java 를 찾지 못했어요" | 0장대로 설치한 뒤, 실행기 창을 닫고 다시 켜요. |
+| 실행기 창에 "포트를 이미 쓰고 있어요" | 실행기가 벌써 다른 창에서 켜져 있어요. |
+
+**개발자라면: 터미널에서 켜기**
+
+교재 폴더를 받아 두었고 Node.js가 있다면, 실행 파일 대신 `web` 폴더에서 `npm install` (처음 한 번) → `npm run runner` 로 켤 수도 있어요. 다른 주소에서 띄운 사이트로 쓸 때는 `RUNNER_ORIGINS` 환경 변수로 그 주소를 알려 줘요. 예: `$env:RUNNER_ORIGINS="http://localhost:3000"; npm run runner` (Windows PowerShell), `RUNNER_ORIGINS="http://localhost:3000" npm run runner` (Mac)
 
 ### 3. 터미널에서 직접 실행
 
-웹 없이 `.kt` 파일을 바로 실행할 수도 있어요.
+웹 없이 `.kt` 파일을 바로 실행할 수도 있어요. VS Code로 공부할 때도 이 방법이에요.
+
+**처음 한 번만: 교재 폴더 받기.** 둘 중 편한 방법으로 받으세요. 35·36장(코루틴)에 필요한 라이브러리도 `libs` 폴더에 함께 들어 있어요.
+
+- **ZIP으로 받기:** [저장소 페이지](https://github.com/alstjddl0513-sys/kotlin-practice)에서 초록색 **Code** 버튼 → **Download ZIP** → 압축을 풀어요.
+- **git으로 받기:** `git clone https://github.com/alstjddl0513-sys/kotlin-practice.git`
 
 ```bash
 # 컴파일 (실행 파일 out.jar 생성)

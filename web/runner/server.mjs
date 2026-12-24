@@ -4,8 +4,8 @@
 // 웹사이트의 "코드 실행" 탭에서 보낸 코드를 이 컴퓨터의 kotlinc 로
 // 컴파일하고 java 로 실행한 다음, 결과를 돌려줘요.
 //
-//   실행:  cd web  →  npm run runner
-//   끄기:  이 창에서 Ctrl + C
+//   실행:  내려받은 실행 파일을 더블클릭  (또는 cd web  →  npm run runner)
+//   끄기:  이 창을 닫거나 Ctrl + C
 //
 // 안전을 위해
 //   - 이 컴퓨터 안(127.0.0.1)에서만 접속을 받아요. 다른 컴퓨터는 못 들어와요.
@@ -14,10 +14,12 @@
 //   - 한 번에 하나씩, 실행 시간은 최대 10초까지만 허용해요.
 //
 // 컴파일·실행하는 부분은 kotlin.mjs 에 있어요.
+// 실행 파일로 묶는 방법은 scripts/build-runner.mjs 에 있어요.
 // =============================================================
 
 import http from "node:http";
 import path from "node:path";
+import { isSea } from "node:sea";
 import { kotlinHome, java, extraLibs, kotlinVersion, compileAndRunAll } from "./kotlin.mjs";
 
 const HOST = "127.0.0.1";
@@ -185,13 +187,21 @@ function log(msg) {
   console.log(`[${t}] ${msg}`);
 }
 
+// 실행 파일을 더블클릭해서 켰다면, 에러가 나도 창이 바로 닫히지 않게 엔터를 기다려요.
+function exitWithPause(code) {
+  if (!isSea() || !process.stdin.isTTY) process.exit(code);
+  console.log("  엔터를 누르면 창이 닫혀요.");
+  process.stdin.resume();
+  process.stdin.once("data", () => process.exit(code));
+}
+
 server.on("error", (e) => {
   if (e.code === "EADDRINUSE") {
-    console.error(`\n${PORT}번 포트를 이미 쓰고 있어요. 실행기가 벌써 켜져 있는지 확인해 주세요.\n`);
+    console.error(`\n  ${PORT}번 포트를 이미 쓰고 있어요. 실행기가 벌써 켜져 있는지(다른 창) 확인해 주세요.\n`);
   } else {
     console.error(e);
   }
-  process.exit(1);
+  exitWithPause(1);
 });
 
 server.listen(PORT, HOST, () => {
@@ -203,11 +213,11 @@ server.listen(PORT, HOST, () => {
   if (extraLibs.length) console.log(`  라이브러리 ${extraLibs.map((p) => path.basename(p)).join(", ")}`);
   console.log("");
   if (!kotlinHome || !java) {
-    console.log("  ⚠️  kotlinc 또는 java 를 찾지 못했어요. 교재 0장의 설치 방법을 따라 설치한 뒤 다시 켜 주세요.");
+    console.log("  ⚠️  kotlinc 또는 java 를 찾지 못했어요. 교재 0장의 설치 방법을 따라 설치한 뒤, 이 창을 닫고 다시 켜 주세요.");
     console.log("     (설치 위치가 특별하면 KOTLIN_HOME, JAVA_HOME 환경 변수로 알려 줄 수 있어요.)");
     console.log("");
   }
   console.log("  이제 웹사이트의 [코드 실행] 탭이나 연습 문제 [풀기] 에서 실행·채점하세요.");
-  console.log("  끄려면 이 창에서 Ctrl + C 를 누르세요.");
+  console.log("  이 창은 켜 둔 채로 두세요. 끄려면 창을 닫거나 Ctrl + C 를 누르세요.");
   console.log("");
 });
