@@ -27,13 +27,23 @@ export async function checkRunner() {
   }
 }
 
+// 실행기 창이 꺼져서 요청 자체가 실패하면 브라우저는 "Failed to fetch" 같은 영어 메시지를 줘요. 한국어로 바꿔요.
+async function post(path, body, signal) {
+  try {
+    return await fetch(`${runnerUrl()}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal,
+    });
+  } catch (e) {
+    if (e.name === "AbortError") throw e;
+    throw new Error("실행기 창이 꺼졌거나 응답하지 않아요. 실행기 창이 켜져 있는지 확인해 주세요.");
+  }
+}
+
 export async function runCode({ code, stdin, label, signal }) {
-  const res = await fetch(`${runnerUrl()}/run`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code, stdin, label }),
-    signal,
-  });
+  const res = await post("/run", { code, stdin, label }, signal);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `실행기 응답 ${res.status}`);
   return data;
@@ -91,12 +101,7 @@ export function runtimeLine(stderr) {
 
 // 채점: 코드를 한 번 컴파일해서 입력값마다 실행해요. (실행기 버전 2 이상)
 export async function judgeCode({ code, inputs, label, signal }) {
-  const res = await fetch(`${runnerUrl()}/judge`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code, inputs, label }),
-    signal,
-  });
+  const res = await post("/judge", { code, inputs, label }, signal);
   if (res.status === 404) throw new Error("old_runner");
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || `실행기 응답 ${res.status}`);

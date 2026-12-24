@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loadIndex } from "./data.js";
 import { useProgress } from "./progress.js";
 import { useRoute } from "./router.js";
@@ -16,6 +16,7 @@ export default function App() {
   const [index, setIndex] = useState(null);
   const [error, setError] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pendingAnchor = useRef(null);
 
   useEffect(() => {
     loadIndex().then(setIndex, (e) => setError(e.message));
@@ -27,7 +28,11 @@ export default function App() {
       const link = e.target.closest?.("a[data-anchor]");
       if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const target = document.getElementById(link.dataset.anchor);
-      if (!target) return;
+      if (!target) {
+        // 다른 화면에 있는 제목이면 그 화면으로 간 다음 스크롤해요 (예: 실행 탭 → 이용법 5번)
+        pendingAnchor.current = link.dataset.anchor;
+        return;
+      }
       e.preventDefault();
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     };
@@ -48,9 +53,14 @@ export default function App() {
   // 다른 화면으로 가면 모바일 메뉴는 닫아요
   useEffect(() => setMenuOpen(false), [route.page, route.n]);
 
-  // 이용법 페이지로 오면 맨 위부터 보여 줘요
+  // 이용법 페이지로 오면 맨 위부터 보여 줘요. 특정 제목 링크로 왔다면 그 제목으로 가요.
   useEffect(() => {
-    if (route.page === "guide") window.scrollTo(0, 0);
+    if (route.page !== "guide") return;
+    const anchor = pendingAnchor.current;
+    pendingAnchor.current = null;
+    const target = anchor && document.getElementById(anchor);
+    if (target) target.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
   }, [route.page]);
 
   const doneCount = index ? index.chapters.filter((c) => progress.chapters[c.n]).length : 0;
