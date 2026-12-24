@@ -1,17 +1,23 @@
 // 만든 실행 파일이 제대로 켜지는지 확인해요. (GitHub Actions 에서 실행 파일을 만든 뒤 써요)
 //
-//   node scripts/test-runner.mjs build/kotlin-practice-runner-windows-x64.exe
+//   node scripts/test-runner.mjs build/kotlin-practice-runner-windows-x64/kotlin-practice-runner.cmd
+//   node scripts/test-runner.mjs build/kotlin-practice-runner-mac-arm64
 //
 // 1. 실행 파일을 켜고 /health 가 답하는지 봐요.
 // 2. Kotlin 이 설치돼 있으면 코루틴 코드에 입력값을 줘서 실행 결과까지 확인해요.
 
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import path from "node:path";
 
-const exe = process.argv[2];
+const exe = path.resolve(process.argv[2]); // cmd.exe 는 build/... 같은 슬래시 경로를 옵션으로 읽어서 전체 경로로 바꿔요
 const URL = "http://127.0.0.1:8787";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const child = spawn(exe, [], { stdio: ["ignore", "inherit", "inherit"] });
+// Windows 의 .cmd 는 cmd.exe 로 켜요. 끌 때는 그 아래 node.exe 까지 함께 꺼야 해요.
+const isCmd = exe.toLowerCase().endsWith(".cmd");
+const child = isCmd
+  ? spawn("cmd.exe", ["/c", exe], { stdio: ["ignore", "inherit", "inherit"] })
+  : spawn(exe, [], { stdio: ["ignore", "inherit", "inherit"] });
 child.on("error", (e) => console.error(`✗ 실행 파일을 켜지 못했어요: ${e.message}`));
 let failed = false;
 const fail = (msg) => {
@@ -52,7 +58,8 @@ try {
   // 실행기가 완전히 꺼질 때까지 기다린 뒤 끝내요. (바로 process.exit 하면 Windows 에서 Node.js 가 비정상 종료돼요)
   if (child.exitCode === null && child.signalCode === null) {
     const exited = new Promise((r) => child.once("exit", r));
-    child.kill();
+    if (isCmd) spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+    else child.kill();
     await exited;
   }
 }

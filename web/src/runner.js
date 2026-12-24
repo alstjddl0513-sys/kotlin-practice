@@ -7,7 +7,7 @@ const DEFAULT_URL = "http://127.0.0.1:8787";
 export const RUNNER_RELEASES = "https://github.com/alstjddl0513-sys/kotlin-practice/releases/latest";
 export const runnerDownload = (file) => `${RUNNER_RELEASES}/download/${file}`;
 export const RUNNER_FILES = {
-  windows: "kotlin-practice-runner-windows-x64.exe",
+  windows: "kotlin-practice-runner-windows-x64.zip",
   macArm: "kotlin-practice-runner-mac-arm64.zip",
   macIntel: "kotlin-practice-runner-mac-x64.zip",
 };

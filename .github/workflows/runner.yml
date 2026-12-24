@@ -28,12 +28,16 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      # 서명된 공식 node.exe + 실행기 코드 + .cmd 를 zip 으로 묶어요. (scripts/build-runner.mjs 맨 위 설명 참고)
       - run: npm run build-runner
-      - run: node scripts/test-runner.mjs build/kotlin-practice-runner-windows-x64.exe
+      - run: node scripts/test-runner.mjs build/kotlin-practice-runner-windows-x64/kotlin-practice-runner.cmd
+      - name: 압축하기
+        shell: pwsh
+        run: Compress-Archive -Path build/kotlin-practice-runner-windows-x64 -DestinationPath build/kotlin-practice-runner-windows-x64.zip
       - uses: actions/upload-artifact@v7
         with:
           name: windows
-          path: web/build/kotlin-practice-runner-windows-x64.exe
+          path: web/build/kotlin-practice-runner-windows-x64.zip
 
   mac:
     # Apple 칩용과 Intel 용을 각각 그 칩의 Mac 에서 만들고 점검해요.
@@ -95,6 +99,6 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "내 PC 실행기 ${GITHUB_REF_NAME#runner-}" \
             --notes "코틀린 연습장 사이트에서 코드를 실행·채점할 때 쓰는 실행기예요. 받는 방법과 쓰는 방법은 사이트의 '이용법' 5번을 보세요. 교재 0장대로 Kotlin 과 Java 를 먼저 설치해야 해요." \
-            kotlin-practice-runner-windows-x64.exe \
+            kotlin-practice-runner-windows-x64.zip \
             kotlin-practice-runner-mac-arm64.zip \
             kotlin-practice-runner-mac-x64.zip

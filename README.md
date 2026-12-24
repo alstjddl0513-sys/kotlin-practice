@@ -175,7 +175,7 @@ Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/exp
 
 | 컴퓨터 | 파일 |
 |---|---|
-| Windows | `kotlin-practice-runner-windows-x64.exe` |
+| Windows | `kotlin-practice-runner-windows-x64.zip` |
 | Mac (Apple 칩: M1 이후) | `kotlin-practice-runner-mac-arm64.zip` |
 | Mac (Intel) | `kotlin-practice-runner-mac-x64.zip` |
 
@@ -185,8 +185,8 @@ Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/exp
 
 **🪟 Windows**
 
-1. 받은 `.exe` 파일을 더블클릭해요.
-2. 처음 한 번은 "Windows의 PC 보호" 창이 떠요. 서명하지 않은 파일이라 그래요. **추가 정보 → 실행**을 눌러요.
+1. 받은 zip 파일을 오른쪽 클릭해서 **모두 압축 풀기**를 눌러요.
+2. 풀린 폴더 안의 `kotlin-practice-runner.cmd`를 더블클릭해요. "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 눌러요.
 
 <!-- os:mac -->
 

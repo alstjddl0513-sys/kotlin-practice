@@ -27,7 +27,7 @@ web/
 │   ├── parse.mjs       ← explanation.md / practice.kt 나누기
 │   ├── build-content.mjs  ← public/content/*.json 만들기
 │   ├── make-tests.mjs  ← 채점 데이터(problems/tests.json) 만들기
-│   ├── build-runner.mjs   ← 실행기를 실행 파일 하나로 묶기
+│   ├── build-runner.mjs   ← 실행기를 나눠 줄 모양으로 묶기
 │   └── test-runner.mjs    ← 만든 실행 파일이 제대로 켜지는지 확인
 ├── problems/           ← 채점 데이터
 │   ├── tests.json      ← 자동으로 만들어져요. 손으로 고치지 마세요
@@ -36,7 +36,7 @@ web/
 ├── runner/             ← 내 PC 실행기 (Node.js 기본 기능만 써요)
 │   ├── server.mjs      ← 127.0.0.1:8787 에서 요청을 받아요
 │   ├── kotlin.mjs      ← kotlinc 로 컴파일하고 java 로 실행해요
-│   └── sea-entry.mjs   ← 실행 파일로 켤 때의 시작 파일 (코루틴 jar 꺼내기)
+│   └── sea-entry.mjs   ← 나눠 주는 실행기의 시작 파일 (코루틴 jar 찾기)
 ├── public/og.png       ← 링크 미리보기 이미지 (1200×630)
 ├── public/content/     ← 빌드할 때 만들어져요 (git 에는 안 올라가요)
 └── build/              ← build-runner 결과물 (git 에는 안 올라가요)
@@ -53,7 +53,7 @@ web/
 | `npm run preview` | `build` 로 만든 결과를 http://localhost:4173/kotlin-practice/ 에서 미리 봐요. |
 | `npm run content` | 교재 → `public/content/*.json` 만 다시 만들어요. (`dev`, `build` 가 알아서 불러요) |
 | `npm run runner` | 내 PC 실행기를 켜요. 코드 실행·채점에 필요해요. (사용자는 보통 실행 파일을 받아 켜요) |
-| `npm run build-runner` | 실행기를 지금 컴퓨터용 실행 파일 하나로 만들어 `build/` 에 넣어요. ([아래](#실행-파일로-나눠-주기) 참고) |
+| `npm run build-runner` | 실행기를 지금 컴퓨터용으로 묶어 `build/` 에 넣어요. ([아래](#실행-파일로-나눠-주기) 참고) |
 | `npm run tests` | 정답 코드를 실제로 실행해서 `problems/tests.json` 을 다시 만들어요. kotlinc 가 필요하고 몇 분 걸려요. |
 
 ## 교재를 고쳤을 때
@@ -168,14 +168,22 @@ Mac 내용...
 
 ### 실행 파일로 나눠 주기
 
-Node.js 의 [단일 실행 파일(SEA)](https://nodejs.org/api/single-executable-applications.html) 기능으로 실행기 코드와 Node.js 를 파일 하나로 묶어요. 사용자는 받아서 더블클릭만 하면 돼요. (Kotlin·Java 는 0장대로 따로 설치해요)
+사용자가 Node.js 없이 받아서 더블클릭만 하면 되도록 묶어서 나눠 줘요. (Kotlin·Java 는 0장대로 따로 설치해요)
 
-- `scripts/build-runner.mjs`: esbuild 로 `runner/sea-entry.mjs` 부터 파일 하나로 합치고, `libs/*.jar` 와 함께 Node.js 실행 파일에 끼워 넣어요. Mac 용은 임시 서명(ad-hoc)까지 해요.
-- `runner/sea-entry.mjs`: 처음 켤 때 jar 를 `~/.kotlin-practice/libs` 에 꺼내고 실행기를 켜요. 에러가 나면 창이 바로 닫히지 않게 엔터를 기다려요.
-- `.github/workflows/runner.yml`: `runner-v1` 처럼 `runner-v` 로 시작하는 태그를 푸시하면 Windows(x64)·Mac(Apple 칩, Intel) 실행 파일을 만들고, `scripts/test-runner.mjs` 로 켜지는지와 코루틴 코드 실행까지 확인한 뒤 GitHub Releases 에 올려요. Actions 탭에서 직접 돌리면 만들고 확인만 해요.
-- 사이트는 `releases/latest/download/<파일 이름>` 주소로 받게 해서, 새 버전을 올리면 버튼이 저절로 새 파일을 가리켜요. (`src/runner.js` 의 `RUNNER_RELEASES`)
+| 대상 | 나눠 주는 파일 | 모양 |
+| --- | --- | --- |
+| Windows | `kotlin-practice-runner-windows-x64.zip` | 공식 `node.exe` + `runner.cjs` + `libs/` + 더블클릭용 `kotlin-practice-runner.cmd` |
+| Mac (Apple 칩, Intel) | `kotlin-practice-runner-mac-arm64.zip`, `-mac-x64.zip` | Node.js [단일 실행 파일(SEA)](https://nodejs.org/api/single-executable-applications.html) 하나 |
 
-실행기 코드(`runner/`)를 고쳤다면 새 태그(`runner-v2` …)를 푸시해서 실행 파일을 다시 만들어요. 서명하지 않은 파일이라 처음 열 때 Windows·Mac 이 경고를 띄워요. 넘기는 방법은 사이트 이용법 5번에 안내되어 있어요.
+Windows 를 실행 파일 하나로 만들지 않는 이유: `node.exe` 에 코드를 끼워 넣으면 OpenJS 재단의 서명이 깨지는데, 서명 없는 실행 파일은 Windows 11 **스마트 앱 컨트롤**이 켜진 PC 에서 "추가 정보 → 실행" 없이 막힐 수 있어요. 서명된 `node.exe` 를 그대로 쓰면 통과해요.
+
+- `scripts/build-runner.mjs`: esbuild 로 `runner/sea-entry.mjs` 부터 파일 하나(`runner.cjs`)로 합쳐요. Windows 는 위 폴더를 만들고, Mac 은 `libs/*.jar` 와 함께 Node.js 실행 파일에 끼워 넣은 뒤 임시 서명(ad-hoc)을 해요.
+- `runner/sea-entry.mjs`: 코루틴 jar 폴더를 찾아 알려 주고 실행기를 켜요. Mac 실행 파일은 처음 켤 때 jar 를 `~/.kotlin-practice/libs` 에 꺼내요.
+- `.github/workflows/runner.yml`: `runner-v1` 처럼 `runner-v` 로 시작하는 태그를 푸시하면 세 가지를 각자 그 컴퓨터(Windows, Apple 칩 Mac, Intel Mac)에서 만들고, `scripts/test-runner.mjs` 로 켜지는지와 코루틴 코드 실행까지 확인한 뒤 GitHub Releases 에 올려요. Actions 탭에서 직접 돌리면 만들고 확인만 해요.
+- Intel Mac 용은 Node.js 24.23.0 으로 만들어요. 24.24.0 에는 끼워 넣은 뒤 켜지지 않는 버그가 있어요([nodejs/node#68460](https://github.com/nodejs/node/issues/68460)).
+- 사이트는 `releases/latest/download/<파일 이름>` 주소로 받게 해서, 새 버전을 올리면 버튼이 저절로 새 파일을 가리켜요. (`src/runner.js` 의 `RUNNER_RELEASES`, `RUNNER_FILES`)
+
+실행기 코드(`runner/`)를 고쳤다면 새 태그(`runner-v3` …)를 푸시해서 다시 만들어요. 처음 열 때 Windows·Mac 이 띄우는 경고를 넘기는 방법은 사이트 이용법 5번에 있어요.
 
 ## 배포 (GitHub Pages)
 

@@ -33,10 +33,9 @@ export function RunnerDownload() {
         <a className="button primary" href={runnerDownload(RUNNER_FILES.windows)}>Windows용 받기</a>
       </div>
       <ol>
-        <li>받은 <code>kotlin-practice-runner-windows-x64.exe</code>를 더블클릭해요. 바탕화면처럼 찾기 쉬운 곳에 옮겨 두면 다음에도 편해요.</li>
+        <li>받은 zip 파일을 오른쪽 클릭해서 <b>모두 압축 풀기</b>를 눌러요. 풀린 폴더는 바탕화면처럼 찾기 쉬운 곳에 두면 다음에도 편해요.</li>
         <li>
-          처음 한 번은 "Windows의 PC 보호" 창이 떠요. 서명하지 않은 파일이라 그래요. <b>추가 정보 → 실행</b>을 눌러요.
-          브라우저가 받을 때 "흔하지 않은 파일"이라고 하면 <b>유지</b>를 눌러요.
+          풀린 폴더 안의 <code>kotlin-practice-runner.cmd</code>를 더블클릭해요. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 눌러요.
         </li>
         <li>까만 창에 <b>"실행기가 켜졌어요"</b>가 보이면 이 사이트가 저절로 연결돼요. 창은 켜 둔 채로 두고, 다 쓰면 창을 닫아요.</li>
       </ol>
