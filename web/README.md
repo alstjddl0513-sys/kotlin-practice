@@ -53,7 +53,7 @@ web/
 | `npm run preview` | `build` 로 만든 결과를 http://localhost:4173/kotlin-practice/ 에서 미리 봐요. |
 | `npm run content` | 교재 → `public/content/*.json` 만 다시 만들어요. (`dev`, `build` 가 알아서 불러요) |
 | `npm run runner` | 내 PC 실행기를 켜요. 코드 실행·채점에 필요해요. (사용자는 보통 실행 파일을 받아 켜요) |
-| `npm run build-runner` | 실행기를 지금 컴퓨터용으로 묶어 `build/` 에 넣어요. ([아래](#실행-파일로-나눠-주기) 참고) |
+| `npm run build-runner` | 실행기를 지금 컴퓨터용으로 묶어 `build/` 에 넣어요. `-- --target mac-x64` 처럼 대상을 고를 수 있지만, Mac 용은 서명 때문에 Mac 에서만 만들어져요. ([아래](#실행-파일로-나눠-주기) 참고) |
 | `npm run tests` | 정답 코드를 실제로 실행해서 `problems/tests.json` 을 다시 만들어요. kotlinc 가 필요하고 몇 분 걸려요. |
 
 ## 교재를 고쳤을 때
@@ -151,21 +151,6 @@ Mac 내용...
 | `RUNNER_ORIGINS` | 허용할 사이트 주소를 더해요. 여러 개는 쉼표로. 예: Mac 은 `RUNNER_ORIGINS="https://내아이디.github.io" npm run runner`, Windows PowerShell 은 `$env:RUNNER_ORIGINS="https://내아이디.github.io"; npm run runner` |
 | `RUNNER_PORT` | 포트를 바꿔요. 바꿨다면 사이트에서도 브라우저 개발자 도구 콘솔에 `localStorage.setItem("kotlin-practice:runner-url", "http://127.0.0.1:포트")` 를 입력해 알려 줘요. |
 
-## 브라우저에 저장되는 것
-
-로그인이 없어서 모든 기록은 사용자 브라우저의 localStorage 에만 있어요. 키는 모두 `kotlin-practice:` 로 시작해요.
-
-| 키 | 내용 |
-| --- | --- |
-| `progress:v1` | 완료한 장, 따라 쓰기·연습 문제 체크, 채점 결과, 타자 기록, 마지막으로 본 장 |
-| `settings:v1` | 정답 잠금 같은 설정 |
-| `theme`, `os` | 밝게/어둡게, Windows/Mac |
-| `code:v1:장`, `stdin:v1:장` | 코드 실행 탭에 쓴 코드와 입력값 |
-| `solve:v1:장-문제` | 채점 화면에 쓴 코드 |
-| `runner-url` | 실행기 주소를 바꿨을 때만 |
-
-⚙ 설정의 **내보내기·가져오기**는 이 중 진도, 설정, 쓴 코드를 파일 하나로 옮겨요.
-
 ### 실행 파일로 나눠 주기
 
 사용자가 Node.js 없이 받아서 더블클릭만 하면 되도록 묶어서 나눠 줘요. (Kotlin·Java 는 0장대로 따로 설치해요)
@@ -184,6 +169,21 @@ Windows 를 실행 파일 하나로 만들지 않는 이유: `node.exe` 에 코�
 - 사이트는 `releases/latest/download/<파일 이름>` 주소로 받게 해서, 새 버전을 올리면 버튼이 저절로 새 파일을 가리켜요. (`src/runner.js` 의 `RUNNER_RELEASES`, `RUNNER_FILES`)
 
 실행기 코드(`runner/`)를 고쳤다면 새 태그(`runner-v3` …)를 푸시해서 다시 만들어요. 처음 열 때 Windows·Mac 이 띄우는 경고를 넘기는 방법은 사이트 이용법 5번에 있어요.
+
+## 브라우저에 저장되는 것
+
+로그인이 없어서 모든 기록은 사용자 브라우저의 localStorage 에만 있어요. 키는 모두 `kotlin-practice:` 로 시작해요.
+
+| 키 | 내용 |
+| --- | --- |
+| `progress:v1` | 완료한 장, 따라 쓰기·연습 문제 체크, 채점 결과, 타자 기록, 마지막으로 본 장 |
+| `settings:v1` | 정답 잠금 같은 설정 |
+| `theme`, `os` | 밝게/어둡게, Windows/Mac |
+| `code:v1:장`, `stdin:v1:장` | 코드 실행 탭에 쓴 코드와 입력값 |
+| `solve:v1:장-문제` | 채점 화면에 쓴 코드 |
+| `runner-url` | 실행기 주소를 바꿨을 때만 |
+
+⚙ 설정의 **내보내기·가져오기**는 이 중 진도, 설정, 쓴 코드를 파일 하나로 옮겨요.
 
 ## 배포 (GitHub Pages)
 
