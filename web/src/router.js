@@ -3,7 +3,7 @@
 //   #/ch/28       → 28장 설명
 //   #/ch/28/follow, #/ch/28/exercise, #/ch/28/run, #/ch/28/file → 28장의 다른 탭
 //   #/ch/28/solve/3 → 28장 연습 3 풀기(채점)
-//   #/guide         → 사이트 이용법
+//   #/guide         → 사이트 사용법
 
 import { useEffect, useState } from "react";
 

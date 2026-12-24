@@ -91,15 +91,15 @@ export default function ChapterPage({ index, n, tab, k, progress, toggle, mark, 
       <div className="tab-panel" role="tabpanel">
         {tab === "explain" && n === 0 && (
           // 사이트에서만 보이는 안내예요. (GitHub·VS Code 에서 읽는 0장 설명서에는 없어요)
-          <aside className="site-intro" aria-label="사이트 이용법 안내">
+          <aside className="site-intro" aria-label="사이트 사용법 안내">
             <div>
               <p className="site-intro-title">📖 이 사이트가 처음이라면</p>
               <p>
                 탭 5개가 각각 뭔지, 어떤 순서로 공부하면 되는지, 웹에서 코드를 실행하려면 무엇이 필요한지
-                <b> 사이트 이용법</b>에 정리해 뒀어요. 처음 한 번만 읽어 두면 돼요.
+                <b> 사이트 사용법</b>에 정리해 뒀어요. 처음 한 번만 읽어 두면 돼요.
               </p>
             </div>
-            <a className="button primary" href="#/guide">이용법 먼저 보기</a>
+            <a className="button primary" href="#/guide">사이트 사용법 보기</a>
           </aside>
         )}
         {tab === "explain" && <Explanation chapter={chapter} />}

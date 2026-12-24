@@ -73,7 +73,7 @@ export function RunnerStatus({ runner, onRetry }) {
       <RunnerDownload />
       <ul className="muted">
         <li>브라우저가 "로컬 네트워크(기기) 접근" 허용을 물으면 허용을 눌러 주세요. Chrome·Edge 를 권장해요.</li>
-        <li>자세한 설명과 문제 해결은 <a href="#/guide" data-anchor="runner">사이트 이용법 5번</a>에 있어요.</li>
+        <li>자세한 설명과 문제 해결은 <a href="#/guide" data-anchor="runner">사이트 사용법 5번</a>에 있어요.</li>
       </ul>
       {runner.state === "error" && <p className="error-box">{runner.message}</p>}
       <button className="button small" onClick={onRetry}>다시 확인</button>

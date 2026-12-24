@@ -268,7 +268,7 @@ function Report({ report, failure, busy, total, onGoTo, next }) {
   if (failure === "old_runner") {
     return (
       <p className="error-box">
-        실행기가 예전 버전이라 채점을 못 해요. 실행기 창을 닫고, <a href="#/guide" data-anchor="runner">이용법 5번</a>의 받기 버튼으로 새 실행기를 받아서 켜 주세요.
+        실행기가 예전 버전이라 채점을 못 해요. 실행기 창을 닫고, <a href="#/guide" data-anchor="runner">사이트 사용법 5번</a>의 받기 버튼으로 새 실행기를 받아서 켜 주세요.
         터미널에서 켰다면 교재 저장소를 최신으로 받은 뒤 <code>npm run runner</code>로 다시 켜 주세요.
       </p>
     );

@@ -29,7 +29,7 @@ export default function App() {
       if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const target = document.getElementById(link.dataset.anchor);
       if (!target) {
-        // 다른 화면에 있는 제목이면 그 화면으로 간 다음 스크롤해요 (예: 실행 탭 → 이용법 5번)
+        // 다른 화면에 있는 제목이면 그 화면으로 간 다음 스크롤해요 (예: 실행 탭 → 사이트 사용법 5번)
         pendingAnchor.current = link.dataset.anchor;
         return;
       }
@@ -53,7 +53,7 @@ export default function App() {
   // 다른 화면으로 가면 모바일 메뉴는 닫아요
   useEffect(() => setMenuOpen(false), [route.page, route.n]);
 
-  // 이용법 페이지로 오면 맨 위부터 보여 줘요. 특정 제목 링크로 왔다면 그 제목으로 가요.
+  // 사이트 사용법 페이지로 오면 맨 위부터 보여 줘요. 특정 제목 링크로 왔다면 그 제목으로 가요.
   useEffect(() => {
     if (route.page !== "guide") return;
     const anchor = pendingAnchor.current;
@@ -92,9 +92,10 @@ export default function App() {
           className="topbar-link"
           href="#/guide"
           aria-current={route.page === "guide" ? "page" : undefined}
-          title="사이트 이용법: 탭 설명, 공부 순서, 코드 실행 준비"
+          aria-label="사이트 사용법"
+          title="사이트 사용법: 탭 설명, 공부 순서, 코드 실행 준비"
         >
-          <span aria-hidden="true">📖</span> 이용법
+          <span aria-hidden="true">📖</span> <span className="topbar-link-long">사이트 </span>사용법
         </a>
         <SettingsMenu onImportProgress={replace} />
         <ThemeToggle />

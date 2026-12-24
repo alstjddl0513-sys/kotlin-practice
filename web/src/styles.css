@@ -2037,6 +2037,7 @@ pre.code.lang-output {
   .topbar { gap: 8px; padding: 0 12px; }
   .topbar-progress { display: none; }
   .topbar-link { margin-left: auto; padding: 0 10px; }
+  .topbar-link-long { display: none; }
 }
 /* 0장 설명 맨 위의 "이 사이트가 처음이라면" 상자 */
 .site-intro {

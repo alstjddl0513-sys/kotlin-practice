@@ -45,7 +45,7 @@ export default function Home({ index, progress, onReset }) {
             </a>
           )}
           <a className="button" href="#/guide">
-            처음이라면 · 사이트 이용법
+            처음이라면 · 사이트 사용법
           </a>
           {firstUndone && last && firstUndone.n !== last.n && (
             <a className="button" href={chapterHref(firstUndone.n)}>
@@ -110,7 +110,7 @@ export default function Home({ index, progress, onReset }) {
           ))}
         </ol>
         <p className="muted">
-          탭이 각각 뭔지, 코드 실행·채점은 어떻게 준비하는지는 <a href="#/guide">사이트 이용법</a>에 자세히 정리해 뒀어요.
+          탭이 각각 뭔지, 코드 실행·채점은 어떻게 준비하는지는 <a href="#/guide">사이트 사용법</a>에 자세히 정리해 뒀어요.
         </p>
       </section>
 

@@ -4,7 +4,7 @@
 
 ### 🌐 바로 공부하기 → **https://alstjddl0513-sys.github.io/kotlin-practice/**
 
-설치 없이 브라우저에서 바로 읽을 수 있어요. 처음이라면 사이트 위쪽의 **이용법**부터 보세요.
+설치 없이 브라우저에서 바로 읽을 수 있어요. 처음이라면 사이트 위쪽의 **📖 사이트 사용법**부터 보세요.
 
 | | |
 | --- | --- |
@@ -110,7 +110,7 @@ fun main() {
 교재를 백준·프로그래머스처럼 웹 화면에서 볼 수 있어요. 장마다 **설명 / 따라 쓰기 / 연습 문제 / 코드 실행 / 연습장 파일** 탭이 있고, 체크한 진도는 브라우저에 저장돼요.
 
 - 온라인: https://alstjddl0513-sys.github.io/kotlin-practice/ (GitHub Pages)
-- 처음이라면 사이트의 [사이트 이용법](https://alstjddl0513-sys.github.io/kotlin-practice/#/guide)부터 읽어 보세요. 탭이 각각 뭔지, 어떤 순서로 공부하면 되는지 정리되어 있어요.
+- 처음이라면 사이트의 [사이트 사용법](https://alstjddl0513-sys.github.io/kotlin-practice/#/guide)부터 읽어 보세요. 탭이 각각 뭔지, 어떤 순서로 공부하면 되는지 정리되어 있어요.
 - 실행·채점·내 PC에서 띄우는 방법은 아래 [🚀 실행 방법](#-실행-방법)에 정리되어 있어요.
 
 ### ▶ 코드 실행 (내 PC 실행기)
@@ -171,7 +171,7 @@ Kotlin·Java 설치 방법은 [0장 설명서](chapters/ch00_getting_started/exp
 
 **실행기 받기**
 
-사이트의 **코드 실행** 탭이나 [사이트 이용법 5번](https://alstjddl0513-sys.github.io/kotlin-practice/#/guide)에 내 컴퓨터에 맞는 받기 버튼이 있어요. [받기 페이지(GitHub Releases)](https://github.com/alstjddl0513-sys/kotlin-practice/releases/latest)에서 직접 받아도 돼요.
+사이트의 **코드 실행** 탭이나 [사이트 사용법 5번](https://alstjddl0513-sys.github.io/kotlin-practice/#/guide)에 내 컴퓨터에 맞는 받기 버튼이 있어요. [받기 페이지(GitHub Releases)](https://github.com/alstjddl0513-sys/kotlin-practice/releases/latest)에서 직접 받아도 돼요.
 
 | 컴퓨터 | 파일 |
 |---|---|

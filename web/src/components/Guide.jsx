@@ -1,4 +1,4 @@
-// 사이트 이용법: 탭이 각각 뭔지, 어떤 순서로 공부하면 되는지, 실행기는 어떻게 켜는지 한곳에 모아 둔 페이지예요.
+// 사이트 사용법: 탭이 각각 뭔지, 어떤 순서로 공부하면 되는지, 실행기는 어떻게 켜는지 한곳에 모아 둔 페이지예요.
 import { chapterHref } from "../router.js";
 import { modKey, useOs } from "../os.js";
 import { RUNNER_RELEASES } from "../runner.js";
@@ -26,10 +26,10 @@ export default function Guide() {
     <article className="site-guide">
       <header className="chapter-head">
         <p className="eyebrow">처음이라면 먼저 읽어 보세요</p>
-        <h1>사이트 이용법</h1>
+        <h1>사이트 사용법</h1>
       </header>
 
-      <nav className="site-guide-toc" aria-label="이용법 목차">
+      <nav className="site-guide-toc" aria-label="사이트 사용법 목차">
         {SECTIONS.map(([id, title], i) => (
           <a key={id} href="#/guide" data-anchor={id}>
             {i + 1}. {title}

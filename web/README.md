@@ -4,7 +4,7 @@
 온라인 주소: **https://alstjddl0513-sys.github.io/kotlin-practice/**
 
 이 문서는 **사이트 코드를 고치거나, 저장소를 포크해서 내 사이트로 띄우려는 사람**을 위한 안내예요.
-사이트를 쓰기만 한다면 [저장소 README의 실행 방법](../README.md#-실행-방법)이나 사이트 안의 **이용법**을 보세요.
+사이트를 쓰기만 한다면 [저장소 README의 실행 방법](../README.md#-실행-방법)이나 사이트 위쪽의 **사이트 사용법**을 보세요.
 
 ## 폴더 구성
 
@@ -168,7 +168,7 @@ Windows 를 실행 파일 하나로 만들지 않는 이유: `node.exe` 에 코�
 - Intel Mac 용은 Node.js 24.23.0 으로 만들어요. 24.24.0 에는 끼워 넣은 뒤 켜지지 않는 버그가 있어요([nodejs/node#68460](https://github.com/nodejs/node/issues/68460)).
 - 사이트는 `releases/latest/download/<파일 이름>` 주소로 받게 해서, 새 버전을 올리면 버튼이 저절로 새 파일을 가리켜요. (`src/runner.js` 의 `RUNNER_RELEASES`, `RUNNER_FILES`)
 
-실행기 코드(`runner/`)를 고쳤다면 새 태그(`runner-v3` …)를 푸시해서 다시 만들어요. 처음 열 때 Windows·Mac 이 띄우는 경고를 넘기는 방법은 사이트 이용법 5번에 있어요.
+실행기 코드(`runner/`)를 고쳤다면 새 태그(`runner-v3` …)를 푸시해서 다시 만들어요. 처음 열 때 Windows·Mac 이 띄우는 경고를 넘기는 방법은 사이트 사용법 5번에 있어요.
 
 ## 브라우저에 저장되는 것
 

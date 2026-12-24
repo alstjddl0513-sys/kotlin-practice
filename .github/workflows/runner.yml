@@ -98,7 +98,7 @@ jobs:
           gh release create "$GITHUB_REF_NAME" \
             --repo "$GITHUB_REPOSITORY" \
             --title "내 PC 실행기 ${GITHUB_REF_NAME#runner-}" \
-            --notes "코틀린 연습장 사이트에서 코드를 실행·채점할 때 쓰는 실행기예요. 받는 방법과 쓰는 방법은 사이트의 '이용법' 5번을 보세요. 교재 0장대로 Kotlin 과 Java 를 먼저 설치해야 해요." \
+            --notes "코틀린 연습장 사이트에서 코드를 실행·채점할 때 쓰는 실행기예요. 받는 방법과 쓰는 방법은 사이트의 '사이트 사용법' 5번을 보세요. 교재 0장대로 Kotlin 과 Java 를 먼저 설치해야 해요." \
             kotlin-practice-runner-windows-x64.zip \
             kotlin-practice-runner-mac-arm64.zip \
             kotlin-practice-runner-mac-x64.zip

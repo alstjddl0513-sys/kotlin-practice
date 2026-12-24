@@ -1,4 +1,4 @@
-// 내 PC 실행기 받는 버튼과 처음 켜는 방법. 실행기 안내 상자(RunnerStatus)와 이용법(Guide) 5번이 함께 써요.
+// 내 PC 실행기 받는 버튼과 처음 켜는 방법. 실행기 안내 상자(RunnerStatus)와 사이트 사용법(Guide) 5번이 함께 써요.
 import { useOs } from "../os.js";
 import { RUNNER_FILES, runnerDownload } from "../runner.js";
 
