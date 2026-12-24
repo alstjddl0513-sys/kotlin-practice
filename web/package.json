@@ -32,6 +32,6 @@
     "highlight.js": "^11.13.0",
     "markdown-it": "^15.2.1",
     "postject": "^1.0.0-alpha.6",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   }
 }
