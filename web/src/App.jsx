@@ -88,7 +88,14 @@ export default function App() {
             <span className="bar-fill" style={{ width: `${percent}%` }} />
           </span>
         </div>
-        <a className="topbar-link" href="#/guide">이용법</a>
+        <a
+          className="topbar-link"
+          href="#/guide"
+          aria-current={route.page === "guide" ? "page" : undefined}
+          title="사이트 이용법: 탭 설명, 공부 순서, 코드 실행 준비"
+        >
+          <span aria-hidden="true">📖</span> 이용법
+        </a>
         <SettingsMenu onImportProgress={replace} />
         <ThemeToggle />
       </header>

@@ -2004,15 +2004,58 @@ pre.code.lang-output {
 }
 
 /* ---------- 사이트 이용법 ---------- */
+/* 위쪽 막대의 "이용법" 버튼. 처음 온 사람이 찾기 쉽게 색을 넣은 버튼 모양이에요. */
 .topbar-link {
-  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
-  font-size: 0.9rem;
-  padding: 6px 10px;
-  border-radius: 8px;
   white-space: nowrap;
 }
-.topbar-link:hover { background: var(--accent-soft); }
+.topbar-link:hover {
+  background: color-mix(in srgb, var(--accent) 18%, var(--accent-soft));
+}
+.topbar-link[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+/* 어두운 화면의 보라색은 밝아서, 기본 버튼처럼 글자를 어둡게 해요 */
+:root[data-theme="dark"] .topbar-link[aria-current="page"] {
+  color: #16121f;
+}
+/* 휴대폰처럼 좁은 화면: 위쪽 진도 표시는 숨겨요 (진도는 첫 화면과 목차에서 보여요) */
+@media (max-width: 480px) {
+  .topbar { gap: 8px; padding: 0 12px; }
+  .topbar-progress { display: none; }
+  .topbar-link { margin-left: auto; padding: 0 10px; }
+}
+/* 0장 설명 맨 위의 "이 사이트가 처음이라면" 상자 */
+.site-intro {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+.site-intro p { margin: 0; color: var(--text-2); font-size: 15px; }
+.site-intro .site-intro-title { margin-bottom: 4px; color: var(--accent-text); font-weight: 700; }
+.site-intro .button { flex-shrink: 0; }
+@media (max-width: 640px) {
+  .site-intro { flex-direction: column; align-items: stretch; }
+  .site-intro .button { text-align: center; }
+}
 .site-guide { max-width: 860px; }
 .site-guide .prose table { margin: 16px 0 24px; }
 .site-guide-toc {
