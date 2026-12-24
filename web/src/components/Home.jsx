@@ -4,7 +4,7 @@ const STEPS = [
   { title: "설명 읽기", text: "설명 탭을 처음부터 끝까지 읽어요. 코드마다 한 줄씩 풀어 둔 표가 있어요." },
   { title: "손으로 따라 쓰기", text: "따라 쓰기 예제를 복사하지 말고 직접 입력해요. 타자 연습으로 손을 풀어도 좋아요." },
   { title: "실행해서 확인", text: "실행 결과가 설명과 같은지 확인해요. 다르면 오타를 찾아봐요." },
-  { title: "연습 문제 풀기", text: "풀기 · 채점으로 코드를 제출해 채점받아요. 막히면 정답을 열어 봐요." },
+  { title: "연습 문제 풀기", text: "풀기 · 채점으로 코드를 제출해 채점받아요. 막히면 정답을 열어 봐요. 다 했으면 맨 아래 완료로 표시를 눌러요." },
 ];
 
 export default function Home({ index, progress, onReset }) {
@@ -24,6 +24,8 @@ export default function Home({ index, progress, onReset }) {
     .sort((a, b) => a[0] - b[0] || a[1] - b[1])
     .map(([n, k]) => ({ n, k, chapter: chapters.find((c) => c.n === n) }))
     .filter((r) => r.chapter);
+  // 따라 쓰기 체크나 채점 기록만 있어도 지우기 버튼을 보여 줘요.
+  const hasProgress = ["chapters", "follows", "exercises", "judge", "typing"].some((g) => Object.keys(progress[g] || {}).length > 0);
 
   return (
     <div className="home">
@@ -81,7 +83,7 @@ export default function Home({ index, progress, onReset }) {
       {retry.length > 0 && (
         <section className="home-section">
           <h2>다시 풀어 볼 문제</h2>
-          <p className="muted section-lead">제출했지만 아직 "맞았습니다"를 받지 못한 문제예요. 틀린 문제를 다시 풀 때 가장 많이 늘어요.</p>
+          <p className="muted section-lead">제출했지만 아직 "맞았습니다"를 받지 못한 문제예요. 한 번 틀린 문제를 다시 풀어 보면 복습이 많이 돼요.</p>
           <ul className="retry-list">
             {retry.slice(0, 12).map(({ n, k, chapter }) => (
               <li key={`${n}-${k}`}>
@@ -147,7 +149,7 @@ export default function Home({ index, progress, onReset }) {
 
       <footer className="home-footer">
         <p>진도는 이 브라우저에만 저장돼요. 다른 기기로 옮기려면 위쪽 ⚙ 설정에서 내보내기·가져오기를 쓰세요.</p>
-        {(doneCount > 0 || solved > 0) && (
+        {hasProgress && (
           <button
             className="link-button"
             onClick={() => {

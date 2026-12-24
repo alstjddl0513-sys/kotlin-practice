@@ -27,12 +27,12 @@ const REPO_URL = "https://github.com/alstjddl0513-sys/kotlin-practice";
 
 const PARTS = [
   { id: 0, name: "0부. 준비", range: [0, 0], tool: "—" },
-  { id: 1, name: "1부. 첫걸음", range: [1, 10], tool: "VS Code" },
-  { id: 2, name: "2부. 흐름 제어", range: [11, 15], tool: "VS Code" },
-  { id: 3, name: "3부. 함수", range: [16, 20], tool: "VS Code" },
-  { id: 4, name: "4부. 여러 값 다루기", range: [21, 25], tool: "VS Code" },
-  { id: 5, name: "5부. 한 단계 더", range: [26, 30], tool: "VS Code" },
-  { id: 6, name: "6부. 코틀린 심화", range: [31, 36], tool: "VS Code" },
+  { id: 1, name: "1부. 첫걸음", range: [1, 10], tool: "웹 또는 VS Code" },
+  { id: 2, name: "2부. 흐름 제어", range: [11, 15], tool: "웹 또는 VS Code" },
+  { id: 3, name: "3부. 함수", range: [16, 20], tool: "웹 또는 VS Code" },
+  { id: 4, name: "4부. 여러 값 다루기", range: [21, 25], tool: "웹 또는 VS Code" },
+  { id: 5, name: "5부. 한 단계 더", range: [26, 30], tool: "웹 또는 VS Code" },
+  { id: 6, name: "6부. 코틀린 심화", range: [31, 36], tool: "웹 또는 VS Code" },
   { id: 7, name: "7부. Jetpack Compose", range: [37, 44], tool: "Android Studio" },
 ];
 
