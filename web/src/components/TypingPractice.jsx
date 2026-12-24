@@ -4,7 +4,7 @@
 //   - 붙여 넣기는 막혀 있어요. 손으로 쳐야 익숙해지니까요!
 import { useEffect, useRef, useState } from "react";
 
-const formatTime = (ms) => {
+export const formatTime = (ms) => {
   const s = Math.round(ms / 1000);
   return s >= 60 ? `${Math.floor(s / 60)}분 ${s % 60}초` : `${s}초`;
 };
@@ -165,6 +165,11 @@ export default function TypingPractice({ target, best, onFinish, onClose }) {
         />
       </div>
 
+      {!result && (
+        <p className="muted typing-tip">
+          Enter 를 치면 다음 줄 들여쓰기(앞 빈칸)는 저절로 들어가요. 빈칸을 따로 치지 않아도 돼요. Tab 은 빈칸 4개예요.
+        </p>
+      )}
       {notice && <p className="diag-hint">💡 {notice}</p>}
       {!result && firstWrong !== -1 && !composing && (
         <p className="diag-hint">💡 빨간 글자가 틀렸어요. Backspace 로 지우고 다시 쳐 보세요.</p>

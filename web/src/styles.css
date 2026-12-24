@@ -1884,6 +1884,11 @@ pre.code.lang-output {
   }
 }
 
+.typing-tip {
+  margin: 0;
+  font-size: 13px;
+}
+
 .typing-done {
   padding: 12px 14px;
   border-radius: var(--radius-sm);

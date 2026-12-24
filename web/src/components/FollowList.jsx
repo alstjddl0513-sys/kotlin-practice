@@ -1,6 +1,6 @@
 // 따라 쓰기 예제 목록. 복사 버튼은 일부러 두지 않았어요. 손으로 쳐야 익숙해지니까요.
 import { useState } from "react";
-import TypingPractice from "./TypingPractice.jsx";
+import TypingPractice, { formatTime } from "./TypingPractice.jsx";
 
 export default function FollowList({ chapter, progress, toggle, mark }) {
   const [typingOn, setTypingOn] = useState(null);
@@ -59,7 +59,7 @@ export default function FollowList({ chapter, progress, toggle, mark }) {
               </label>
               {f.code && !typing && (
                 <button className="button small" onClick={() => setTypingOn(f.n)}>
-                  ⌨ 타자 연습{best ? ` · 최고 ${Math.round(best.ms / 1000)}초` : ""}
+                  ⌨ 타자 연습{best ? ` · 최고 ${formatTime(best.ms)}` : ""}
                 </button>
               )}
             </div>
